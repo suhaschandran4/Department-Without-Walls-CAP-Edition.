@@ -12,9 +12,9 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="config.js?v=0.7"></script>
+<script src="config.js?v=0.8"></script>
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwc.device')?L:S,u=JSON.parse(s.getItem('dwwc.ui')||S.getItem('dwwc.ui')||'{}'),h=document.documentElement;var k=typeof u.skin==='string'?u.skin:((window.DWW_CONFIG||{}).skin||'');if(/^(terra|navy|plum)$/.test(k))h.setAttribute('data-skin',k);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.7">
+<link rel="stylesheet" href="styles.css?v=0.8">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -51,10 +51,11 @@ ul.plain li:first-child{border-top:0}
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls<span class="edition" title="Child and Adolescent Psychiatry Edition">CAP Edition</span></a>
-<nav class="nav" aria-label="Sections"><a href="practice.html" aria-current="page">Clinic</a><a href="reason.html">Cases</a><a href="refer.html">Reference</a><a href="train.html">Training</a><a href="super.html">Teach</a><a href="index.html#all">More</a></nav>
+<nav class="nav" aria-label="Sections"><a href="practice.html" aria-current="page">Clinic</a><a href="reason.html">Cases</a><a href="refer.html">Reference</a><a href="train.html">Training</a><a href="super.html">Teach</a><a href="index.html#all">All parts</a></nav>
 </div></header>
 <noscript><div class="wrap"><div class="note"><p><b>The exercises on this page need JavaScript, which is switched off.</b> The sheets below can still be read. If a real child may be in danger, do not look here: stay with the child, tell your consultant or the senior on duty now, and use your hospital's emergency number, or 112. The Child Helpline is 1098, day and night.</p></div></div><style>main section[hidden]{display:block!important}.tabs{flex-wrap:wrap}.homefab{display:none}</style></noscript>
 <main class="wrap">
+<nav class="crumb38 noprint" aria-label="Where you are"><a href="index.html">Home</a><i aria-hidden="true">›</i><a href="index.html#all">All parts</a><span class="cpg"><i aria-hidden="true">›</i><b>Clinical practice</b></span><span id="crumbPart"></span></nav>
 <div class="pagehead">
 <svg class="pfold" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 7h22l8 8v26H9z"/><path class="ac" d="M31 7v8h8"/><path d="M15 23h18M15 29h18M15 35h10" stroke-dasharray="1 3.2"/></svg>
 <div class="doorplate"><i></i>Clinical practice</div>
@@ -66,6 +67,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="before">
 <h2>Before the child comes in</h2>
+<ul class="meta38" aria-label="About this part"><li>About 2 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Two minutes of preparation. Say how old the child is, what kind of visit it is and how long you have. It is a reminder, not a protocol: your consultant's way comes first.</p>
 <p class="fict" data-label="beforeBox" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="beforeBox" data-box></div>
@@ -73,6 +75,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="history" hidden>
 <h2>A developmental history</h2>
+<ul class="meta38" aria-label="About this part"><li>About 5 minutes</li><li>To read</li></ul>
 <p class="lead2">Twelve things to ask about. Under each, open "Why am I asking this?" for how to ask it, what to watch for, what else could explain the answer, and what it can change.</p>
 <p class="fict" data-label="histSec" data-kind="new">New. Not yet checked by a teacher.</p>
 <div data-hold="histSec">
@@ -83,6 +86,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="talk" hidden>
 <h2>Talking with the child</h2>
+<ul class="meta38" aria-label="About this part"><li>About 5 minutes</li><li>To read</li></ul>
 <p class="lead2">Opening lines to adapt, by age. They are starting points, in English. Say them in the child's language and your own words.</p>
 <p class="fict" data-label="talkSec" data-kind="new">New. Not yet checked by a teacher.</p>
 <div data-hold="talkSec">
@@ -94,6 +98,7 @@ ul.plain li:first-child{border-top:0}
 <section id="tenmin" hidden>
 <h2>Ten minutes of watching</h2>
 <p class="plain37">Structured observation</p>
+<ul class="meta38" aria-label="About this part"><li>About 5 minutes</li><li>To read</li></ul>
 <p class="lead2">What to look for in the waiting area and in the first minutes in the room, before you ask anything.</p>
 <p class="fict" data-label="tenminSec" data-kind="new">New. Not yet checked by a teacher.</p>
 <div data-hold="tenminSec">
@@ -104,6 +109,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="asking" hidden>
 <h2>Asking without blaming</h2>
+<ul class="meta38" aria-label="About this part"><li>About 5 minutes</li><li>To read</li></ul>
 <p class="lead2">Eight things parents expect to be judged for. For each, a question that closes the conversation and one that opens it.</p>
 <p class="fict" data-label="askingSec" data-kind="new">New. Not yet checked by a teacher.</p>
 <div data-hold="askingSec">
@@ -115,6 +121,7 @@ ul.plain li:first-child{border-top:0}
 <section id="invisible" hidden>
 <h2>The invisible child</h2>
 <p class="plain37">Hearing the child's own account</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">A consultation in which the parent does the talking. Take the history as you normally would, and see what you are left holding at the end.</p>
 <p class="fict" data-label="invisibleBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="invisibleBox" data-box></div>
@@ -123,6 +130,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="words" hidden>
 <h2>Writing what you saw</h2>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Seven phrases that fill child psychiatry notes and say very little. For each, decide what you would need to write instead, then compare.</p>
 <p class="fict" data-label="wordsBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="wordsBox" data-box></div>
@@ -132,6 +140,7 @@ ul.plain li:first-child{border-top:0}
 <section id="handover" hidden>
 <h2>Trace the handover</h2>
 <p class="plain37">Clinical handover</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">One fact, written down four times on its way from a parent to a case presentation. Find the record where it first says more than anyone observed. Then read the sentence that should have been written.</p>
 <p class="fict" data-label="handoverBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="handoverBox" data-box></div>
@@ -141,6 +150,7 @@ ul.plain li:first-child{border-top:0}
 <section id="second" hidden>
 <h2>The second consultation</h2>
 <p class="plain37">Follow-up visits</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Examinations dwell on the first assessment. Most of the work is what happens when the family comes back.</p>
 <p class="fict" data-label="secondBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="secondBox" data-box></div>
@@ -151,6 +161,7 @@ ul.plain li:first-child{border-top:0}
 <section id="today" hidden>
 <h2>What must be done today?</h2>
 <p class="plain37">Priorities in a short visit</p>
+<ul class="meta38" aria-label="About this part"><li>About 4 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Twelve minutes, a first visit, and nine things you could do. Decide which belong to today, which to a longer visit, and which to someone else.</p>
 <p class="fict" data-label="todayBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="todayBox" data-box></div>
@@ -158,6 +169,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="langs" hidden>
 <h2>When you do not share a language</h2>
+<ul class="meta38" aria-label="About this part"><li>About 5 minutes</li><li>To read</li></ul>
 <p class="lead2">Who should interpret, who should not, and how to keep the family's own words.</p>
 <p class="fict" data-label="langsSec" data-kind="new">New. Not yet checked by a teacher.</p>
 <div data-hold="langsSec">
@@ -168,6 +180,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="phrases" hidden>
 <h2>In your own language</h2>
+<ul class="meta38" aria-label="About this part"><li>About 5 minutes</li><li>A sheet to print</li></ul>
 <p class="lead2">Sixteen sentences that a clinic needs every day, with a blank column for your department to fill in.</p>
 <p class="fict" data-label="phrasesSec" data-kind="new">New. Not yet checked by a teacher.</p>
 <div data-hold="phrasesSec">
@@ -179,6 +192,7 @@ ul.plain li:first-child{border-top:0}
 <section id="debrief" hidden>
 <h2>End of clinic</h2>
 <p class="plain37">Reflection after clinic</p>
+<ul class="meta38" aria-label="About this part"><li>About 1 minute</li><li>An exercise</li></ul>
 <p class="lead2">Twenty seconds before you go home: who was least heard today, and one question to take into tomorrow. If you have three minutes, there are seven questions below it.</p>
 <p class="fict" data-label="debriefBox" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="debriefBox" data-box></div>
@@ -188,6 +202,7 @@ ul.plain li:first-child{border-top:0}
 <section id="repeat" hidden>
 <h2>The consultation you wish you could repeat</h2>
 <p class="plain37">Rehearsing a difficult conversation</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Every clinician has one from this week. Choose the kind of moment, run it again in your head, and rehearse a different first sentence aloud. Nothing is typed and nothing is kept.</p>
 <p class="fict" data-label="repeatBox" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="repeatBox" data-box></div>
@@ -197,6 +212,7 @@ ul.plain li:first-child{border-top:0}
 <section id="roomw" hidden>
 <h2>When the room goes wrong</h2>
 <p class="plain37">Distress, refusal and anger in the clinic room</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">The child who will not come in, screams, throws, hides or says nothing, and the parent who hits. Six moments, three ways to respond to each.</p>
 <p class="fict" data-label="roomwBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="roomwBox" data-box></div>
@@ -205,16 +221,16 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.7: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.8: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#check">What has been checked</a><br><a href="index.html">Home</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG Edition</a><br><a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/" target="_blank" rel="noopener">The Faculty Edition</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="core.js?v=0.7"></script>
-<script src="cindex.js?v=0.7"></script>
-<script src="shell.js?v=0.7"></script>
-<script src="cdata1.js?v=0.7"></script>
-<script src="cdata3.js?v=0.7"></script>
-<script src="cap.js?v=0.7"></script>
+<script src="core.js?v=0.8"></script>
+<script src="cindex.js?v=0.8"></script>
+<script src="shell.js?v=0.8"></script>
+<script src="cdata1.js?v=0.8"></script>
+<script src="cdata3.js?v=0.8"></script>
+<script src="cap.js?v=0.8"></script>
 </body>
 </html>

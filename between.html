@@ -12,9 +12,9 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="config.js?v=0.7"></script>
+<script src="config.js?v=0.8"></script>
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwc.device')?L:S,u=JSON.parse(s.getItem('dwwc.ui')||S.getItem('dwwc.ui')||'{}'),h=document.documentElement;var k=typeof u.skin==='string'?u.skin:((window.DWW_CONFIG||{}).skin||'');if(/^(terra|navy|plum)$/.test(k))h.setAttribute('data-skin',k);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.7">
+<link rel="stylesheet" href="styles.css?v=0.8">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -51,10 +51,11 @@ ul.plain li:first-child{border-top:0}
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls<span class="edition" title="Child and Adolescent Psychiatry Edition">CAP Edition</span></a>
-<nav class="nav" aria-label="Sections"><a href="practice.html">Clinic</a><a href="reason.html">Cases</a><a href="refer.html">Reference</a><a href="train.html">Training</a><a href="super.html">Teach</a><a href="index.html#all" aria-current="true">More</a></nav>
+<nav class="nav" aria-label="Sections"><a href="practice.html">Clinic</a><a href="reason.html">Cases</a><a href="refer.html">Reference</a><a href="train.html">Training</a><a href="super.html">Teach</a><a href="index.html#all" aria-current="true">All parts</a></nav>
 </div></header>
 <noscript><div class="wrap"><div class="note"><p><b>The exercises on this page need JavaScript, which is switched off.</b> The sheets below can still be read. If a real child may be in danger, do not look here: stay with the child, tell your consultant or the senior on duty now, and use your hospital's emergency number, or 112. The Child Helpline is 1098, day and night.</p></div></div><style>main section[hidden]{display:block!important}.tabs{flex-wrap:wrap}.homefab{display:none}</style></noscript>
 <main class="wrap">
+<nav class="crumb38 noprint" aria-label="Where you are"><a href="index.html">Home</a><i aria-hidden="true">›</i><a href="index.html#all">All parts</a><span class="cpg"><i aria-hidden="true">›</i><b>Between two visits</b></span><span id="crumbPart"></span></nav>
 <div class="pagehead">
 <svg class="pfold" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 13h36v24H6z"/><path class="ac" d="M6 13l18 14 18-14"/><path d="M6 37l12-12M42 37L30 25" stroke-dasharray="1 3.2"/></svg>
 <div class="doorplate"><i></i>Between two visits</div>
@@ -62,11 +63,12 @@ ul.plain li:first-child{border-top:0}
 <p class="lead">A consultation lasts twenty minutes, and then the family goes home. What you send with them, who does it, and who looks at it when they come back.</p>
 </div>
 <div class="note safety" role="note"><p><b>If a real child may be at risk of harm, stop.</b> Nothing on this site replaces your hospital's procedure, and no exercise here should delay you. <button type="button" class="small" data-opennow="now">What to do, and whom to call</button></p></div>
-<nav class="tabs" id="tabs" aria-label="Between two visits sections"><a href="#leave">Before they leave</a><a href="#adults">Who has homework this week?</a><a href="#take">Something to take home</a><a href="#wait">The appointment is six weeks away</a><a href="#lost">The lost referral</a><a href="#houses">One plan, four houses</a><a href="#graph">The same graph, three stories</a><a href="#edit">The child's edit</a><a href="#nochild">The child who says no</a><a href="#nowords">A conversation without speech</a><a href="#flop">Good plans that failed</a></nav>
+<nav class="tabs" id="tabs" aria-label="Between two visits sections"><a href="#leave">Before they leave</a><a href="#adults">Who has homework this week?</a><a href="#take">Something to take home</a><a href="#heard">What they heard</a><a href="#wait">The appointment is six weeks away</a><a href="#lost">The lost referral</a><a href="#houses">One plan, four houses</a><a href="#graph">The same graph, three stories</a><a href="#edit">The child's edit</a><a href="#nochild">The child who says no</a><a href="#nowords">A conversation without speech</a><a href="#flop">Good plans that failed</a></nav>
 
 <section id="leave">
 <h2>Before they leave</h2>
 <p class="plain37">Ending a consultation</p>
+<ul class="meta38" aria-label="About this part"><li>About 2 minutes</li><li>A sheet to print</li></ul>
 <p class="lead2">Five questions to ask yourself while the family is still in the room. If one of them has no answer, the plan is not finished.</p>
 <p class="fict" data-label="leaveSec" data-kind="new">New. Not yet checked by a teacher.</p>
 <div data-hold="leaveSec">
@@ -78,6 +80,7 @@ ul.plain li:first-child{border-top:0}
 <section id="adults" hidden>
 <h2>Who has homework this week?</h2>
 <p class="plain37">What adults change, before the child does</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Most plans give the child something to do. Three plans, as they were first written. For each line, say whose job it should be.</p>
 <p class="fict" data-label="adultsBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="adultsBox" data-box></div>
@@ -88,6 +91,7 @@ ul.plain li:first-child{border-top:0}
 <section id="take" hidden>
 <h2>Something to take home</h2>
 <p class="plain37">Between-session work</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Six lines of advice, as they are usually written in the notes. Turn each into one thing that a tired parent can do on a Tuesday evening, and that somebody will ask about.</p>
 <p class="fict" data-label="takeBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="takeBox" data-box></div>
@@ -96,9 +100,20 @@ ul.plain li:first-child{border-top:0}
 <p class="read37" data-read="take"><b>One reading.</b> <a href="https://doi.org/10.1016/S2215-0366(23)00429-7" target="_blank" rel="noopener">Creswell and colleagues. Digitally augmented, parent-led CBT versus treatment as usual for child anxiety problems in child mental health services in England and Northern Ireland: a pragmatic, non-inferiority, clinical effectiveness and cost-effectiveness randomised controlled trial. Lancet Psychiatry, 2024.</a> Parents worked through it online, with a therapist beside them. <span class="muted">(Only the abstract was read. A correction to it has been published.)</span></p>
 </section>
 
+<section id="heard" hidden>
+<h2>What they heard</h2>
+<p class="plain37">How advice is understood and carried out at home</p>
+<ul class="meta38" aria-label="About this part"><li>About 6 minutes</li><li>An exercise</li></ul>
+<p class="lead2">One sentence that you said at the end of a clinic, and what five people did with it. Then say it again, so that it cannot be heard in those ways.</p>
+<p class="fict" data-label="heardBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
+<div id="heardBox" data-box></div>
+<p class="uses" data-with="heardBox"><b>Goes with:</b> <a href="treat.html#understood">What the parent understood</a> · <a href="#take">Something to take home</a> · <a href="#houses">One plan, four houses</a> · <a href="#adults">Who has homework this week?</a></p><p class="read37" data-read="heard"><b>One reading.</b> <a href="https://doi.org/10.1371/journal.pone.0231350" target="_blank" rel="noopener">Talevski and colleagues. Teach-back: A systematic review of implementation and impacts. PLoS One, 2020.</a> Asking people to tell it back. <span class="muted">(Only the abstract was read.)</span></p>
+</section>
+
 <section id="wait" hidden>
 <h2>The appointment is six weeks away</h2>
 <p class="plain37">Supporting families on a waiting list</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">What does a family really need to do before the day? Sort what one clinic asks for, and then what one boy believes. After that, a message that takes a minute.</p>
 <p class="fict" data-label="waitBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="waitBox" data-box></div>
@@ -110,6 +125,7 @@ ul.plain li:first-child{border-top:0}
 <section id="lost" hidden>
 <h2>The lost referral</h2>
 <p class="plain37">Closing the loop on a referral</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Three children who never arrived. Read the steps in order, and find the first one after which nobody was looking after the child.</p>
 <p class="fict" data-label="lostBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="lostBox" data-box></div>
@@ -120,6 +136,7 @@ ul.plain li:first-child{border-top:0}
 <section id="houses" hidden>
 <h2>One plan, four houses</h2>
 <p class="plain37">Fitting a plan to a household</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Three ordinary plans, and four households. What breaks first in each house, what to change, and whom to ask.</p>
 <p class="fict" data-label="housesBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="housesBox" data-box></div>
@@ -128,6 +145,7 @@ ul.plain li:first-child{border-top:0}
 <section id="graph" hidden>
 <h2>The same graph, three stories</h2>
 <p class="plain37">Reading a chart of progress</p>
+<ul class="meta38" aria-label="About this part"><li>About 6 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Two bars, and three different truths behind them. You may ask three things before you say what the graph shows. Open it again and the story may have changed.</p>
 <p class="fict" data-label="graphBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="graphBox" data-box></div>
@@ -137,6 +155,7 @@ ul.plain li:first-child{border-top:0}
 <section id="edit" hidden>
 <h2>The child's edit</h2>
 <p class="plain37">The child's view of a formulation</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Three formulations, correct in every technical word. The resident read each one to the child. For each line, guess what the child said.</p>
 <p class="fict" data-label="editBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="editBox" data-box></div>
@@ -145,6 +164,7 @@ ul.plain li:first-child{border-top:0}
 <section id="nochild" hidden>
 <h2>The child who says no</h2>
 <p class="plain37">Dissent and assent</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Every adult agrees, and the child does not. Four children, and three replies to each.</p>
 <p class="fict" data-label="nochildBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="nochildBox" data-box></div>
@@ -153,6 +173,7 @@ ul.plain li:first-child{border-top:0}
 <section id="nowords" hidden>
 <h2>A conversation without speech</h2>
 <p class="plain37">Augmentative and alternative communication</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Five moments with children who do not use speech, or do not use it with you. In each, ask one thing first: could this child have said no?</p>
 <p class="fict" data-label="nowordsBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="nowordsBox" data-box></div>
@@ -164,6 +185,7 @@ ul.plain li:first-child{border-top:0}
 <section id="flop" hidden>
 <h2>Good plans that failed</h2>
 <p class="plain37">When a treatment does not work: idea, burden, delivery or cost</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Fifteen sensible plans that did not work. For each, say what gave way: the idea, the weight of it, the doing of it, or somebody who paid for it.</p>
 <p class="fict" data-label="flopBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="flopBox" data-box></div>
@@ -172,16 +194,16 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.7: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.8: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#check">What has been checked</a><br><a href="index.html">Home</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG Edition</a><br><a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/" target="_blank" rel="noopener">The Faculty Edition</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="core.js?v=0.7"></script>
-<script src="cindex.js?v=0.7"></script>
-<script src="shell.js?v=0.7"></script>
-<script src="cdata1.js?v=0.7"></script>
-<script src="cdata17.js?v=0.7"></script>
-<script src="cap.js?v=0.7"></script>
+<script src="core.js?v=0.8"></script>
+<script src="cindex.js?v=0.8"></script>
+<script src="shell.js?v=0.8"></script>
+<script src="cdata1.js?v=0.8"></script>
+<script src="cdata17.js?v=0.8"></script>
+<script src="cap.js?v=0.8"></script>
 </body>
 </html>

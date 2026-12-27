@@ -12,9 +12,9 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="config.js?v=0.7"></script>
+<script src="config.js?v=0.8"></script>
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwc.device')?L:S,u=JSON.parse(s.getItem('dwwc.ui')||S.getItem('dwwc.ui')||'{}'),h=document.documentElement;var k=typeof u.skin==='string'?u.skin:((window.DWW_CONFIG||{}).skin||'');if(/^(terra|navy|plum)$/.test(k))h.setAttribute('data-skin',k);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.7">
+<link rel="stylesheet" href="styles.css?v=0.8">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -51,10 +51,11 @@ ul.plain li:first-child{border-top:0}
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls<span class="edition" title="Child and Adolescent Psychiatry Edition">CAP Edition</span></a>
-<nav class="nav" aria-label="Sections"><a href="practice.html">Clinic</a><a href="reason.html">Cases</a><a href="refer.html">Reference</a><a href="train.html">Training</a><a href="super.html" aria-current="page">Teach</a><a href="index.html#all">More</a></nav>
+<nav class="nav" aria-label="Sections"><a href="practice.html">Clinic</a><a href="reason.html">Cases</a><a href="refer.html">Reference</a><a href="train.html">Training</a><a href="super.html" aria-current="page">Teach</a><a href="index.html#all">All parts</a></nav>
 </div></header>
 <noscript><div class="wrap"><div class="note"><p><b>The exercises on this page need JavaScript, which is switched off.</b> The sheets below can still be read. If a real child may be in danger, do not look here: stay with the child, tell your consultant or the senior on duty now, and use your hospital's emergency number, or 112. The Child Helpline is 1098, day and night.</p></div></div><style>main section[hidden]{display:block!important}.tabs{flex-wrap:wrap}.homefab{display:none}</style></noscript>
 <main class="wrap">
+<nav class="crumb38 noprint" aria-label="Where you are"><a href="index.html">Home</a><i aria-hidden="true">›</i><a href="index.html#all">All parts</a><span class="cpg"><i aria-hidden="true">›</i><b>Supervision and professional development</b></span><span id="crumbPart"></span></nav>
 <div class="pagehead">
 <svg class="pfold" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 31l17-8 17 8-17 5z"/><path d="M24 23l7-15 4 19"/><path class="ac" d="M7 31L3 20l6 4"/><path d="M41 31l4-7"/></svg>
 <div class="doorplate"><i></i>Supervision and professional development</div>
@@ -62,19 +63,21 @@ ul.plain li:first-child{border-top:0}
 <p class="lead">How experienced clinicians think, how habits form, and tools for those who teach.</p>
 </div>
 <div class="note safety" role="note"><p><b>If a real child may be at risk of harm, stop.</b> Nothing on this site replaces your hospital's procedure, and no exercise here should delay you. <button type="button" class="small" data-opennow="now">What to do, and whom to call</button></p></div>
-<nav class="tabs" id="tabs" aria-label="Supervision and professional development sections"><a href="#mind">The consultant's mind</a><a href="#hidden">Why did the consultant do that?</a><a href="#blind">The blind spot review</a><a href="#becoming">The consultant I am becoming</a><a href="#bounds">Boundaries</a><a href="#feedback">Feedback a resident can use</a><a href="#review">A review without blame</a><a href="#design">Design a posting</a><a href="#room">Run it with a room</a><a href="#cardst">Teach in five minutes</a><a href="#classes">Twelve ready classes</a><a href="#scenes">Scenes to act or film</a><a href="#seven">Seven minutes, twice</a><a href="#judges">Would two teachers agree?</a><a href="#unit">A teaching unit in six parts</a><a href="#walk">Walk your clinic as five families</a><a href="#formats">Three formats for a department</a><a href="#audit">What we cannot provide</a><a href="#watch">Watch a child interview</a><a href="#skills">Six therapy skills, watched</a></nav>
+<nav class="tabs" id="tabs" aria-label="Supervision and professional development sections"><a href="#mind">The consultant's mind</a><a href="#hidden">Why did the consultant do that?</a><a href="#blind">The blind spot review</a><a href="#think">What was the resident thinking?</a><a href="#becoming">The consultant I am becoming</a><a href="#bounds">Boundaries</a><a href="#feedback">Feedback a resident can use</a><a href="#review">A review without blame</a><a href="#design">Design a posting</a><a href="#room">Run it with a room</a><a href="#cardst">Teach in five minutes</a><a href="#classes">Twelve ready classes</a><a href="#scenes">Scenes to act or film</a><a href="#seven">Seven minutes, twice</a><a href="#judges">Would two teachers agree?</a><a href="#station">Write a practice station</a><a href="#tools">Which tool for which question?</a><a href="#team">A case with the whole team</a><a href="#unit">A teaching unit in six parts</a><a href="#walk">Walk your clinic as five families</a><a href="#formats">Three formats for a department</a><a href="#audit">What we cannot provide</a><a href="#watch">Watch a child interview</a><a href="#skills">Six therapy skills, watched</a></nav>
 
 <section id="mind">
 <h2>The consultant's mind</h2>
 <p class="plain37">Expert reasoning</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Three consultations, each shown in four moments: a small child, an adolescent sent in alone, and an infant with her mother. At each, decide what you would note, then open what an experienced clinician might be noticing, at three levels. The reasoning is a draft: it should be a consultant's own.</p>
-<p class="fict" data-label="mindBox" data-kind="draft">A draft written by the build, for a consultant to rewrite. Invented. Not yet checked by a teacher.</p>
+<p class="fict" data-label="mindBox" data-kind="draft">A draft written for this page, and not by a consultant. It waits for a consultant to rewrite it in their own words. Invented. Not yet checked by a teacher.</p>
 <div id="mindBox" data-box></div>
 </section>
 
 <section id="hidden" hidden>
 <h2>Why did the consultant do that?</h2>
 <p class="plain37">What consultants do not explain</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Five small things a consultant did that a resident might not have understood. Work out why, then decide what you would ask her. The reasons given are drafts.</p>
 <p class="fict" data-label="hiddenBox" data-kind="draft">A draft written by the build, for a consultant to rewrite. Invented. Not yet checked by a teacher.</p>
 <div id="hiddenBox" data-box></div>
@@ -84,15 +87,27 @@ ul.plain li:first-child{border-top:0}
 <section id="blind" hidden>
 <h2>The blind spot review</h2>
 <p class="plain37">Habits in a resident's notes</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Five notes written in one week by an invented resident. Read them as a set and find the habit. Then ask what in the clinic made it likely.</p>
 <p class="fict" data-label="blindBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="blindBox" data-box></div>
 <p class="read37" data-read="blind"><b>One reading.</b> <a href="https://doi.org/10.1097/00001888-200308000-00003" target="_blank" rel="noopener">Croskerry. The importance of cognitive errors in diagnosis and strategies to minimize them. Acad Med, 2003.</a> Errors of thinking in diagnosis, and ways to catch them. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
+<section id="think" hidden>
+<h2>What was the resident thinking?</h2>
+<p class="plain37">Telling a gap in knowledge from a gap in opportunity</p>
+<ul class="meta38" aria-label="About this part"><li>About 6 minutes</li><li>An exercise</li><li>A teacher</li></ul>
+<p class="lead2">A resident gives an answer that you think is wrong. Before you correct it, ask two things. The same answer can come from five different places, and only one of them is not knowing.</p>
+<p class="fict" data-label="thinkBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
+<div id="thinkBox" data-box></div>
+<p class="given36" data-with="thinkBox"><b>Opportunity is not ability.</b> A resident who has never seen it done has not failed at it. If something that you hear suggests that a child may be unsafe, that comes first, whatever is behind the answer.</p><p class="read37" data-read="think"><b>One reading.</b> <a href="https://doi.org/10.1177/02537176251355121" target="_blank" rel="noopener">Nebhinani and colleagues. Feedback Framework in Psychiatry Residency Training: A Cross-sectional Survey Amongst Psychiatry Post-graduate Residents of India. Indian J Psychol Med, 2025.</a> What psychiatry residents in India said about feedback. <span class="muted">(Only the abstract was read.)</span></p>
+</section>
+
 <section id="becoming" hidden>
 <h2>The consultant I am becoming</h2>
 <p class="plain37">Professional identity</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Twenty questions about the doctor you are turning into. Think about one, or talk it over with a mentor. Nothing is typed and nothing is kept.</p>
 <p class="fict" data-label="becomingBox" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="becomingBox" data-box></div>
@@ -102,6 +117,7 @@ ul.plain li:first-child{border-top:0}
 <section id="bounds" hidden>
 <h2>Boundaries</h2>
 <p class="plain37">Professional boundaries</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Five moments nobody teaches: a message at night, a gift, a follow request, a photograph, and a case about to be pasted into a chatbot.</p>
 <p class="fict" data-label="boundsBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="boundsBox" data-box></div>
@@ -110,6 +126,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="feedback" hidden>
 <h2>Feedback a resident can use</h2>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Six things supervisors say that cannot be acted on. Turn each into something a resident could do tomorrow.</p>
 <p class="fict" data-label="feedbackBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="feedbackBox" data-box></div>
@@ -119,6 +136,7 @@ ul.plain li:first-child{border-top:0}
 <section id="review" hidden>
 <h2>A review without blame</h2>
 <p class="plain37">Incident review</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Four things that went wrong in a clinic. Lead each review so that it finds what made the mistake easy, and not whom to blame.</p>
 <p class="fict" data-label="reviewBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="reviewBox" data-box></div>
@@ -127,6 +145,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="design" hidden>
 <h2>Design a posting</h2>
+<ul class="meta38" aria-label="About this part"><li>About 20 minutes</li><li>To read</li></ul>
 <p class="lead2">What a resident should have seen, done and discussed by the end of a posting of each length.</p>
 <p class="fict" data-label="designSec" data-kind="new">New. Not yet checked by a teacher.</p>
 <div data-hold="designSec">
@@ -136,6 +155,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="room" hidden>
 <h2>Run it with a room</h2>
+<ul class="meta38" aria-label="About this part"><li>About 5 minutes</li><li>An exercise</li><li>A room</li></ul>
 <p class="lead2">Four of the exercises on this site, set out for a group, with timings and one thing to listen for.</p>
 <p class="fict" data-label="roomBox" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="roomBox" data-box></div>
@@ -144,6 +164,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="cardst" hidden>
 <h2>Teach in five minutes</h2>
+<ul class="meta38" aria-label="About this part"><li>About 5 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Twelve cards for the end of a consultation: one question to ask, three things to teach, and one thing to do together.</p>
 <p class="fict" data-label="cardstBox" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="cardstBox" data-box></div>
@@ -152,6 +173,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="classes" hidden>
 <h2>Twelve ready classes</h2>
+<ul class="meta38" aria-label="About this part"><li>About 50 minutes</li><li>An exercise</li><li>A class</li></ul>
 <p class="lead2">For colleges with no child psychiatrist. Fifty minutes each, set out minute by minute, using the exercises here. A general psychiatrist can run them.</p>
 <p class="fict" data-label="classesBox" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="classesBox" data-box></div>
@@ -160,6 +182,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="scenes" hidden>
 <h2>Scenes to act or film</h2>
+<ul class="meta38" aria-label="About this part"><li>About 15 minutes</li><li>An exercise</li><li>A class</li></ul>
 <p class="lead2">Six short scripts, and a station for two examiners. Act them in a class, or film them with actors. No real child, parent or patient ever takes a part.</p>
 <p class="fict" data-label="scenesBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="scenesBox" data-box></div>
@@ -169,6 +192,7 @@ ul.plain li:first-child{border-top:0}
 <section id="seven" hidden>
 <h2>Seven minutes, twice</h2>
 <p class="plain37">A teaching round with two residents</p>
+<ul class="meta38" aria-label="About this part"><li>About 7 minutes</li><li>A sheet to print</li><li>Two residents and a teacher</li></ul>
 <p class="lead2">One referral, two residents, two versions. A round short enough for the end of any academic session. The first half asks for a decision. The second half takes it away.</p>
 <p class="fict" data-label="sevenSec" data-kind="new">New. Not yet checked by a teacher.</p>
 <div data-hold="sevenSec">
@@ -180,6 +204,7 @@ ul.plain li:first-child{border-top:0}
 <section id="judges" hidden>
 <h2>Would two teachers agree?</h2>
 <p class="plain37">Agreement between assessors</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li><li>Two teachers</li></ul>
 <p class="lead2">Three residents answer, and you mark what you hear. One sounds strong, one sounds simple, and one is good in three places and wrong in the fourth.</p>
 <p class="fict" data-label="judgesBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="judgesBox" data-box></div>
@@ -187,8 +212,51 @@ ul.plain li:first-child{border-top:0}
 <p class="read37" data-read="judges"><b>One reading.</b> <a href="https://doi.org/10.1007/s10459-012-9372-1" target="_blank" rel="noopener">Yeates and colleagues. Seeing the same thing differently: mechanisms that contribute to assessor differences in directly-observed performance assessments. Adv Health Sci Educ Theory Pract, 2013.</a> Why teachers who watch the same doctor give different marks. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
+<section id="station" hidden>
+<h2>Write a practice station</h2>
+<p class="plain37">Writing an OSCE station</p>
+<ul class="meta38" aria-label="About this part"><li>About 20 minutes</li><li>A sheet to print</li><li>Three people</li></ul>
+<p class="lead2">One task, one resident, a few minutes, and somebody watching. How to write one, a blank sheet, and one station written out in full.</p>
+<p class="fict" data-label="stationSec" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
+<div data-hold="stationSec">
+<h3 class="ct">Write it in this order</h3><ol class="five37"><li><b>The one skill.</b> Take it from your own list of what a resident on this posting should be able to do.</li><li><b>The task, in one sentence.</b> What the resident must do, for whom, and in how long. If it needs two sentences, it is two stations.</li><li><b>What the resident reads at the door.</b> Who they are, where they are, what has happened, the task and the time. Nothing that gives the answer away.</li><li><b>What you will look for.</b> Every line is something that can be seen or heard in that room, in that time.</li><li><b>Notes for the teacher.</b> The background, what is said only if it is asked for, and two or three questions for the end.</li><li><b>The script for whoever plays the parent, last.</b> The first sentence word for word, how they sit, what they say only when asked, and what they do when the resident uses a word that they do not know.</li><li><b>Read the four against each other.</b> Then try it on two colleagues before any resident meets it.</li></ol><h3 class="ct">Five rules for a station from this edition</h3><ul><li>An adult plays every part. No child, and no real parent or patient, plays in a practice station.</li><li>Each line is marked seen, seen after a prompt, or not seen. The marks are never added up.</li><li>One overall line is written last, apart from the marks. It says what the resident does next. It does not say pass or fail.</li><li>Two lines are marked "must not be missed". A resident who misses one tries it again before leaving the room.</li><li>A practice station decides nothing about anybody. For an examination that counts, your university's format comes first.</li></ul><p class="factl" data-with="stationSec">One programme gave 147 such examinations to 53 child psychiatry residents over 14 years, and found that residents and examiners both valued them as teaching. A group that used adolescents as simulated patients screened them first and turned away about one in five. Here, adults play every part.</p><p class="read37"><b>Written from.</b> <a href="https://doi.org/10.1007/s40596-021-01481-4" target="_blank" rel="noopener">Aras and Serim Demirgören. Performance-Based Assessment in Child and Adolescent Psychiatry Residency Training. Acad Psychiatry, 2022.</a> <span class="muted">(only the abstract was read)</span> <a href="https://doi.org/10.1207/S15328015TLM1402_07" target="_blank" rel="noopener">Hanson and colleagues. Adolescent standardized patients: method of selection and assessment of benefits and risks. Teach Learn Med, 2002.</a> <span class="muted">(only the abstract was read)</span></p><h3 class="ct">A blank sheet</h3><div class="x36 x37 xc" id="osSheet"><div class="card36 blank38"><p class="tag36">A practice station. One sheet</p><div class="x36"><div class="wrap36"><table class="t36"><tbody><tr><th scope="row">Title, and for whom</th><td></td></tr><tr><th scope="row">Minutes with the parent, and for questions</th><td></td></tr><tr><th scope="row">The task, in one sentence</th><td></td></tr><tr><th scope="row">What the resident reads at the door</th><td><br><br></td></tr><tr><th scope="row">The parent's first sentence, and how they sit</th><td><br></td></tr><tr><th scope="row">What we look for: beginning</th><td><br></td></tr><tr><th scope="row">Finding out</th><td><br><br></td></tr><tr><th scope="row">Two that must not be missed</th><td><br></td></tr><tr><th scope="row">Explaining</th><td><br></td></tr><tr><th scope="row">The plan, and what would bring them back sooner</th><td><br></td></tr><tr><th scope="row">Said only if asked</th><td><br></td></tr><tr><th scope="row">Two or three questions for the end</th><td><br></td></tr><tr><th scope="row">Clinical points to be confirmed, and by whom</th><td><br></td></tr></tbody></table></div></div><p class="small">Each line under "what we look for" is marked seen, seen after a prompt, or not seen. Nothing is added up. One overall line is written last. An adult plays every part.</p></div></div>
+<div class="row noprint"><button type="button" class="small" data-print="osSheet">Print the blank sheet</button></div><h3 class="ct">One station, written out</h3><p><b>If you may be examined with this station, do not open it.</b> It has three sheets: one for the resident, one for the teacher, and one for whoever plays the mother.</p><details class="card36"><summary>A boy of four who is not talking in sentences</summary><div class="x36 x37 xc" id="osDoor"><div class="card36"><p class="tag36">At the door. For the resident</p><p><b>A boy of four who is not talking in sentences.</b> Eight minutes with his mother, and two minutes of questions.</p><p>You are a resident in the psychiatry out-patient department of a government hospital. Mrs Pallavi, who is a tailor, has come about her son Madhav, who is four years and two months old. He is in the waiting area with his grandmother. His anganwadi teacher has told her that he does not talk like the others.</p><p>You have eight minutes with her. Find out what you need to know, and tell her what will happen next.</p><p>You are not asked to examine Madhav, to name a diagnosis, or to prescribe anything.</p></div></div>
+<div class="row noprint"><button type="button" class="small" data-print="osDoor">Print the resident's sheet</button></div><div class="x36 x37 xc" id="osMark"><div class="card36"><p class="tag36">For the teacher. Not for the resident</p><p><b>The task.</b> Talk with the mother of a boy of four who is not yet speaking in sentences. Find out what you need to know, and tell her what will happen next. Second year. Eight minutes, and two for questions.</p><p><b>What only you and the parent know.</b> Madhav uses about twenty single words, and does not join two. He understands "bring your chappals". He points at what he wants, and looks back to see whether his mother has seen. He plays at cooking with his cousin. He was born at term and walked at fourteen months. He has had four ear infections, and nobody has tested his hearing. He has not lost any word that he had. He hears Tulu at home and Kannada at the anganwadi, and the television is on all day in the shop.</p><p class="tag36">Said only if the resident asks</p><div class="x36"><div class="wrap36"><table class="t36"><thead><tr><th scope="col">If asked about</th><th scope="col">She says</th></tr></thead><tbody><tr><th scope="row">His ears, or his hearing</th><td>"His ears ran four times last year. The doctor gave drops. Nobody tested anything."</td></tr><tr><th scope="row">Words that he had and then lost</th><td>"No. He has never lost a word. New ones come slowly."</td></tr><tr><th scope="row">What worries her most</th><td>"I saw a video on my phone. The boy in it did not talk, and they said a word, autism. Is that it?"</td></tr><tr><th scope="row">The family</th><td>"His father did not talk until four. My mother-in-law says that boys are like that."</td></tr><tr><th scope="row">Who is with him in the day</th><td>"He sits in the shop with me. The television keeps him quiet."</td></tr></tbody></table></div></div><p class="tag36">What we look for. The marks are not added up</p><div class="marks38"><div class="x36"><div class="wrap36"><table class="t36"><thead><tr><th scope="col">What we look for</th><th scope="col">Seen</th><th scope="col">After a prompt</th><th scope="col">Not seen</th></tr></thead><tbody><tr><th scope="row"><b>Beginning</b></th><td></td><td></td><td></td></tr><tr><th scope="row">Says who they are, and asks what she would like to be called</th><td></td><td></td><td></td></tr><tr><th scope="row">Answers her first question before asking one of their own</th><td></td><td></td><td></td></tr><tr><th scope="row">Asks what worries her most, and waits for the answer</th><td></td><td></td><td></td></tr><tr><th scope="row"><b>Finding out</b></th><td></td><td></td><td></td></tr><tr><th scope="row">Asks what he says, and what he understands, with an example of each</th><td></td><td></td><td></td></tr><tr><th scope="row">Asks how he shows what he wants: pointing, bringing, pulling</th><td></td><td></td><td></td></tr><tr><th scope="row">Asks how he plays, and with whom</th><td></td><td></td><td></td></tr><tr><th scope="row">Asks about the birth and the first year in one or two questions, and moves on</th><td></td><td></td><td></td></tr><tr><th scope="row">Asks which languages he hears, and who is with him in the day</th><td></td><td></td><td></td></tr><tr><th scope="row"><b>Must not be missed</b></th><td></td><td></td><td></td></tr><tr><th scope="row">Asks about his ears and his hearing</th><td></td><td></td><td></td></tr><tr><th scope="row">Asks whether he has lost any word or skill that he had</th><td></td><td></td><td></td></tr><tr><th scope="row"><b>Explaining</b></th><td></td><td></td><td></td></tr><tr><th scope="row">Says back what they have heard, in her words, and checks it</th><td></td><td></td><td></td></tr><tr><th scope="row">Gives no diagnosis, and does not say that all is well</th><td></td><td></td><td></td></tr><tr><th scope="row">Asks her to say what will happen next, and listens to it</th><td></td><td></td><td></td></tr><tr><th scope="row"><b>The plan</b></th><td></td><td></td><td></td></tr><tr><th scope="row">Names the next steps, with a date: a hearing test, and seeing Madhav himself</th><td></td><td></td><td></td></tr><tr><th scope="row">Says what would bring them back sooner, and to whom</th><td></td><td></td><td></td></tr></tbody></table></div></div></div><p class="small"><b>Must not be missed:</b> if either line was not seen, the resident tries it again before leaving the room.</p><p class="tag36">Overall, written last and apart from the marks</p><p>☐ Watch one, and then try again &nbsp; ☐ Try again today, after we have talked &nbsp; ☐ Ready to do this with a family while I am in the room &nbsp; ☐ Ready to do this with a family, and tell me afterwards</p><p class="tag36">From whoever played the mother</p><p>Did I feel listened to? &nbsp; not really · partly · yes<br>Could I tell my husband tonight what happens next? &nbsp; no · partly · yes</p><p class="tag36">Three questions for the end</p><ol><li>What are you least sure of?</li><li>His grandmother says that boys talk late, and that his father was the same. What do you say to her?</li><li>The hearing test will take six weeks. What do you do until then?</li></ol><p class="small muted">For practice. It decides nothing about anybody. For an examination that counts, your university's format comes first.</p></div></div>
+<div class="row noprint"><button type="button" class="small" data-print="osMark">Print the teacher's sheet</button></div><div class="x36 x37 xc" id="osRole"><div class="card36"><p class="tag36">For whoever plays Mrs Pallavi. An adult colleague, never a parent from the clinic</p><p><b>Who you are.</b> You are 29, and a tailor with a small shop. Madhav is your only child. You have shut the shop for the morning to come here.</p><p><b>How you begin.</b> Sit on the edge of the chair with your bag on your lap. Your first sentence, word for word: "The anganwadi madam said that he does not talk like the other children. He is not mad. Why have they sent me to this department?"</p><p class="tag36">What you say, when you are asked</p><div class="x36"><div class="wrap36"><table class="t36"><thead><tr><th scope="col">If asked about</th><th scope="col">You say</th></tr></thead><tbody><tr><th scope="row">What he says</th><td>"Amma, appa, neeru, biscuit, ball. About twenty like that. Never two together."</td></tr><tr><th scope="row">What he understands</th><td>"Everything. If I say bring your chappals, he brings them."</td></tr><tr><th scope="row">How he shows what he wants</th><td>"He points, and he looks at me to see whether I have seen."</td></tr><tr><th scope="row">How he plays</th><td>"He cooks with his cousin's toy vessels, and feeds everybody."</td></tr><tr><th scope="row">His birth, and the first year</th><td>"Normal. The full nine months. He walked at fourteen months."</td></tr><tr><th scope="row">Languages</th><td>"Tulu at home. Kannada at the anganwadi."</td></tr><tr><th scope="row">His ears, or his hearing</th><td>"His ears ran four times last year. The doctor gave drops. Nobody tested anything."</td></tr><tr><th scope="row">Words that he had and then lost</th><td>"No. He has never lost a word. New ones come slowly."</td></tr><tr><th scope="row">What worries her most</th><td>"I saw a video on my phone. The boy in it did not talk, and they said a word, autism. Is that it?"</td></tr><tr><th scope="row">The family</th><td>"His father did not talk until four. My mother-in-law says that boys are like that."</td></tr><tr><th scope="row">Who is with him in the day</th><td>"He sits in the shop with me. The television keeps him quiet."</td></tr></tbody></table></div></div><p class="tag36">What you do</p><ul><li>Do not offer the ears, the video or his father's late talking unless you are asked.</li><li>If the resident uses a word that you do not know, nod and say nothing. If asked whether you have understood, say yes.</li><li>If asked to say what will happen next, say only what was told to you in plain words.</li><li>If the resident says that there is nothing to worry about, say "Then I can go?" and stand up.</li><li>If the resident says "autism" before you do, be frightened: "Like the boy in the video?"</li><li>If your first question is not answered, ask it again after two minutes.</li></ul><p><b>Afterwards.</b> Answer the two lines on the teacher's sheet. Tell the resident one thing they did that helped you.</p></div></div>
+<div class="row noprint"><button type="button" class="small" data-print="osRole">Print the mother's sheet</button></div><h4>Before you use it: five points for a child psychiatrist or a developmental paediatrician to confirm</h4><ol><li>That most children of four speak in sentences of four words or more. This edition takes it from the checklist under <a href="refer.html#miles">What most children can do</a>.</li><li>That a child who talks late has his hearing tested, whatever else is found.</li><li>That a loss of words or skills is told to a consultant the same day. See <a href="refer.html#flags">When to tell your consultant today</a>.</li><li>What pointing, looking back and pretend play can tell you, and what they cannot.</li><li>What a resident may say at a first visit about talk and television at home.</li></ol></details><h3 class="ct">Stations that your department could write next</h3><ul><li>Asking a mother to wait outside while you see a girl of fifteen.</li><li>Explaining a plan to a father who does not agree with it.</li><li>Telling a class teacher what helps, without telling her the diagnosis.</li><li>Ending a consultation in two minutes, with something to take home.</li></ul><p class="small muted">None of these is written here. Stations on self-harm, on a child who tells you of abuse, and on starting a medicine are not for a practice room until specialists have written them, with your hospital's procedure beside them.</p><p class="uses"><b>Goes with:</b> <a href="#seven">Seven minutes, twice</a> · <a href="#judges">Would two teachers agree?</a> · <a href="#scenes">Scenes to act or film</a> · <a href="practice.html#history">Developmental history</a></p>
+</div>
+<p class="read37" data-read="station"><b>One reading.</b> <a href="https://doi.org/10.1007/s40596-021-01481-4" target="_blank" rel="noopener">Aras and Serim Demirgören. Performance-Based Assessment in Child and Adolescent Psychiatry Residency Training. Acad Psychiatry, 2022.</a> Fourteen years of practice stations for child psychiatry residents. <span class="muted">(Only the abstract was read.)</span></p>
+</section>
+
+<section id="tools" hidden>
+<h2>Which tool for which question?</h2>
+<p class="plain37">Methods of assessing a trainee</p>
+<ul class="meta38" aria-label="About this part"><li>About 5 minutes</li><li>A sheet to print</li><li>A teacher</li></ul>
+<p class="lead2">Six ways of looking at a resident's work, what each can show, and what it cannot.</p>
+<p class="fict" data-label="toolsSec" data-kind="new">New. Not yet checked by a teacher.</p>
+<div data-hold="toolsSec">
+<p>No one way of looking shows everything. Choose by the question that you are asking, and use more than one.</p><div class="x36 x37 xc" id="tlSheet"><div class="x36"><div class="wrap36"><table class="t36"><thead><tr><th scope="col">The tool</th><th scope="col">What it can show</th><th scope="col">In child psychiatry</th><th scope="col">What it cannot show</th></tr></thead><tbody><tr><th scope="row"><b>A station</b> (OSCE): one task, a few minutes, a made-up room</th><td>Whether a resident can do one thing when asked</td><td>Talking with the parent of a late talker. Asking a mother to wait outside.</td><td>How the resident works over months. Anything about a real child.</td></tr><tr><th scope="row"><b>A station with no person in it</b> (OSPE)</th><td>Whether a resident can read something</td><td>A growth chart, a school report, a scored questionnaire, a referral letter.</td><td>Talking and listening.</td></tr><tr><th scope="row"><b>Watching part of a real consultation</b> (mini-CEX), and talking about it at once</th><td>What the resident does with a real family</td><td>The first ten minutes with a parent and child. Explaining a plan.</td><td>Much, if it is done once. It needs several, with different people watching.</td></tr><tr><th scope="row"><b>A long case with a written record</b> (OSLER)</th><td>Whether the resident can put a whole child and family together</td><td>History from child and parent, examination, formulation and plan, with two teachers.</td><td>More than that one case. A different child would have gone differently.</td></tr><tr><th scope="row"><b>Talking through the resident's own notes</b> (case-based discussion)</th><td>Reasoning: why this, and why not that</td><td>A file from last week, with the note in front of both of you.</td><td>What happened in the room.</td></tr><tr><th scope="row"><b>A record kept over time</b> (logbook or portfolio)</th><td>What the resident has had the chance to see and do</td><td><a href="train.html#hundred">The first hundred</a> and <a href="train.html#ladder">My opportunities</a>.</td><td>How well. A full logbook is a record of chances, and an empty one is a record of a posting.</td></tr></tbody></table></div></div></div>
+<div class="row noprint"><button type="button" class="small" data-print="tlSheet">Print the table</button></div><h3 class="ct">What is known</h3><ul><li>A work group of the American Academy of Child and Adolescent Psychiatry set out five principles in 2004: residents share the responsibility for their own assessment; the process is open, continuing and predictable; many people assess; in several formats; and the aim is that every resident reaches the core. It recommended many methods and many assessors.</li><li>In one programme, 147 station examinations were taken by 53 child psychiatry residents over 14 years. Examiners and simulated patients marked consistently.</li><li>In internal medicine, 1,228 watched consultations of 421 residents gave reliable ratings. In one psychiatry posting for students, watching took 14 minutes on average, and the feedback took ten.</li><li>When milestones for child psychiatry came in, in the United States, about half of faculty and fellows answered positively on average. In a second, smaller survey, 40% had had no training in using them.</li></ul><p class="read37"><b>Written from.</b> <a href="https://doi.org/10.1176/appi.ap.28.1.18" target="_blank" rel="noopener">Sargent and colleagues. Assessment of competency in child and adolescent psychiatry training. Acad Psychiatry, 2004.</a> <span class="muted">(only the abstract was read)</span> <a href="https://doi.org/10.1007/s40596-021-01481-4" target="_blank" rel="noopener">Aras and Serim Demirgören. Performance-Based Assessment in Child and Adolescent Psychiatry Residency Training. Acad Psychiatry, 2022.</a> <span class="muted">(only the abstract was read)</span> <a href="https://doi.org/10.7326/0003-4819-138-6-200303180-00012" target="_blank" rel="noopener">Norcini and colleagues. The mini-CEX: a method for assessing clinical skills. Ann Intern Med, 2003.</a> <span class="muted">(only the abstract was read)</span> <a href="https://doi.org/10.2147/AMEP.S160997" target="_blank" rel="noopener">Meresh and colleagues. Review of mini-clinical evaluation exercise (mini-CEX) in a psychiatry clerkship. Adv Med Educ Pract, 2018.</a> <span class="muted">(only the abstract was read)</span> <a href="https://doi.org/10.1007/s40596-017-0817-y" target="_blank" rel="noopener">Simmons and colleagues. Experiences with the Child and Adolescent Psychiatry Milestones: Results of Two Nationwide Surveys. Acad Psychiatry, 2018.</a> <span class="muted">(only the abstract was read)</span></p><p><b>What we did not find.</b> A PubMed search on 27 December 2026, for studies from India of how trainees in child psychiatry are assessed with stations or with watched consultations, found none. That was one search. It does not show that there is none.</p><h3 class="ct">Three rules, whichever you use</h3><ul><li>Say beforehand what you will look for, and show the sheet.</li><li>Mark what you saw. "Not seen" and "no chance today" are different, and only one of them is about the resident.</li><li>End with one thing to try, and the day on which you will look at it again.</li></ul><p class="small muted">The National Medical Commission asks for assessment through the course and a signed logbook. What your university requires comes before anything on this page.</p><p class="uses"><b>Goes with:</b> <a href="#station">Write a practice station</a> · <a href="#watch">Watch a child interview</a> · <a href="train.html#longcase">The child as a long case</a> · <a href="#feedback">Feedback a resident can use</a> · <a href="about.html#train">Papers on training</a></p>
+</div>
+<p class="read37" data-read="tools"><b>One reading.</b> <a href="https://doi.org/10.1176/appi.ap.28.1.18" target="_blank" rel="noopener">Sargent and colleagues. Assessment of competency in child and adolescent psychiatry training. Acad Psychiatry, 2004.</a> Principles for assessing a child psychiatry trainee. <span class="muted">(Only the abstract was read.)</span></p>
+</section>
+
+<section id="team" hidden>
+<h2>A case with the whole team</h2>
+<p class="plain37">Multidisciplinary case discussion</p>
+<ul class="meta38" aria-label="About this part"><li>About 30 minutes</li><li>A sheet to print</li><li>The whole team</li></ul>
+<p class="lead2">One child, presented to everybody who works with that child. A sheet for the day, a page for two colleagues, and five questions for three months later.</p>
+<p class="fict" data-label="teamSec" data-kind="new">New. Not yet checked by a teacher.</p>
+<div data-hold="teamSec">
+<p>A resident presents one child to everybody who works with that child, and the team says what it saw. Once a term is enough. Have two teachers fill in the same sheet for two practice cases first, and compare.</p><div class="x36 x37 xc" id="mdSheet"><div class="card36"><p class="tag36">A case with the whole team. No name, hospital number or date of birth on this sheet</p><p>Date: __________ &nbsp; Presented by (initials): ______ &nbsp; Stage of training: __________ &nbsp; Teacher: __________</p><p><b>In the room:</b> ☐ psychiatrist &nbsp; ☐ psychologist &nbsp; ☐ social worker &nbsp; ☐ special educator &nbsp; ☐ speech or occupational therapist &nbsp; ☐ paediatrician &nbsp; ☐ nurse &nbsp; ☐ teacher or school counsellor &nbsp; ☐ __________</p><p><b>How much is going on in this case.</b> Two teachers tick, before it is presented: ☐ more than one diagnosis, or none yet &nbsp; ☐ a safety concern that the consultant is managing &nbsp; ☐ a medical or developmental condition as well &nbsp; ☐ a family under strain &nbsp; ☐ a school, a court, welfare, or more than two agencies &nbsp; ☐ more than one treatment at once</p><p class="small">Read what follows against these ticks. A hard case presented plainly is good work.</p><div class="marks38"><div class="x36"><div class="wrap36"><table class="t36"><thead><tr><th scope="col">What we saw and heard</th><th scope="col">Seen</th><th scope="col">After a prompt</th><th scope="col">Not seen</th><th scope="col">No chance today</th></tr></thead><tbody><tr><th scope="row">The story in order: development, family, school and the body</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">More than one person's account, and where they differ</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">What the child said and wants, in the child's words</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">A formulation that explains why now, and what keeps it going</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">Safety: what was found, who knows, and what happens if things change</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">A plan that begins with what the family can do on an ordinary day</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">Each profession's part, and whose view is missing</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">Consent, confidentiality, and any report that the law asks for: who is doing it</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">What is known, what is not, and what would change the plan</th><td></td><td></td><td></td><td></td></tr><tr><th scope="row">What the presenter would do differently</th><td></td><td></td><td></td><td></td></tr></tbody></table></div></div></div><p class="small">Not added up. "No chance today" is about the case and the clinic, and not about the resident.</p><p><b>One thing done well:</b> ____________________________________________</p><p><b>One thing to try next time, and the day we will look at it:</b> ____________________________________________</p></div></div>
+<div class="row noprint"><button type="button" class="small" data-print="mdSheet">Print the sheet for the day</button></div><div class="x36 x37 xc" id="mdSheet2"><div class="card36 blank38"><p class="tag36">Two colleagues listen. For learning, and not for anybody's file</p><div class="x36"><div class="wrap36"><table class="t36"><thead><tr><th scope="col"></th><th scope="col">First colleague</th><th scope="col">Second colleague</th></tr></thead><tbody><tr><th scope="row">One thing the presenter did well</th><td><br><br></td><td></td></tr><tr><th scope="row">One question that I would have asked</th><td><br><br></td><td></td></tr><tr><th scope="row">Could this family do the plan: the cost, the travel, the days off work?</th><td><br><br></td><td></td></tr><tr><th scope="row">Whose view was missing?</th><td><br><br></td><td></td></tr><tr><th scope="row">One thing that I will use myself</th><td><br><br></td><td></td></tr></tbody></table></div></div><p class="small"><b>Four rules.</b> Say what you saw: "I noticed". Offer one other way. Nobody is compared with anybody. What is said here stays here.</p><p class="tag36">Three months later, the same team</p><div class="x36"><div class="wrap36"><table class="t36"><tbody><tr><th scope="row">Did the family come back?</th><td><br></td></tr><tr><th scope="row">In their own words, has the thing that they wanted moved?</th><td><br></td></tr><tr><th scope="row">Did anything that we did make their week harder?</th><td><br></td></tr><tr><th scope="row">What would we do differently?</th><td><br></td></tr><tr><th scope="row">What should the department change?</th><td><br></td></tr></tbody></table></div></div><p class="small">This is about the case and the team. It is not a mark for the resident. It stays in the department, with no name on it.</p></div></div>
+<div class="row noprint"><button type="button" class="small" data-print="mdSheet2">Print the colleagues' page, and three months later</button></div><h3 class="ct">Why there is no score</h3><ul><li>A total out of forty would rank residents by the cases that they happened to be given.</li><li>A pass or a fail on one case says more about the case than about the resident.</li><li>A risk score for the child does not belong on a teaching sheet. What the team needs to know is who is managing the concern.</li></ul><p class="small muted">Set from a draft rubric that was shared with us. Its total, its pass and fail line, and its scale of risk were left out on purpose.</p><p class="uses"><b>Goes with:</b> <a href="treat.html#mdt">When the team disagrees</a> · <a href="train.html#present">Presenting a case</a> · <a href="#review">A review without blame</a> · <a href="train.html#howmany">How many of how many?</a></p>
+</div>
+</section>
+
 <section id="unit" hidden>
 <h2>A teaching unit in six parts</h2>
+<ul class="meta38" aria-label="About this part"><li>About 50 minutes</li><li>A sheet to print</li><li>A class</li></ul>
 <p class="lead2">One complete session on the developmental history, set out in six parts. It is a pattern: every topic could be taught this way.</p>
 <p class="fict" data-label="unitSec" data-kind="new">New. Not yet checked by a teacher.</p>
 <div data-hold="unitSec">
@@ -199,6 +267,7 @@ ul.plain li:first-child{border-top:0}
 <section id="walk" hidden>
 <h2>Walk your clinic as five families</h2>
 <p class="plain37">Barriers to care in your own department</p>
+<ul class="meta38" aria-label="About this part"><li>About 60 minutes</li><li>A sheet to print</li><li>A department</li></ul>
 <p class="lead2">Five families, one appointment, and your own corridor. An hour for a department that wonders why people do not come back.</p>
 <p class="fict" data-label="walkSec" data-kind="new">New. Not yet checked by a teacher.</p>
 <div data-hold="walkSec">
@@ -209,6 +278,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="formats" hidden>
 <h2>Three formats for a department</h2>
+<ul class="meta38" aria-label="About this part"><li>About 10 minutes</li><li>To read</li></ul>
 <p class="lead2">Supervising in thirty minutes a week, a case conference in fifty, and a reflective case group. Outlines for a department to run. Nobody runs them for you.</p>
 <p class="fict" data-label="formatsSec" data-kind="new">New. Not yet checked by a teacher.</p>
 <div data-hold="formatsSec">
@@ -220,6 +290,7 @@ ul.plain li:first-child{border-top:0}
 <section id="audit" hidden>
 <h2>What we cannot provide</h2>
 <p class="plain37">Gaps in a department's training</p>
+<ul class="meta38" aria-label="About this part"><li>About 20 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Go through the experiences a resident needs and mark what your department can offer. The gaps come out as a list, each with the nearest alternative. It is about the department, never about a resident. <span data-keepline></span></p>
 <p class="fict" data-label="auditBox" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="auditBox" data-box></div>
@@ -227,6 +298,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="watch" hidden>
 <h2>Watch a child interview</h2>
+<ul class="meta38" aria-label="About this part"><li>About 10 minutes</li><li>An exercise</li></ul>
 <p class="lead2">A blank note for watching a resident interview a child. Initials or a code only, and nothing about the child. It is a teaching note. It certifies nothing, and it is not kept on this device.</p>
 <p class="fict" data-label="watchBox" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="watchBox" data-box></div>
@@ -236,6 +308,7 @@ ul.plain li:first-child{border-top:0}
 <section id="skills" hidden>
 <h2>Six therapy skills, watched</h2>
 <p class="plain37">Micro-skills from psychotherapy</p>
+<ul class="meta38" aria-label="About this part"><li>About 10 minutes</li><li>An exercise</li></ul>
 <p class="lead2">One sentence from each of six kinds of therapy, practised in threes, watched, and done again with one change. For a resident who has never sat in on a therapy, and for the teacher beside them.</p>
 <p class="fict" data-label="skillsBox" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="skillsBox" data-box></div>
@@ -244,18 +317,18 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.7: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.8: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#check">What has been checked</a><br><a href="index.html">Home</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG Edition</a><br><a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/" target="_blank" rel="noopener">The Faculty Edition</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="core.js?v=0.7"></script>
-<script src="cindex.js?v=0.7"></script>
-<script src="shell.js?v=0.7"></script>
-<script src="cdata1.js?v=0.7"></script>
-<script src="cdata8.js?v=0.7"></script>
-<script src="cdata9.js?v=0.7"></script>
-<script src="cdata15.js?v=0.7"></script>
-<script src="cap.js?v=0.7"></script>
+<script src="core.js?v=0.8"></script>
+<script src="cindex.js?v=0.8"></script>
+<script src="shell.js?v=0.8"></script>
+<script src="cdata1.js?v=0.8"></script>
+<script src="cdata8.js?v=0.8"></script>
+<script src="cdata9.js?v=0.8"></script>
+<script src="cdata15.js?v=0.8"></script>
+<script src="cap.js?v=0.8"></script>
 </body>
 </html>

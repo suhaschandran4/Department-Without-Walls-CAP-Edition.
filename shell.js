@@ -71,14 +71,27 @@
     var first = footCol.firstChild, m = D.device();
     if (first && first.nodeType === 3) first.textContent = m === 'own' ? 'Everything you enter stays on this device.' : (m === 'shared' ? 'Shared device: nothing you enter is kept after you close this tab.' : 'Nothing you enter is kept until you say this is your own device.');
   }
+  var ENT = 'dwwc.entered';
+  function entered() { try { return sessionStorage.getItem(ENT) === '1'; } catch (e) { return false; } }
+  function onData() { return /about\.html$/.test(location.pathname) && location.hash === '#data'; }
   function devBar() {
     var old = $('.devbar'); if (old) old.remove(); document.body.classList.remove('hasdev');
     if (D.device() !== '') return;
+    if (!entered() && !onData()) return;   /* 0.8: asked when it first matters, and on the page about your data. Until then nothing is kept after the tab closes */
     var db = document.createElement('div'); db.className = 'devbar noprint'; db.setAttribute('role', 'region'); db.setAttribute('aria-label', 'Saving on this device');
     db.innerHTML = '<p><b>Is this your own phone or computer?</b> <span class="lng">Until you answer, nothing you type is kept after you close this tab.</span><span class="sht">Until you answer, nothing is kept after this tab closes.</span></p><div class="row"><button type="button" class="primary small" data-dev="own">Yes, save my work here</button><button type="button" class="small" data-dev="shared">No, it is shared</button></div>';
     document.body.appendChild(db); document.body.classList.add('hasdev');
   }
   function devAll() { footMode(); keepLines(); devBar(); }
+  (function () {
+    var set0 = D.store.set, QUIET = { ui: 1, meta: 1, last: 1 };
+    D.store.set = function (k, v) {
+      var r = set0.apply(D.store, arguments);
+      if (!QUIET[k] && D.device() === '' && !entered()) { try { sessionStorage.setItem(ENT, '1'); } catch (e) {} devBar(); }
+      return r;
+    };
+  })();
+  window.addEventListener('hashchange', function () { if (D.device() === '') devBar(); });
   devAll();
   if (D.onDevice) D.onDevice(devAll);
   document.addEventListener('click', function (e) {
@@ -109,7 +122,8 @@
   }
   if (tabsNav) D.tabs(tabsNav, function (h) {
     try {
-      var a = $('#tabs a[href="#' + h + '"]'), t = a ? a.textContent : '';
+      var a = $('#tabs a[href="#' + h + '"]'), t = a ? a.textContent : '', cp = document.getElementById('crumbPart');
+      if (cp) cp.innerHTML = t ? '<i aria-hidden="true">\u203a</i><b>' + E(t) + '</b>' : '';
       if (a && tabsNav.scrollWidth > tabsNav.clientWidth + 2) tabsNav.scrollLeft = Math.max(0, a.offsetLeft - tabsNav.offsetLeft - 16);   /* on a phone the row of tabs scrolls: keep the open one in view */
       if (t && D.device() === 'own') D.store.set('last', { h: location.pathname.split('/').pop() + '#' + h, t: t, p: (document.querySelector('h1') || {}).textContent || '' });
     } catch (e) {}
@@ -141,10 +155,11 @@
   }
   var SAY = {
     now: ['If this is about a real child, now', ['Stop here. Stay with the child, or see that somebody does.', '<b>Tell your consultant, or the senior on duty, now.</b> By telephone, not by message. If there is no answer, the next one.', 'Use your hospital\'s emergency number. Do not send the family home to come back tomorrow.'], 'Nobody reads what you type here, and nobody will call you. <b>If this is about you and not a patient,</b> tell someone near you now, or call Tele MANAS on <a href="tel:14416">14416</a>. It is free, day and night.'],
-    protect: ['If this is about a real child, now', ['Listen. Thank the child for telling you. Do not ask to hear it again, and do not promise to keep it secret.', '<b>Tell your consultant today, before the family leaves.</b> Write the child\'s own words, and the time.', 'If it may be a sexual offence, telling a senior is not yet the report that the law speaks of. Ask who will make it, and when. <a href="beyond.html#law">Where it is written</a>'], 'If the child is not safe to go home, treat it as an emergency.'],
+    protect: ['If this is about a real child, now', ['<b>Safety and the body come first.</b> If the child is hurt, or is not safe to go home, treat it as an emergency.', 'Listen. Thank the child for telling you. Do not ask to hear it twice, and do not promise to keep it secret.', '<b>Tell your consultant, or the senior on duty, now.</b> By telephone, not by message. If there is no answer, the next senior, and the duty doctor.', 'If it may be a sexual offence, <b>a report goes to the Special Juvenile Police Unit or the local police</b> (POCSO Act, section 19). Telling a senior is not that report. It is made without waiting: not at the end of the day, and not tomorrow. The Act puts the duty on any person who knows of it, and names no one whose leave is needed.', 'Your hospital\'s written procedure says who sends it. Follow it, and do not let it wait. Write the child\'s own words and the time in the hospital\'s record. Never write them on this website.'], 'This website cannot receive a report, and nobody reads what you type here. If somebody tells you that it can wait until tomorrow, say that it cannot, and tell your consultant. <a href="beyond.html#law">Where it is written</a>'],
     change: ['If the change is sudden, or the child looks ill', ['It is a medical question first. A doctor examines the child now.', '<b>Drowsy, confused, a fit, cannot be woken, not drinking: the emergency department.</b>', 'Then tell your consultant, today.'], 'If someone in the room may be hurt: fewer people, more space, and call for help early.']
   };
   function panel(k) { var s = SAY[k]; return '<div class="nowp" data-now="' + k + '" role="group" aria-label="' + E(s[0]) + '"><p class="nowt">' + s[0] + '</p><ol>' + s[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' + numbers(k) + '<p class="small">' + s[2] + '</p></div>'; }
+  $$('[data-nowhere]').forEach(function (d) { var k = d.getAttribute('data-nowhere'); if (SAY[k]) d.innerHTML = panel(k); });   /* 0.8: the same words stand on the page about law, so that there is one wording and not two */
   D.openNow = function (k) { D.modal('If a child is in danger now', panel(SAY[k] ? k : 'now') + '<p class="small"><a href="refer.html#flags">What to tell a consultant the same day, topic by topic</a></p>', [{ label: 'Close' }]); };
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-opennow]'); if (b) { e.preventDefault(); D.openNow(b.getAttribute('data-opennow')); return; }
@@ -201,7 +216,7 @@
       if (fixed) h += '<li class="fixd">Showing <b>' + E(fixed) + '</b>. <button type="button" class="small" data-exact>Search for "' + E(q.value.trim()) + '" instead</button></li>';
       if (full.length) { cnt.textContent = full.length > 12 ? 'The 12 nearest of ' + full.length : full.length + (full.length === 1 ? ' result' : ' results'); h += full.slice(0, 12).map(function (r) { return row(r[2]); }).join(''); }
       else if (part.length) { cnt.textContent = 'Nothing has all of those words. The nearest:'; h += part.slice(0, 6).map(function (r) { return row(r[2]); }).join(''); }
-      else { cnt.textContent = 'No exact match. Try a symptom, a task or an abbreviation.'; h += '<li><a href="index.html#all">See everything on one page</a></li><li><a href="about.html#later">What is not here yet</a></li>'; }
+      else { cnt.textContent = k ? 'There is no exercise on this here yet. What to do now is above.' : 'No exact match. Try a symptom, a task or an abbreviation.'; h += '<li><a href="index.html#all">See everything on one page</a></li><li><a href="about.html#later">What is not here yet</a></li>'; }
       res.innerHTML = h;
     }
     q.addEventListener('input', function () { exact = false; show(); });
@@ -285,7 +300,7 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-report]'); if (!a) return; e.preventDefault();
     var where = (document.querySelector('h1') || {}).textContent + ' ' + location.hash, mail = (CFG.feedback || {}).email || '';
-    var text = 'Department Without Walls, Child and Adolescent Psychiatry Edition, version ' + (CFG.version || '') + '\nWhere: ' + where + '\n\nWhat is wrong:\n\nWhat it should say:\n\nYour name and post, if you are willing to be named as a reviewer:\n';
+    var text = 'Department Without Walls, Child and Adolescent Psychiatry Edition, version ' + (CFG.version || '') + '\nWhere: ' + where + '\n\nPlease write nothing here about a real child, a real family or a real resident.\n\nWhat is wrong:\n\nWhat it should say:\n\nYour name and post, if you are willing to be named as a reviewer:\n';
     if (mail) D.modal('Report an error', '<p>Send this to <b>' + E(mail) + '</b>. Do not include anything about a real child.</p><textarea readonly id="mText"></textarea>', [{ label: 'Copy the text', primary: true, fn: function () { D.copy(text); return true; } }, { label: 'Open in email', fn: function () { location.href = 'mailto:' + mail + '?subject=' + encodeURIComponent('DWW CAP Edition: an error') + '&body=' + encodeURIComponent(text); } }, { label: 'Close' }]);
     else D.showText('Report an error', text, 'Copy this and send it to the toolkit team.');
     var ta = document.getElementById('mText'); if (ta) ta.value = text;

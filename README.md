@@ -1,6 +1,6 @@
 # Department Without Walls: Child and Adolescent Psychiatry Edition
 
-Version 0.7. Nothing in it has been checked by a teacher yet.
+Version 0.8. Nothing in it has been checked by a teacher yet.
 
 A static website. It has no accounts and no database, nothing in it counts or follows readers, and nothing a reader types, ticks or searches for leaves their device. No AI runs inside it. The company that serves the pages keeps its own record of the internet addresses that ask for them, as every website host does.
 
@@ -33,7 +33,7 @@ Each exercise, tool and sheet has an id. When a teacher has checked one, add it 
 
 The line under its heading then names the reviewer and the date. With `withhold: true`, only the parts listed there are shown.
 
-The 140 ids: beforeBox, histSec, talkSec, tenminSec, askingSec, invisibleBox, wordsBox, handoverBox, secondBox, todayBox, langsSec, phrasesSec, debriefBox, repeatBox, roomwBox, observeBox, describeBox, clockBox, earlyBox, contextBox, agesBox, turningBox, growBox, archiveBox, simBox, pairBox, againBox, stepsBox, voicesBox, detectiveBox, quietBox, assumeBox, negativeBox, changeBox, lensesBox, twoBox, fourpsBox, calibBox, prevdxBox, questionBox, testdayBox, scoreBox, opinionBox, threeBox, wrongsBox, strengthsBox, agendaBox, burdenBox, weekBox, uncertainBox, understoodBox, disagreeBox, repairBox, meetingBox, carerBox, goalsBox, abcBox, differenceBox, openingsBox, mdtBox, leaveSec, adultsBox, takeBox, waitBox, lostBox, housesBox, graphBox, editBox, nochildBox, nowordsBox, flopBox, schoolBox, missingBox, futureBox, writingSec, referralBox, bedsideBox, wardBox, cnoteSec, kitSec, serviceSec, lawSec, pathsBox, firstdaySec, planBox, postingBox, nounitBox, elsewhereSec, ladderBox, hundredBox, casemixBox, presentBox, longcaseBox, vivaBox, fiveBox, aloneBox, journalBox, howmanyBox, thesisSec, enoughBox, mindBox, hiddenBox, blindBox, becomingBox, boundsBox, feedbackBox, reviewBox, designSec, roomBox, cardstBox, classesBox, scenesBox, sevenSec, judgesBox, unitSec, walkSec, formatsSec, auditBox, watchBox, skillsBox, keepsBox, firstBox, failedBox, blameBox, medmapBox, digitalSec, appsBox, machineBox, phoneBox, reviewsSec, twelveBox, mapBox, commonBox, flagsSec, examSec, mseSec, milesSec, testsSec, termsBox, diariesSec.
+The 146 ids: beforeBox, histSec, talkSec, tenminSec, askingSec, invisibleBox, wordsBox, handoverBox, secondBox, todayBox, langsSec, phrasesSec, debriefBox, repeatBox, roomwBox, observeBox, describeBox, clockBox, earlyBox, contextBox, agesBox, turningBox, growBox, archiveBox, simBox, pairBox, againBox, stepsBox, voicesBox, detectiveBox, quietBox, assumeBox, negativeBox, changeBox, lensesBox, twoBox, fourpsBox, calibBox, prevdxBox, questionBox, testdayBox, scoreBox, opinionBox, threeBox, wrongsBox, strengthsBox, agendaBox, burdenBox, weekBox, uncertainBox, understoodBox, disagreeBox, repairBox, meetingBox, carerBox, goalsBox, abcBox, differenceBox, openingsBox, mdtBox, leaveSec, adultsBox, takeBox, heardBox, waitBox, lostBox, housesBox, graphBox, editBox, nochildBox, nowordsBox, flopBox, schoolBox, missingBox, futureBox, writingSec, referralBox, bedsideBox, wardBox, cnoteSec, kitSec, serviceSec, lawSec, pathsBox, firstdaySec, planBox, postingBox, nounitBox, elsewhereSec, distanceSec, ladderBox, hundredBox, casemixBox, presentBox, longcaseBox, vivaBox, fiveBox, aloneBox, journalBox, howmanyBox, thesisSec, enoughBox, mindBox, hiddenBox, blindBox, thinkBox, becomingBox, boundsBox, feedbackBox, reviewBox, designSec, roomBox, cardstBox, classesBox, scenesBox, sevenSec, judgesBox, stationSec, toolsSec, teamSec, unitSec, walkSec, formatsSec, auditBox, watchBox, skillsBox, keepsBox, firstBox, failedBox, blameBox, medmapBox, digitalSec, appsBox, machineBox, phoneBox, reviewsSec, twelveBox, mapBox, commonBox, flagsSec, examSec, mseSec, milesSec, testsSec, termsBox, diariesSec.
 
 Three of them, mindBox, hiddenBox and threeBox, hold reasoning drafted by the build. Their line says so until a reviewer is recorded.
 
@@ -45,6 +45,10 @@ Three of them, mindBox, hiddenBox and threeBox, hold reasoning drafted by the bu
 
 They are then public, so use work numbers only. A reader can also add numbers for themselves, on Academic training, The first day. Those stay on their own device.
 
+## The notice on reporting
+
+What to do when a child tells you of abuse is written once, in shell.js (look for `protect:`). The same words open from the search and stand on the page about law. They say that a report of a sexual offence is made without waiting. No lawyer and no child protection team has read them. Before you release your copy, have your hospital's legal cell read them, and change them to match your own written procedure.
+
 ## Showing less
 
 For a first release that teachers have read, set `onlyFirst: true` in config.js. The edition then shows only the 25 parts listed under `first`, and the tabs of all the others disappear. Change the list to suit what has been read.
@@ -53,7 +57,13 @@ To take away single parts, name them under `hold`, for example `hold: ['commonBo
 
 ## Answers that wait
 
-Most exercises open an answer only after the reader has written a few words, or has said that they answered aloud. What is typed stays on the page and is not kept. A teacher with a room can turn this off on the About page, under Settings, or under Run it with a room.
+Most exercises open an answer only after the reader has written a few words, has said that they answered aloud, or has said that they cannot answer yet. What is typed stays on the page and is not kept. A teacher with a room can turn this off on the About page, under Settings, or under Run it with a room.
+
+## Addresses, and the question about the device
+
+One of the ten paired referrals can be opened by name, as in reason.html#pair:yes. The names are dates, sheet, film, yes, exam, corridor, tick, update, eighty and observer. The old numbers still work, so do not change the order of the ten.
+
+A reader is asked whether the device is their own only when they first enter something that could be kept, and on the page about their data. Until they answer, nothing is kept after the tab closes.
 
 ## The look
 
@@ -65,4 +75,4 @@ Change `version` in config.js, `V` at the top of sw.js, and the `?v=` on every p
 
 ## What it is not
 
-It is not a document of the NMC, the NBEMS or any university. It gives no doses and does not assess risk. It says where the law is written, and not what it means. No lawyer has checked that page. Nothing done in it counts as supervised clinical work.
+It is not a document of the NMC, the NBEMS or any university. It gives no doses and does not assess risk. It says where the law is written, and not what it means. No lawyer has checked that page, or the notice on reporting. The minutes shown under each title are estimates that nobody has timed. Nothing done in it counts as supervised clinical work.

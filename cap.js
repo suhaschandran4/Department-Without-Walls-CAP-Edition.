@@ -28,8 +28,12 @@
     window.addEventListener('afterprint', done); D.printPage(); setTimeout(done, 1500);
   }
   /* an address may name a case or a card: refer.html#common:4 opens the fifth. pick(n) is told the number, now and whenever the address changes */
-  function byAddress(sid, len, pick) {
-    function go() { var m = new RegExp('^#' + sid + ':(\\d+)$').exec(location.hash || ''); if (m && +m[1] < len) { pick(+m[1]); return true; } return false; }
+  function byAddress(sid, len, pick, keys) {
+    function go() {
+      var m = new RegExp('^#' + sid + ':([a-z0-9]+)$').exec(location.hash || ''), n; if (!m) return false;
+      n = /^\d+$/.test(m[1]) ? +m[1] : (keys || []).indexOf(m[1]);   /* 0.8: a name of its own, so that the address does not depend on its place in the list. A number still works */
+      if (n >= 0 && n < len) { pick(n); return true; } return false;
+    }
     window.addEventListener('hashchange', go); return go();
   }
   function me() { var m = D.store.get('me', {}) || {}; return m.role || ''; }
@@ -42,17 +46,19 @@
   function gate(id, key, show, a, words) {
     a = a || 'show';
     if (direct()) return '<p class="small muted">Answer aloud or on paper first.</p><div class="row">' + btn(show, a, null, 'primary small') + '</div>';
-    return '<div class="commit" data-gk="' + id + ':' + key + '"><label for="cm_' + id + '">' + E(words || 'Your answer, in a few words') + '</label><textarea id="cm_' + id + '" rows="2" aria-describedby="cg_' + id + '"></textarea><p class="small muted" id="cg_' + id + '" aria-live="polite">It stays on this page and is not kept. No names, no hospital numbers.</p><div class="row">' + btn(show, a, null, 'primary small') + btn('I have said it aloud', a, 'aloud') + '</div></div>';
+    return '<div class="commit" data-gk="' + id + ':' + key + '"><label for="cm_' + id + '">' + E(words || 'Your answer, in a few words') + '</label><textarea id="cm_' + id + '" rows="2" aria-describedby="cg_' + id + '"></textarea><p class="small muted" id="cg_' + id + '" aria-live="polite">It stays on this page and is not kept. No names, no hospital numbers.</p><div class="row">' + btn(show, a, null, 'primary small') + btn('I have said it aloud', a, 'aloud') + btn('I cannot answer this yet: show me', a, 'cannot', 'linkb look38') + '</div></div>';
   }
   function stopped(b) {
     var g = b.closest('.commit'); if (!g) return false;
     var t = g.querySelector('textarea'), v = (t.value || '').trim(), k = g.getAttribute('data-gk'), m = g.querySelector('[aria-live]');
     if (b.getAttribute('data-n') === 'aloud') { SAID[k] = ''; return false; }
+    if (b.getAttribute('data-n') === 'cannot') { SAID[k] = CANNOT; return false; }   /* 0.8: nobody should have to type nonsense to see an answer */
     if (D.idCheck && D.idCheck(v)) { m.textContent = 'Take out what looks like a hospital number first.'; t.focus(); return true; }
     if (v.split(/\s+/).filter(Boolean).length < 2 && v.length < 8) { m.textContent = 'Write a few words first, or say it aloud and press the other button. It is the trying that teaches.'; g.classList.add('nudge'); t.focus(); return true; }
     SAID[k] = v; return false;
   }
-  function yours(id, key) { var v = SAID[id + ':' + key]; return v ? '<p class="yours"><span>You wrote</span>' + E(v) + '</p>' : ''; }
+  var CANNOT = '\u0001';
+  function yours(id, key) { var v = SAID[id + ':' + key]; return v === CANNOT ? '<p class="yours"><span>You looked first</span>That is a fair thing to do. Come back to this one in a few days, and try it before you look.</p>' : v ? '<p class="yours"><span>You wrote</span>' + E(v) + '</p>' : ''; }
   function forget(id, pre) { Object.keys(SAID).forEach(function (k) { if (k.indexOf(id + ':' + (pre || '')) === 0) delete SAID[k]; }); }
   D.redrawAll = function () { REDRAW.forEach(function (f) { f(); }); };
 
@@ -757,7 +763,11 @@
     function cur(v) { return P.filter(function (p) { return p.k === v.k; })[0]; }
     function draw(f) {
       var v = get(), p = cur(v), h = '';
-      if (!p || !mini) h += (mini ? '<p class="tdt">Ten minutes a day</p><p class="small">One part at a time. How long do you have for child psychiatry?</p>' : '') + (X.pathWho || []).map(function (w) {
+      if (mini && !p) h += '<p class="tdt">Ten minutes a day</p><p class="small">One part at a time. How long is your posting?</p><div class="list37" role="group" aria-label="On a posting during residency">' + P.slice(0, 3).map(function (x, i) { return btn(x.t, 'path', i, 'small', false); }).join('') + '</div><details class="more38"><summary>Other paths: one clinic a week, no unit, fellowship or DM</summary>' + (X.pathWho || []).map(function (w) {
+        var L = P.map(function (x, i) { return i > 2 && x.who === w[0] ? btn(x.t, 'path', i, 'small', false) : ''; }).join('');
+        return L ? '<p class="small phw">' + E(w[1]) + '</p><div class="list37" role="group" aria-label="' + E(w[1]) + ', other paths">' + L + '</div>' : '';
+      }).join('') + '</details>';
+      else if (!p || !mini) h += (X.pathWho || []).map(function (w) {
         return '<p class="' + (mini ? 'small phw' : 'q36') + '">' + E(w[1]) + '</p><div class="list37" role="group" aria-label="' + E(w[1]) + '">' + P.map(function (x, i) { return x.who === w[0] ? btn(x.t, 'path', i, 'small', x === p) : ''; }).join('') + '</div>';
       }).join('');
       if (p) {
@@ -851,7 +861,7 @@
       $('mapOut').innerHTML = h || '<p class="given36">Nothing matches. Try fewer words, or another filter.</p>';
       $('mapCount').textContent = 'Showing ' + rows.length + ' of ' + all.length + '.' + (S.q && rows.length ? ' ' + hit.length + ' named in the challenge itself.' : '');
     }
-    box.innerHTML = '<div class="card36 b36" id="mapSum"><p><b>Of ' + all.length + ' challenges:</b> ' + ST.map(function (x) { return n(x[0]) + ' ' + (X.mapSay || {})[x[0]]; }).join('; ') + '.</p><p class="small muted">The list is a planning document, not a count of how common each problem is. "Practised here" means an exercise exists. It does not mean anyone has learnt it, and none of the exercises has been checked by a teacher.</p></div>' +
+    box.innerHTML = '<div class="card36 b36" id="mapSum"><p><b>Of ' + all.length + ' challenges:</b> ' + ST.map(function (x) { return n(x[0]) + ' ' + (X.mapSay || {})[x[0]]; }).join('; ') + '.</p><p class="small muted">The list is a planning document, not a count of how common each problem is. "An exercise is here" means only that one exists. It does not mean that anyone has learnt it, and none of the exercises has been checked by a teacher.</p></div>' +
       '<div class="f37"><div><label for="mapQ">Find a word</label><input type="search" id="mapQ" autocomplete="off"></div></div><details class="card36 mapfd" id="mapFd"' + (window.innerWidth > 640 ? ' open' : '') + '><summary>Choose by where it stands, by stage, or by what there is to do</summary><div id="mapF"></div></details><p class="small muted" id="mapCount" aria-live="polite"></p><div id="mapOut"></div>';
     filters(); list();
     wire(box, function (a, v) {
@@ -1181,7 +1191,7 @@
             h += '<p class="q36">' + E(O.other) + '</p><p class="small muted">' + E(O.othernote) + '</p>' + picker(O.other, P.map(function (i) { return it.v[i].n; }), P.indexOf(S.o), 'oth', true);
             if (S.o >= 0) { var w = it.v[S.o]; h += card(tag(w.n) + qa(it, w, all) + '<p><b>' + E(it.dec[w.r]) + '.</b> ' + E(w.why) + '</p>' + said(w.say), true, ' data-oth'); }
           }
-          h += '<div class="row">' + (S.c < L.length - 1 ? btn('Next', 'pick', S.c + 1, 'primary small') : '') + btn('Ask other things', 'again') + '</div>' + tail(id, true);
+          h += '<div class="row">' + (S.c < L.length - 1 ? btn('Next', 'pick', S.c + 1, 'primary small') : '') + btn('Ask other things', 'again') + '</div>' + tail(id, O.clinical !== false);
         }
       }
       box.innerHTML = h; if (f) focusTo(box, f);
@@ -1208,7 +1218,7 @@
     }
     function draw(f) {
       var p = P[S.c], V = S.v, W = V === 'A' ? 'B' : 'A', k = S.c + '.', h = picker(O.pick, P.map(function (x) { return x.t; }), S.c, 'pick', true);
-      h += card(tag(p.d) + '<h3 class="ct">' + E(p.t) + '</h3>' + told(p.ref), false, ' data-case') + '<p class="q36"' + (S.st === 0 ? ' data-cur' : '') + '>' + E(p.q) + '</p>';
+      h += card(tag(p.w || p.d) + '<h3 class="ct">' + E(p.t) + '</h3>' + told(p.ref), false, ' data-case') + '<p class="q36"' + (S.st === 0 ? ' data-cur' : '') + '>' + E(p.q) + '</p>';
       if (S.st === 0) h += gate(id, k + 'a', O.show, 'go', 'What you would ask or say');
       else {
         h += card(yours(id, k + 'a') + ul(p.f), true, ' data-ans="0"') + card(tag(O.now) + told(p[V]), false, ' data-ver="' + V + '"') + '<p class="q36"' + (S.st === 1 ? ' data-cur' : '') + '>' + E(O.q2) + '</p>';
@@ -1218,7 +1228,7 @@
           if (S.y >= 0) {
             h += card('<p class="verdict" tabindex="-1"><b>' + E(S.y === p.xr ? 'That is right.' : 'Think again.') + '</b> ' + E(p.xa) + '</p>', true) + card(tag(O.other) + told(p[W]), false, ' data-ver="' + W + '"');
             if (S.st === 2) h += '<p class="q36">' + E(O.q4) + '</p><div class="row">' + btn(O.show4, 'go', null, 'primary small') + '</div>';
-            else h += card(ul(p['r' + W.toLowerCase()]), true, ' data-ans="2"') + card(tag(O.safe) + '<p>' + E(p.safe) + '</p>' + tag(O.short) + '<p>' + E(p.short) + '</p>') + card(tag(O.later) + '<p>' + E(p.later) + '</p>' + tag(O.adv) + '<p>' + E(p.adv) + '</p>' + (p.l ? '<p class="uses"><b>Practise this:</b> <a href="' + p.l[0] + '">' + E(p.l[1]) + '</a></p>' : '')) + '<p class="given36"><b>To keep:</b> ' + E(O.keep) + '</p><div class="row">' + (S.c < P.length - 1 ? btn(O.nxt, 'pick', S.c + 1, 'primary small') : '') + btn('Start this one again', 'again') + '</div>' + tail(id, true);
+            else h += card(ul(p['r' + W.toLowerCase()]) + (p.same ? '<p class="small"><b>' + E(O.sameNote) + '</b></p>' : ''), true, ' data-ans="2"') + card(tag(O.about) + '<p><b>' + E(p.d) + '.</b> ' + E(p.k || '') + '</p>' + tag(O.safe) + '<p>' + E(p.safe) + '</p>' + tag(O.short) + '<p>' + E(p.short) + '</p>') + card(tag(O.later) + '<p>' + E(p.later) + '</p>' + tag(O.adv) + '<p>' + E(p.adv) + '</p>' + (p.l ? '<p class="uses"><b>Practise this:</b> <a href="' + p.l[0] + '">' + E(p.l[1]) + '</a></p>' : '')) + '<p class="given36"><b>To keep:</b> ' + E(O.keep) + '</p><div class="row">' + (S.c < P.length - 1 ? btn(O.nxt, 'pick', S.c + 1, 'primary small') : '') + btn('Start this one again', 'again') + '</div>' + tail(id, true);
           }
         }
       }
@@ -1232,7 +1242,31 @@
       else if (a === 'yn') { S.y = +n; draw('.verdict'); }
       else if (a === 'tp') printEl($('pairT'));
     });
-    reset(0); REDRAW.push(function () { draw(); }); if (!byAddress('pair', P.length, function (n) { reset(n); draw(); })) draw();
+    reset(0); REDRAW.push(function () { draw(); }); if (!byAddress('pair', P.length, function (n) { reset(n); draw(); }, P.map(function (p) { return p.key; }))) draw();
+  }
+
+  /* ================= 0.8: what they heard. One sentence said at the door, what five people did with it, and the sentence said again ================= */
+  function heard(id, H, O) {
+    var box = boxOf(id); if (!box || !H) return;
+    var S;
+    function reset(c) { S = { c: c, st: 0 }; forget(id, c + '.'); }
+    function draw(f) {
+      var it = H[S.c], k = S.c + '.', h = picker(O.pick, H.map(function (x) { return x.title; }), S.c, 'pick', true);
+      h += card(tag(it.tag) + '<h3 class="ct">' + E(it.title) + '</h3>' + ps(it.lines) + tag(O.setting) + said(it.said), false, ' data-case') + '<p class="q36">' + E(O.q1) + '</p>';
+      if (S.st === 0) h += gate(id, k + 'a', O.show1, 'go', 'What each of them might do');
+      else {
+        h += card(yours(id, k + 'a') + '<table class="heard38"><thead><tr><th scope="col">' + E(O.who) + '</th><th scope="col">' + E(O.heard) + '</th><th scope="col">' + E(O.did) + '</th></tr></thead><tbody>' + it.people.map(function (p) { return '<tr><th scope="row">' + E(p[0]) + '</th><td data-h="' + E(O.heard) + '">' + E(p[1]) + '</td><td data-h="' + E(O.did) + '">' + E(p[2]) + '</td></tr>'; }).join('') + '</tbody></table><p class="kid38">' + E(it.child) + '</p>', true, ' data-ans="0"') + '<p class="q36">' + E(O.q2) + '</p>';
+        if (S.st === 1) h += gate(id, k + 'b', O.show2, 'go', 'The sentence, said again');
+        else h += card(yours(id, k + 'b') + tag(O.model) + it.parts.map(function (p) { return '<p class="part36"><span>' + E(p[0]) + '</span>' + E(p[1]) + '</p>'; }).join(''), true, ' data-ans="1"') + '<p class="given36">' + E(O.note) + '</p><div class="row">' + (S.c < H.length - 1 ? btn(O.next, 'pick', S.c + 1, 'primary small') : '') + btn('Start this one again', 'again') + '</div>' + tail(id, true);
+      }
+      box.innerHTML = h; if (f) focusTo(box, f);
+    }
+    wire(box, function (a, n) {
+      if (a === 'pick') { reset(+n); draw('[data-case]'); }
+      else if (a === 'again') { reset(S.c); draw('[data-case]'); }
+      else if (a === 'go') { S.st++; draw('[data-ans="' + (S.st - 1) + '"]'); }
+    });
+    reset(0); REDRAW.push(function () { draw(); }); if (!byAddress('heard', H.length, function (n) { reset(n); draw(); })) draw();
   }
 
   /* ================= 0.7: how many of how many? Four numbers, and one sentence that can be defended ================= */
@@ -1276,6 +1310,8 @@
   sort('adultsBox', X.adults, { pick: 'Children', col: true }); words('takeBox', X.take, X.takeOpt); sort('waitBox', X.wait, { pick: 'Two families', col: true }); leap('lostBox', X.lost, X.lostOpt); matrix('housesBox', X.houses); look('graphBox', X.graph, X.graphOpt); sort('editBox', X.edit, { pick: 'Children' });
   branch('nochildBox', X.nochild, X.nochildOpt); branch('nowordsBox', X.nowords, X.nowordsOpt); sort('flopBox', X.flop, { pick: 'Where the plans came from' }); pair('pairBox', X.pair, X.pairOpt);
   look('appsBox', X.apps, X.appsOpt); sort('machineBox', X.machine, X.machineOpt); sort('phoneBox', X.phone, X.phoneOpt); sort('judgesBox', X.judges, X.judgesOpt); howmany('howmanyBox', X.howmany);
+  /* 0.8 */
+  heard('heardBox', X.heard, X.heardOpt); look('thinkBox', X.think, X.thinkOpt);
   /* clinical practice */
   companion('beforeBox', X.companion); consult('invisibleBox', X.invisible); words('wordsBox', X.reword); sort('todayBox', X.today, { pick: 'Visits' }); leap('handoverBox', X.handover); reveal('secondBox', X.second, 'Return visits'); debrief('debriefBox', X.debrief); reveal('repeatBox', X.repeat, 'Kinds of moment', { clinical: false, next: 'Another kind of moment' }); branch('roomwBox', X.roomw, { pick: 'Moments', moment: 'What is happening', q: 'What do you do?', reply: 'What you do', next: 'Next moment', after: 'Try the others too. Then act it out with a colleague, and change places.' });
   /* the developing child */

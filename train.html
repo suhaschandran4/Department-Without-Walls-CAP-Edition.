@@ -12,9 +12,9 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="config.js?v=0.7"></script>
+<script src="config.js?v=0.8"></script>
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwc.device')?L:S,u=JSON.parse(s.getItem('dwwc.ui')||S.getItem('dwwc.ui')||'{}'),h=document.documentElement;var k=typeof u.skin==='string'?u.skin:((window.DWW_CONFIG||{}).skin||'');if(/^(terra|navy|plum)$/.test(k))h.setAttribute('data-skin',k);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.7">
+<link rel="stylesheet" href="styles.css?v=0.8">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -51,10 +51,11 @@ ul.plain li:first-child{border-top:0}
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls<span class="edition" title="Child and Adolescent Psychiatry Edition">CAP Edition</span></a>
-<nav class="nav" aria-label="Sections"><a href="practice.html">Clinic</a><a href="reason.html">Cases</a><a href="refer.html">Reference</a><a href="train.html" aria-current="page">Training</a><a href="super.html">Teach</a><a href="index.html#all">More</a></nav>
+<nav class="nav" aria-label="Sections"><a href="practice.html">Clinic</a><a href="reason.html">Cases</a><a href="refer.html">Reference</a><a href="train.html" aria-current="page">Training</a><a href="super.html">Teach</a><a href="index.html#all">All parts</a></nav>
 </div></header>
 <noscript><div class="wrap"><div class="note"><p><b>The exercises on this page need JavaScript, which is switched off.</b> The sheets below can still be read. If a real child may be in danger, do not look here: stay with the child, tell your consultant or the senior on duty now, and use your hospital's emergency number, or 112. The Child Helpline is 1098, day and night.</p></div></div><style>main section[hidden]{display:block!important}.tabs{flex-wrap:wrap}.homefab{display:none}</style></noscript>
 <main class="wrap">
+<nav class="crumb38 noprint" aria-label="Where you are"><a href="index.html">Home</a><i aria-hidden="true">›</i><a href="index.html#all">All parts</a><span class="cpg"><i aria-hidden="true">›</i><b>Academic training</b></span><span id="crumbPart"></span></nav>
 <div class="pagehead">
 <svg class="pfold" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 23L24 9l15 14v18H9z"/><path class="ac" d="M9 23h30"/><path d="M20 41V31h8v10"/></svg>
 <div class="doorplate"><i></i>Academic training</div>
@@ -62,11 +63,12 @@ ul.plain li:first-child{border-top:0}
 <p class="lead">The posting you have, a record of what you have had the chance to do, presenting, the examination, and the first year on your own. For the whole of residency, use the <a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">PG Edition</a>.</p>
 </div>
 <div class="note safety" role="note"><p><b>If a real child may be at risk of harm, stop.</b> Nothing on this site replaces your hospital's procedure, and no exercise here should delay you. <button type="button" class="small" data-opennow="now">What to do, and whom to call</button></p></div>
-<nav class="tabs" id="tabs" aria-label="Academic training sections"><a href="#paths">Ten minutes a day</a><a href="#firstday">The first day</a><a href="#plan">Plan my weeks</a><a href="#posting">One child, twelve weeks</a><a href="#nounit">Without a child psychiatry unit</a><a href="#elsewhere">Posted to another hospital</a><a href="#ladder">My opportunities</a><a href="#hundred">The first hundred</a><a href="#casemix">My liaison work</a><a href="#present">Presenting a case</a><a href="#longcase">The child as a long case</a><a href="#viva">Viva questions</a><a href="#five">Five to go over</a><a href="#alone">The first year alone</a><a href="#journal">Evidence to practice</a><a href="#howmany">How many of how many?</a><a href="#thesis">Thesis questions</a></nav>
+<nav class="tabs" id="tabs" aria-label="Academic training sections"><a href="#paths">Ten minutes a day</a><a href="#firstday">The first day</a><a href="#plan">Plan my weeks</a><a href="#posting">One child, twelve weeks</a><a href="#nounit">Without a child psychiatry unit</a><a href="#elsewhere">Posted to another hospital</a><a href="#distance">A teacher who is somewhere else</a><a href="#ladder">My opportunities</a><a href="#hundred">The first hundred</a><a href="#casemix">My liaison work</a><a href="#present">Presenting a case</a><a href="#longcase">The child as a long case</a><a href="#viva">Viva questions</a><a href="#five">Five to go over</a><a href="#alone">The first year alone</a><a href="#journal">Evidence to practice</a><a href="#howmany">How many of how many?</a><a href="#thesis">Thesis questions</a></nav>
 
 <section id="paths">
 <h2>Ten minutes a day</h2>
 <p class="plain37">Fixed learning paths</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Eight fixed paths. Six are for a posting during residency, among them one for a clinic once a week, one for a college with no child psychiatry unit, and one week on what happens at home. Two are for a fellowship or DM. Choose one and it hands you one part at a time. <span data-keepline></span></p>
 <p class="fict" data-label="pathsBox" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="pathsBox" data-box></div>
@@ -74,16 +76,21 @@ ul.plain li:first-child{border-top:0}
 
 <section id="firstday" hidden>
 <h2>The first day of a posting</h2>
+<ul class="meta38" aria-label="About this part"><li>About 5 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Seven things to find out before the first clinic, whether the posting is in your own college or another.</p>
 <p class="fict" data-label="firstdaySec" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="numsBox" data-box></div>
 <div data-hold="firstdaySec">
 <div class="x36 x37 xc" id="fdSheet"><div class="card36 b36"><p class="tag36">Seven things to find out, and write on a card</p><ol><li>Who is responsible for my teaching here? Get a name.</li><li>When are they available, and how do I reach them?</li><li>Whom do I call about a child I am worried about, in working hours and after them?</li><li>What may I do alone, what with someone present, and what only watch?</li><li>Where is the child protection procedure written down, and who is the named person?</li><li>If I have come from another college: who signs for this posting, and do I take a problem to someone here or at home?</li><li>When will someone watch me with a child, and when will we talk about it?</li></ol></div><p class="given36"><b>If nobody can answer the first three by the end of the first week,</b> tell your head of department. It is a reasonable thing to ask.</p><p class="small muted">For supervisors: a resident who arrives to no answers learns to stop asking. Ten minutes on the first morning is the cheapest teaching you will do.</p></div><div class="row noprint"><button type="button" class="small" data-print="fdSheet">Print the card</button></div>
 </div>
+<h3 class="ct">For supervisors: two welcome sheets</h3><p>A resident who arrives to a filled-in sheet knows whom to ring on the first evening. Fill in the blanks once for your department, and change the names each time. The sheets say nothing about what a university or a regulator requires.</p><div class="x36 x37 xc" id="wlSheet"><div class="card36"><p class="tag36">Welcome to the posting. For the department to fill in. Nothing on this sheet comes from a regulator</p><p>First morning: come to __________________ at ________, and ask for __________________.</p><p>Your supervisor here: __________________ &nbsp; By day, ring: __________________ &nbsp; At night: __________________ &nbsp; The hospital's emergency number: __________</p><p><b>What you may do here.</b> Your supervisor ticks one box in each row, and signs. It is for this posting only. Signed: ______________ Date: ________</p><div class="x36"><div class="wrap36"><table class="t36"><thead><tr><th scope="col">Task</th><th scope="col">With a senior in the room</th><th scope="col">With a senior nearby</th><th scope="col">Tell them the same day</th></tr></thead><tbody><tr><th scope="row">First talk with a parent</th><td></td><td></td><td></td></tr><tr><th scope="row">Seeing a child or an adolescent alone</th><td></td><td></td><td></td></tr><tr><th scope="row">Writing the note</th><td></td><td></td><td></td></tr><tr><th scope="row">Speaking to a school</th><td></td><td></td><td></td></tr><tr><th scope="row">Any prescription</th><td></td><td></td><td></td></tr><tr><th scope="row">A report or a certificate</th><td></td><td></td><td></td></tr></tbody></table></div></div><p><b>Always ring, without waiting:</b></p><ul><li>Any thought or act of self-harm.</li><li>A child who may not be safe, at home or anywhere else.</li><li>Anybody frightened or angry in the room, yourself included.</li><li>A child who is drowsy or confused, or who has stopped eating, speaking or moving.</li><li>Any prescription, certificate or legal step that you are not sure of.</li></ul><p class="small">Asking early is good judgement.</p><p><b>By the end of the first week:</b> ______________________________________________</p><p>Somebody will watch you with a family on: __________ &nbsp; We will look back together on: __________</p><p><b>Where things are:</b> the child protection procedure ____________ &nbsp; consent and admission forms ____________ &nbsp; the list of schools and services ____________ &nbsp; your logbook ____________</p><p><b>If you are finding it hard,</b> tell __________________. Tell us early. It is part of the work.</p><p><b>Six questions to ask in your first week</b></p><ol><li>What may I do alone today, and how does that change?</li><li>Who watches me with a family, and when?</li><li>Whom do I ring about a child, by day and at night?</li><li>How many cases, presentations and logbook entries are expected of me here?</li><li>How do I raise a worry about safety, workload or how somebody behaves, and who will listen?</li><li>What happens if I am ill, or need leave?</li></ol></div></div>
+<div class="row noprint"><button type="button" class="small" data-print="wlSheet">Print the sheet for a posting</button></div><div class="x36 x37 xc" id="wfSheet"><div class="card36"><p class="tag36">Welcome: fellowship or DM. For the programme to fill in. Lengths, duties and rules differ between institutes</p><p>Your guide: __________________ &nbsp; Clinical supervisor: __________________ &nbsp; Supervisor for therapy: __________________</p><p>A fixed hour of supervision every week: day __________ time __________. It happens when nothing has gone wrong, too.</p><p><b>What you may do without asking first.</b> Each line is added by your supervisor, with a date and a signature.</p><div class="x36"><div class="wrap36"><table class="t36"><thead><tr><th scope="col">Task</th><th scope="col">From (date)</th><th scope="col">Signed</th></tr></thead><tbody><tr><th scope="row">&nbsp;</th><td></td><td></td></tr><tr><th scope="row">&nbsp;</th><td></td><td></td></tr><tr><th scope="row">&nbsp;</th><td></td><td></td></tr><tr><th scope="row">&nbsp;</th><td></td><td></td></tr></tbody></table></div></div><p><b>What always comes to a consultant, whoever you are:</b></p><ul><li>Any thought or act of self-harm.</li><li>A child who may not be safe, at home or anywhere else.</li><li>Anybody frightened or angry in the room, yourself included.</li><li>A child who is drowsy or confused, or who has stopped eating, speaking or moving.</li><li>Any prescription, certificate or legal step that you are not sure of.</li></ul><p><b>Whom you supervise:</b> __________________. You answer for what they do under you. Watch part of each assessment, see the plan before the family leaves, and say what you saw on the same day.</p><p><b>Teaching that you will give:</b> __________________ &nbsp; Who will watch you teach, and when: __________________</p><div class="x36"><div class="wrap36"><table class="t36"><thead><tr><th scope="col">Where you will work</th><th scope="col">From and to</th><th scope="col">Who supervises</th></tr></thead><tbody><tr><th scope="row">Out-patients</th><td></td><td></td></tr><tr><th scope="row">Ward or day care</th><td></td><td></td></tr><tr><th scope="row">Emergencies</th><td></td><td></td></tr><tr><th scope="row">Paediatric wards</th><td></td><td></td></tr><tr><th scope="row">Schools and the community</th><td></td><td></td></tr><tr><th scope="row">Therapy, with supervision</th><td></td><td></td></tr><tr><th scope="row">Reports and certificates</th><td></td><td></td></tr></tbody></table></div></div><p><b>Thesis or project:</b> topic by __________ &nbsp; protocol to the ethics committee by __________</p><p><b>Where you stand today:</b> fill in <i>My opportunities</i> with your guide in the first fortnight. It records what you have had the chance to do. It is not a mark.</p><p><b>Six questions to ask in your first week</b></p><ol><li>What may I do alone today, and how does that change?</li><li>Who watches me with a family, and when?</li><li>Whom do I ring about a child, by day and at night?</li><li>How many cases, presentations and logbook entries are expected of me here?</li><li>How do I raise a worry about safety, workload or how somebody behaves, and who will listen?</li><li>What happens if I am ill, or need leave?</li></ol></div></div>
+<div class="row noprint"><button type="button" class="small" data-print="wfSheet">Print the sheet for a fellowship or DM</button></div><p class="uses"><b>Goes with:</b> <a href="#ladder">My opportunities</a> · <a href="super.html#design">Design a posting</a> · <a href="refer.html#flags">When to tell your consultant today</a> · <a href="#elsewhere">Posted to another hospital</a></p>
 </section>
 
 <section id="plan" hidden>
 <h2>Plan my weeks</h2>
+<ul class="meta38" aria-label="About this part"><li>About 10 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Say whether you come every day or once a week, for how long, and what your hospital has. You get a list for each week or each clinic, and a second list of what cannot be done here and what would open it. <span data-keepline></span></p>
 <p class="fict" data-label="planBox" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="planBox" data-box></div>
@@ -93,6 +100,7 @@ ul.plain li:first-child{border-top:0}
 <section id="posting" hidden>
 <h2>One child, twelve weeks</h2>
 <p class="plain37">One case across a whole posting</p>
+<ul class="meta38" aria-label="About this part"><li>About 15 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Mallika, 9, comes in the first week of your posting. Meet her once a week until you leave. Each week uses a different part of the edition. <span data-keepline></span></p>
 <p class="fict" data-label="postingBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="postingBox" data-box></div>
@@ -100,6 +108,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="nounit" hidden>
 <h2>Without a child psychiatry unit</h2>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Many colleges have no child psychiatrist. Tick what there is within reach. Each service can teach a part of child psychiatry, and the page says which parts still need a specialist.</p>
 <p class="fict" data-label="nounitBox" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="nounitBox" data-box></div>
@@ -108,6 +117,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="elsewhere" hidden>
 <h2>Posted to another hospital</h2>
+<ul class="meta38" aria-label="About this part"><li>About 5 minutes</li><li>A sheet to print</li></ul>
 <p class="lead2">A page to send before you go, what to ask to see, and a page to bring home. For residents, and for the units that receive them.</p>
 <p class="fict" data-label="elsewhereSec" data-kind="new">New. Not yet checked by a teacher.</p>
 <div data-hold="elsewhereSec">
@@ -118,9 +128,22 @@ ul.plain li:first-child{border-top:0}
 </div>
 </section>
 
+<section id="distance" hidden>
+<h2>A teacher who is somewhere else</h2>
+<p class="plain37">Tele-mentoring and supervision at a distance</p>
+<ul class="meta38" aria-label="About this part"><li>About 4 minutes</li><li>To read</li></ul>
+<p class="lead2">Four ways of learning from a child psychiatrist in another city, and what each needs before it begins.</p>
+<p class="fict" data-label="distanceSec" data-kind="new">New. Not yet checked by a teacher.</p>
+<div data-hold="distanceSec">
+<p>Where there is no child psychiatrist, some of the teaching can come down a wire. These are four ways in which it is done. This edition runs none of them, and neither does IToP.</p><div class="x36"><div class="wrap36"><table class="t36"><thead><tr><th scope="col">The way</th><th scope="col">What happens</th><th scope="col">What it needs first</th></tr></thead><tbody><tr><th scope="row"><b>A case hour on video</b></th><td>Several colleges, one child psychiatrist, and one case each time, invented or changed so that nobody could know the child.</td><td>A fixed hour. A rule that no child can be recognised. Somebody who writes down what was decided.</td></tr><tr><th scope="row"><b>A specialist joins your consultation</b></th><td>The family, you, and a child psychiatrist on a screen, in the same visit.</td><td>The family's consent. Agreement on who the treating doctor is. A private room. Your hospital's rule on consultations at a distance.</td></tr><tr><th scope="row"><b>Somebody watches you work</b></th><td>A teacher watches your consultations by video, and talks with you after each.</td><td>Consent each time, and the watcher's name told to the family. No recording, unless your hospital allows it and the family agrees.</td></tr><tr><th scope="row"><b>A recorded class</b></th><td>You watch it, and then talk about it with a colleague.</td><td>An hour that nobody can take away. One question to answer afterwards.</td></tr></tbody></table></div></div><h3 class="ct">What is known</h3><ul><li>A review found six programmes that taught child mental health to health workers who were not specialists, in poorer countries. They valued case discussions, role play and demonstrations that fitted where they worked, and wanted timetables that left room to think.</li><li>One national model in India, based at a mental health institution and paid for by the Government of India, trains people who work with children across professions, and offers tele-mentoring in several languages.</li></ul><p class="read37"><b>Written from.</b> <a href="https://doi.org/10.1007/s10597-021-00805-w" target="_blank" rel="noopener">Raj and colleagues. Child and Adolescent Mental Health Training Programs for Non-specialist Mental Health Professionals in Low and Middle Income Countries: A Scoping Review of Literature. Community Ment Health J, 2022.</a> <span class="muted">(only the abstract was read)</span> <a href="https://doi.org/10.1016/j.lansea.2022.100024" target="_blank" rel="noopener">Ramaswamy and colleagues. A transdisciplinary public health model for child and adolescent mental healthcare in low- and middle-income countries. Lancet Reg Health Southeast Asia, 2022.</a> <span class="muted">(only the abstract was read)</span></p><h3 class="ct">If your college has nobody</h3><ol><li>Tick what you do have, under <a href="#nounit">Without a child psychiatry unit</a>.</li><li>Ask your head of department to write to one department that has a child psychiatrist, for one hour a month.</li><li>Bring a case that has been changed so that nobody could know the child. Use <a href="#present">the six-minute sheet</a>.</li><li>Write down what was decided, and what you will do before the next hour.</li></ol><p class="small muted">Patients who answer back by computer, cameras that read a face, and rooms in virtual reality are not in this edition. <a href="about.html#later">Why not</a>. How to judge such a tool is practised under <a href="advanced.html#digital">A tool you did not write</a>.</p>
+</div>
+<p class="read37" data-read="distance"><b>One reading.</b> <a href="https://doi.org/10.1007/s10597-021-00805-w" target="_blank" rel="noopener">Raj and colleagues. Child and Adolescent Mental Health Training Programs for Non-specialist Mental Health Professionals in Low and Middle Income Countries: A Scoping Review of Literature. Community Ment Health J, 2022.</a> Six training programmes for people who are not specialists, and what they valued. <span class="muted">(Only the abstract was read.)</span></p>
+</section>
+
 <section id="ladder" hidden>
 <h2>My opportunities</h2>
 <p class="plain37">Record of training opportunities</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">A record of what you have had the chance to do, for you and your supervisor. It measures opportunity, not ability, and the site never calls anyone competent. <span data-keepline></span></p>
 <p class="fict" data-label="ladderBox" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="ladderBox" data-box></div>
@@ -129,6 +152,7 @@ ul.plain li:first-child{border-top:0}
 <section id="hundred" hidden>
 <h2>The first hundred</h2>
 <p class="plain37">A checklist of experiences</p>
+<ul class="meta38" aria-label="About this part"><li>About 4 minutes</li><li>An exercise</li></ul>
 <p class="lead2">A hundred things to see or do at least once, in ten sets. Mark what you have had the chance to do, and what your hospital cannot give you. Then take the gaps to your supervisor. <span data-keepline></span></p>
 <p class="fict" data-label="hundredBox" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="hundredBox" data-box></div>
@@ -137,6 +161,7 @@ ul.plain li:first-child{border-top:0}
 <section id="casemix" hidden>
 <h2>My liaison work</h2>
 <p class="plain37">Record of liaison work</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Twelve areas of work on a paediatric ward, and how far you have gone in each: watched, seen jointly, or seen and then reviewed. It records what you have had the chance to see, not how many children and not how well. <span data-keepline></span></p>
 <p class="fict" data-label="casemixBox" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="casemixBox" data-box></div>
@@ -145,6 +170,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="present" hidden>
 <h2>Presenting a case</h2>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Seven things that are said at every case conference and tell the listener very little. Say a better version of each. Then a sheet for six minutes.</p>
 <p class="fict" data-label="presentBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="presentBox" data-box></div>
@@ -154,6 +180,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="longcase" hidden>
 <h2>The child as a long case</h2>
+<ul class="meta38" aria-label="About this part"><li>About 12 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Two practice cases, against the clock: a child whose adult knows very little, and a boy who will not speak. Then a sheet for forty-five minutes.</p>
 <p class="fict" data-label="longcaseBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="longcaseBox" data-box></div>
@@ -163,6 +190,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="viva" hidden>
 <h2>Viva questions</h2>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Thirty-four questions in five areas. Answer aloud, then compare. The points are drafts for a teacher to correct.</p>
 <p class="fict" data-label="vivaBox" data-kind="ref"><b>For learning, not for deciding about a real child.</b> A child psychiatrist should read this before anyone relies on it. Not yet checked by a teacher.</p>
 <div id="vivaBox" data-box></div>
@@ -171,6 +199,7 @@ ul.plain li:first-child{border-top:0}
 <section id="five" hidden>
 <h2>Five to go over</h2>
 <p class="plain37">Spaced revision</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Words, viva questions and quick cases from across the edition. Say each answer aloud before you look. Five a day at most. <span data-keepline></span></p>
 <p class="fict" data-label="fiveBox" data-kind="ref"><b>For learning, not for deciding about a real child.</b> A child psychiatrist should read this before anyone relies on it. Not yet checked by a teacher.</p>
 <div id="fiveBox" data-box></div>
@@ -180,6 +209,7 @@ ul.plain li:first-child{border-top:0}
 <section id="alone" hidden>
 <h2>The first year alone</h2>
 <p class="plain37">Working without a specialist</p>
+<ul class="meta38" aria-label="About this part"><li>About 8 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Your first job, and no child psychiatrist for six hours. What to look after, what to share, and what to tell someone about today.</p>
 <p class="fict" data-label="aloneBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="aloneBox" data-box></div>
@@ -188,6 +218,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="journal" hidden>
 <h2>Evidence to practice</h2>
+<ul class="meta38" aria-label="About this part"><li>About 15 minutes</li><li>An exercise</li></ul>
 <p class="lead2">For journal club, and most useful to fellows and DM residents. Six questions to ask of any paper before you carry it into your clinic. <span data-keepline></span></p>
 <p class="fict" data-label="journalBox" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="journalBox" data-box></div>
@@ -197,6 +228,7 @@ ul.plain li:first-child{border-top:0}
 <section id="howmany" hidden>
 <h2>How many of how many?</h2>
 <p class="plain37">Honest denominators</p>
+<ul class="meta38" aria-label="About this part"><li>About 4 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Four numbers for anything that your clinic tries, and one sentence that you could defend. Change the numbers and watch the sentence.</p>
 <p class="fict" data-label="howmanyBox" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="howmanyBox" data-box></div>
@@ -206,6 +238,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="thesis" hidden>
 <h2>Thesis questions</h2>
+<ul class="meta38" aria-label="About this part"><li>About 10 minutes</li><li>An exercise</li></ul>
 <p class="lead2">Twelve questions about children that a resident can study in a hospital with no child psychiatry unit.</p>
 <p class="fict" data-label="thesisSec" data-kind="new">New. Not yet checked by a teacher.</p>
 <div data-hold="thesisSec">
@@ -219,18 +252,18 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.7: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.8: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#check">What has been checked</a><br><a href="index.html">Home</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG Edition</a><br><a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/" target="_blank" rel="noopener">The Faculty Edition</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="core.js?v=0.7"></script>
-<script src="cindex.js?v=0.7"></script>
-<script src="shell.js?v=0.7"></script>
-<script src="cdata1.js?v=0.7"></script>
-<script src="cdata8.js?v=0.7"></script>
-<script src="cdata13.js?v=0.7"></script>
-<script src="cdata14.js?v=0.7"></script>
-<script src="cap.js?v=0.7"></script>
+<script src="core.js?v=0.8"></script>
+<script src="cindex.js?v=0.8"></script>
+<script src="shell.js?v=0.8"></script>
+<script src="cdata1.js?v=0.8"></script>
+<script src="cdata8.js?v=0.8"></script>
+<script src="cdata13.js?v=0.8"></script>
+<script src="cdata14.js?v=0.8"></script>
+<script src="cap.js?v=0.8"></script>
 </body>
 </html>

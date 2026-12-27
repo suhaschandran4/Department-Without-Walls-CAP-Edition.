@@ -1,7 +1,7 @@
 /* Department Without Walls: Child and Adolescent Psychiatry Edition. The one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.7',
+  version: '0.8',
   updated: '2026-12-27',
 
   /* The look the edition opens in: 'terra', 'navy', 'plum', or '' for the look of the PG and Faculty Editions. A reader's own choice, made on the About page, is kept on their device and wins. */
@@ -26,7 +26,7 @@ window.DWW_CONFIG = {
   hold: [],
 
   /* The first parts proposed for teachers to read. With onlyFirst: true, these are the only parts the edition shows, and everything else is hidden.
-     A second group to read next, because residents will look things up in them: commonBox, flagsSec, lawSec, examSec, mseSec, milesSec, testsSec, earlyBox, simBox, againBox, stepsBox, pairBox, nowordsBox, waitBox, takeBox, machineBox, appsBox. */
+     A second group to read next, because residents will look things up in them: commonBox, flagsSec, lawSec, examSec, mseSec, milesSec, testsSec, earlyBox, simBox, againBox, stepsBox, pairBox, nowordsBox, waitBox, takeBox, machineBox, appsBox, heardBox, thinkBox. */
   first: ['firstdaySec', 'beforeBox', 'histSec', 'talkSec', 'wordsBox', 'roomwBox', 'debriefBox', 'observeBox', 'clockBox', 'voicesBox', 'detectiveBox', 'quietBox', 'twoBox', 'calibBox', 'testdayBox', 'wrongsBox', 'disagreeBox', 'uncertainBox', 'abcBox', 'schoolBox', 'wardBox', 'missingBox', 'pathsBox', 'postingBox', 'presentBox'],
   onlyFirst: false,
 
@@ -290,6 +290,48 @@ window.DWW_CONFIG = {
         "how": "The ten challenges were read. It names the NIMHANS battery in English, Kannada and Hindi, and the GLAD in English and Hindi."
     },
     {
+        "t": "26.2% of 451 young psychiatrists rated their training in child and adolescent psychiatry as poor or very poor",
+        "where": "Papers on training",
+        "src": "Grover S, Sahoo S, Srinivas B, Tripathi A, Avasthi A. Evaluation of psychiatry training in India: A survey of young psychiatrists under the aegis of research, education, and training foundation of Indian Psychiatric Society. Indian J Psychiatry. 2018;60(4):445-460. doi:10.4103/psychiatry.IndianJPsychiatry_334_18",
+        "d": "27 December 2026",
+        "how": "Only the abstract was read."
+    },
+    {
+        "t": "147 practice examinations with stations, 53 child psychiatry residents, 14 years",
+        "where": "Which tool for which question?",
+        "src": "Aras S, Serim Demirg\u00f6ren B. Performance-Based Assessment in Child and Adolescent Psychiatry Residency Training. Acad Psychiatry. 2022;46(1):31-39. doi:10.1007/s40596-021-01481-4",
+        "d": "27 December 2026",
+        "how": "Only the abstract was read. One programme."
+    },
+    {
+        "t": "Five principles of assessment, from a work group of the American Academy of Child and Adolescent Psychiatry",
+        "where": "Which tool for which question?",
+        "src": "Sargent J, Sexson S, Cuffe S, Drell M, Dugan T, Ferren P, et al. Assessment of competency in child and adolescent psychiatry training. Acad Psychiatry. 2004;28(1):18-26. doi:10.1176/appi.ap.28.1.18",
+        "d": "27 December 2026",
+        "how": "Only the abstract was read."
+    },
+    {
+        "t": "Adolescents as simulated patients: about one in five applicants was turned away at screening",
+        "where": "Write a practice station",
+        "src": "Hanson M, Tiberius R, Hodges B, MacKay S, McNaughton N, Dickens S, et al. Adolescent standardized patients: method of selection and assessment of benefits and risks. Teach Learn Med. 2002;14(2):104-13. doi:10.1207/S15328015TLM1402_07",
+        "d": "27 December 2026",
+        "how": "Only the abstract was read. The figure there is 21%."
+    },
+    {
+        "t": "Watching took 14 minutes and feedback ten, across 113 observed encounters",
+        "where": "Which tool for which question?",
+        "src": "Meresh E, Daniels D, Sharma A, Rao M, Mehta K, Schilling D. Review of mini-clinical evaluation exercise (mini-CEX) in a psychiatry clerkship. Adv Med Educ Pract. 2018;9:279-283. doi:10.2147/AMEP.S160997",
+        "d": "27 December 2026",
+        "how": "Only the abstract was read. Medical students, one centre."
+    },
+    {
+        "t": "Six programmes for non-specialists valued case discussion, role play and demonstration",
+        "where": "A teacher who is somewhere else",
+        "src": "Raj V, Raykar V, Robinson AM, Islam MR. Child and Adolescent Mental Health Training Programs for Non-specialist Mental Health Professionals in Low and Middle Income Countries: A Scoping Review of Literature. Community Ment Health J. 2022;58(1):154-165. doi:10.1007/s10597-021-00805-w",
+        "d": "27 December 2026",
+        "how": "Only the abstract was read."
+    },
+    {
         "t": "What the practical examination in MD Psychiatry contains: a long case, a neurology short case, a psychiatry short case and a viva",
         "where": "Academic training: The child as a long case",
         "src": "National Medical Commission. Guidelines for competency based postgraduate training programme for MD in Psychiatry. The copy on the website of the Kalinga Institute of Medical Sciences.",
@@ -386,6 +428,34 @@ window.DWW_CONFIG = {
         "src": "GitHub Docs. What is GitHub Pages? Section on data collection.",
         "d": "27 December 2026",
         "how": "Read on the company's own page."
+    },
+    {
+        "t": "Any person who knows or fears that an offence under the POCSO Act has happened gives the information to the Special Juvenile Police Unit or the local police; the section names no time to wait in, and the twenty-four hours in it are for the police",
+        "where": "Law and safeguarding",
+        "src": "Protection of Children from Sexual Offences Act, 2012, sections 19 and 21, on India Code",
+        "d": "27 December 2026",
+        "how": "The text was read through a fetch tool's account of it on 27 December 2026, not word for word. Not checked by a lawyer."
+    },
+    {
+        "t": "A child found separated from a guardian is reported within twenty-four hours, not counting the journey",
+        "where": "Law and safeguarding",
+        "src": "Juvenile Justice (Care and Protection of Children) Act, 2015, section 32",
+        "d": "27 December 2026",
+        "how": "Read through a fetch tool's account of the text on 27 December 2026. Not checked by a lawyer."
+    },
+    {
+        "t": "In the Right to Education Act a child is a child of six to fourteen years",
+        "where": "Law and safeguarding",
+        "src": "Right of Children to Free and Compulsory Education Act, 2009, section 2(c), on India Code",
+        "d": "27 December 2026",
+        "how": "Seen in a search result that quoted the Act, on 27 December 2026."
+    },
+    {
+        "t": "The rules under the Digital Personal Data Protection Act were notified on 13 November 2025, and the main duties, those on children's data among them, begin eighteen months later, in May 2027",
+        "where": "Law and safeguarding",
+        "src": "Notes by several law firms on the notification; the Gazette itself was not read",
+        "d": "27 December 2026",
+        "how": "Seen in search results on 27 December 2026. The firms differ by a day on the date in May."
     },
     {
         "t": "Young psychiatrists' rating of their own training in child and adolescent psychiatry",
