@@ -12,9 +12,9 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="config.js?v=0.5"></script>
+<script src="config.js?v=0.7"></script>
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwc.device')?L:S,u=JSON.parse(s.getItem('dwwc.ui')||S.getItem('dwwc.ui')||'{}'),h=document.documentElement;var k=typeof u.skin==='string'?u.skin:((window.DWW_CONFIG||{}).skin||'');if(/^(terra|navy|plum)$/.test(k))h.setAttribute('data-skin',k);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.5">
+<link rel="stylesheet" href="styles.css?v=0.7">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -51,20 +51,22 @@ ul.plain li:first-child{border-top:0}
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls<span class="edition" title="Child and Adolescent Psychiatry Edition">CAP Edition</span></a>
-<nav class="nav" aria-label="Sections"><a href="practice.html">Practice</a><a href="develop.html">The child</a><a href="reason.html">Reasoning</a><a href="treat.html">Therapeutics</a><a href="beyond.html">Beyond the clinic</a><a href="train.html">Training</a><a href="super.html">Supervision</a><a href="advanced.html" aria-current="page">Advanced</a><a href="refer.html">Reference</a><a href="map.html">Map</a><a href="about.html">About</a></nav>
+<nav class="nav" aria-label="Sections"><a href="practice.html">Clinic</a><a href="reason.html">Cases</a><a href="refer.html">Reference</a><a href="train.html">Training</a><a href="super.html">Teach</a><a href="index.html#all" aria-current="true">More</a></nav>
 </div></header>
+<noscript><div class="wrap"><div class="note"><p><b>The exercises on this page need JavaScript, which is switched off.</b> The sheets below can still be read. If a real child may be in danger, do not look here: stay with the child, tell your consultant or the senior on duty now, and use your hospital's emergency number, or 112. The Child Helpline is 1098, day and night.</p></div></div><style>main section[hidden]{display:block!important}.tabs{flex-wrap:wrap}.homefab{display:none}</style></noscript>
 <main class="wrap">
 <div class="pagehead">
 <svg class="pfold" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M24 5l5 13 14 1-11 9 4 14-12-8-12 8 4-14L5 19l14-1z"/><path class="ac" d="M24 5v29"/><path d="M5 19l19 15 19-15" stroke-dasharray="1 3.2"/></svg>
 <div class="doorplate"><i></i>Advanced work</div>
 <h1>Advanced work</h1>
-<p class="lead">For fellowship and DM, and for anyone ready for it. Long treatments, families, medicines and tools. Nothing here chooses a therapy, and nothing here says how to reduce or stop a medicine.</p>
+<p class="lead">For fellowship and DM, and for anyone ready for it. Long treatments, families, medicines, apps and machines. Nothing here chooses a therapy, and nothing here says how to reduce or stop a medicine.</p>
 </div>
-<div class="note safety" role="note"><p><b>If a real child may be at risk of harm, stop.</b> Follow your hospital's child protection and emergency procedures and tell your consultant now. Nothing on this site replaces them, and no exercise here should delay you.</p></div>
-<nav class="tabs" id="tabs" aria-label="Advanced work sections"><a href="#keeps">What keeps it going</a><a href="#first">Three problems, one hour</a><a href="#failed">Before you say it has failed</a><a href="#blame">Say it without blame</a><a href="#medmap">Every medicine has a story</a><a href="#digital">A tool you did not write</a><a href="#reviews">Five reviews worth an hour</a><a href="#twelve">Twelve advanced activities</a></nav>
+<div class="note safety" role="note"><p><b>If a real child may be at risk of harm, stop.</b> Nothing on this site replaces your hospital's procedure, and no exercise here should delay you. <button type="button" class="small" data-opennow="now">What to do, and whom to call</button></p></div>
+<nav class="tabs" id="tabs" aria-label="Advanced work sections"><a href="#keeps">What keeps it going</a><a href="#first">Three problems, one hour</a><a href="#failed">Before you say it has failed</a><a href="#blame">Say it without blame</a><a href="#medmap">Every medicine has a story</a><a href="#digital">A tool you did not write</a><a href="#apps">Would you recommend this app?</a><a href="#machine">What the machine left out</a><a href="#phone">Whose phone is it?</a><a href="#reviews">Five reviews worth an hour</a><a href="#twelve">Twelve advanced activities</a></nav>
 
 <section id="keeps">
 <h2>What keeps it going</h2>
+<p class="plain37">Maintaining factors</p>
 <p class="lead2">Eight sentences from eight families. Before you choose a therapy by its name, decide what is keeping each difficulty going.</p>
 <p class="fict" data-label="keepsBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="keepsBox" data-box></div>
@@ -73,6 +75,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="first" hidden>
 <h2>Three problems, one hour a week</h2>
+<p class="plain37">Several conditions: what to treat first</p>
 <p class="lead2">Four young people with several difficulties each, and very little time. Decide what to work on first, for how long, and what would make you change course.</p>
 <p class="fict" data-label="firstBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="firstBox" data-box></div>
@@ -81,6 +84,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="failed" hidden>
 <h2>Before you say it has failed</h2>
+<p class="plain37">Poor response to psychotherapy</p>
 <p class="lead2">Six things residents say in supervision when a treatment is not working. For each, decide what to find out first, and what could be said instead.</p>
 <p class="fict" data-label="failedBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="failedBox" data-box></div>
@@ -88,6 +92,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="blame" hidden>
 <h2>Say it without blame</h2>
+<p class="plain37">Family formulation without blame</p>
 <p class="lead2">Five true things said to parents in a way they cannot use. Say each one again as a pattern with no culprit.</p>
 <p class="fict" data-label="blameBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="blameBox" data-box></div>
@@ -95,6 +100,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="medmap" hidden>
 <h2>Every medicine has a story</h2>
+<p class="plain37">Medication reconciliation: what was actually taken?</p>
 <p class="lead2">Four children and their prescriptions. No medicine is named. Find out what each child actually takes, why it was started, and what it has done. Then take one page to your consultant.</p>
 <p class="fict" data-label="medmapBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="medmapBox" data-box></div>
@@ -103,12 +109,41 @@ ul.plain li:first-child{border-top:0}
 
 <section id="digital" hidden>
 <h2>A tool you did not write</h2>
+<p class="plain37">Judging digital and AI tools</p>
 <p class="lead2">Eight questions to ask of any app, scoring site, chatbot or digital programme before it is used with a child, or with anything about one.</p>
 <p class="fict" data-label="digitalSec" data-kind="new">New. Not yet checked by a teacher.</p>
 <div data-hold="digitalSec">
-<div class="x36 x37 xc" id="dgSheet"><div class="card36 b36"><p class="tag36">Eight questions, before anything about a child goes in</p><ol><li><b>Where does what I type go,</b> and who can read it there?</li><li><b>Has my hospital approved it</b> for information about patients? If not, nothing about a patient goes in, with or without the name.</li><li><b>What was it tested on?</b> Were there children like mine among them: this age, this language, this kind of difficulty?</li><li><b>When it is wrong, how would I know?</b></li><li><b>What do I do on the day it is not working?</b></li><li><b>Who gains if I use it?</b></li><li><b>Does the family know it is being used,</b> and can they say no without losing anything?</li><li><b>If it helped me to write or to think, where have I said so,</b> and what did I check myself?</li></ol></div><div class="x36"><div class="g36"><div class="card36"><h3>Liked is not the same as helped</h3><p>A young person may open an app every day and be no better. Ask what changed that matters to them, and who measured it.</p></div><div class="card36"><h3>A changed name is not enough</h3><p>A story with the name removed can still point to one child. If your hospital has not approved the tool, the story does not go in.</p></div><div class="card36"><h3>What this toolkit does</h3><p>It contains no AI and sends nothing anywhere. What you mark stays on your own device.</p></div></div></div></div><div class="row noprint"><button type="button" class="small" data-print="dgSheet">Print the sheet</button></div>
+<div class="x36 x37 xc" id="dgSheet"><div class="card36 b36"><p class="tag36">Eight questions, before anything about a child goes in</p><ol><li><b>Where does what I type go,</b> and who can read it there?</li><li><b>Has my hospital approved it</b> for information about patients? If not, nothing about a patient goes in, with or without the name.</li><li><b>What was it tested on?</b> Were there children like mine among them: this age, this language, this kind of difficulty?</li><li><b>When it is wrong, how would I know?</b></li><li><b>What do I do on the day it is not working?</b></li><li><b>Who gains if I use it?</b></li><li><b>Does the family know it is being used,</b> and can they say no without losing anything?</li><li><b>If it helped me to write or to think, where have I said so,</b> and what did I check myself?</li></ol></div><div class="x36"><div class="g36"><div class="card36"><h3>Liked is not the same as helped</h3><p>A young person may open an app every day and be no better. Ask what changed that matters to them, and who measured it.</p></div><div class="card36"><h3>A changed name is not enough</h3><p>A story with the name removed can still point to one child. If your hospital has not approved the tool, the story does not go in.</p></div><div class="card36"><h3>What this toolkit does</h3><p>It contains no AI. What you mark stays on your own device.</p></div></div></div></div><div class="row noprint"><button type="button" class="small" data-print="dgSheet">Print the sheet</button></div>
 </div>
 <p class="read37" data-read="digital"><b>One reading.</b> <a href="https://doi.org/10.1111/jcpp.12663" target="_blank" rel="noopener">Hollis and colleagues. Annual Research Review: Digital health interventions for children and young people with mental health problems - a systematic and meta-review. J Child Psychol Psychiatry, 2017.</a> What digital treatments for the young have shown. <span class="muted">(Only the abstract was read.)</span></p>
+</section>
+
+<section id="apps" hidden>
+<h2>Would you recommend this app?</h2>
+<p class="plain37">Judging a digital intervention</p>
+<p class="lead2">Four invented apps, and somebody who wants to use each. You may look into four things. Then decide, and say what they should have instead if the answer is no.</p>
+<p class="fict" data-label="appsBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
+<div id="appsBox" data-box></div>
+<p class="factl" data-with="appsBox">In one study, 64% of 73 mental health apps said in the shop that they worked. One of the 73 named a published paper. In another, 33 of 36 apps sent something about the person using them to another company. In a third, of 93 popular apps, the usual app was still being used after fifteen days by about 4 of every 100 people who had installed it. These were mostly apps for adults, looked at several years ago.</p><p class="uses" data-with="appsBox"><b>For a real app:</b> <a href="#digital">the eight questions</a>.</p>
+<p class="read37" data-read="apps"><b>One reading.</b> <a href="https://doi.org/10.1038/s41746-019-0093-1" target="_blank" rel="noopener">Larsen and colleagues. Using science to sell apps: Evaluation of mental health app store quality claims. NPJ Digit Med, 2019.</a> What the descriptions of 73 apps claimed, and what stood behind them. <span class="muted">(Only the abstract was read.)</span></p>
+</section>
+
+<section id="machine" hidden>
+<h2>What the machine left out</h2>
+<p class="plain37">Reading what an AI has written</p>
+<p class="lead2">A computer has written a formulation from your notes, and has answered a girl of fourteen at midnight. Read both as you would read a junior's work. Both are invented, and fixed on this page. No AI runs on this site.</p>
+<p class="fict" data-label="machineBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
+<div id="machineBox" data-box></div>
+<p class="factl" data-with="machineBox">A company that makes a tool for writing up consultations had doctors read 12,999 of its sentences. About 1.5% of them had been made up. Leaving things out was more common, at about 3.5%, and it is harder to see.</p>
+<p class="read37" data-read="machine"><b>One reading.</b> <a href="https://doi.org/10.1038/s41746-025-01670-7" target="_blank" rel="noopener">Asgari and colleagues. A framework to assess clinical safety and hallucination rates of LLMs for medical text summarisation. NPJ Digit Med, 2025.</a> What was made up, and what was left out, counted by a company that makes such a tool. <span class="muted">(Only the abstract was read.)</span></p>
+</section>
+
+<section id="phone" hidden>
+<h2>Whose phone is it?</h2>
+<p class="plain37">Privacy on shared telephones</p>
+<p class="lead2">A girl of fifteen uses her aunt's telephone. Before you send her anything, decide what it would leave behind. Then read six messages as a clinic might send them.</p>
+<p class="fict" data-label="phoneBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
+<div id="phoneBox" data-box></div>
 </section>
 
 <section id="reviews" hidden>
@@ -123,6 +158,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="twelve" hidden>
 <h2>Twelve advanced activities</h2>
+<p class="plain37">Record of advanced activities</p>
 <p class="lead2">Twelve kinds of work that a fellowship or DM programme should let you do under supervision. Mark what has happened in each. Being far along in one and at the start of another is expected. <span data-keepline></span></p>
 <p class="fict" data-label="twelveBox" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="twelveBox" data-box></div>
@@ -131,16 +167,16 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.5: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.7: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#check">What has been checked</a><br><a href="index.html">Home</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG Edition</a><br><a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/" target="_blank" rel="noopener">The Faculty Edition</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="core.js?v=0.5"></script>
-<script src="cindex.js?v=0.5"></script>
-<script src="shell.js?v=0.5"></script>
-<script src="cdata1.js?v=0.5"></script>
-<script src="cdata11.js?v=0.5"></script>
-<script src="cap.js?v=0.5"></script>
+<script src="core.js?v=0.7"></script>
+<script src="cindex.js?v=0.7"></script>
+<script src="shell.js?v=0.7"></script>
+<script src="cdata1.js?v=0.7"></script>
+<script src="cdata11.js?v=0.7"></script>
+<script src="cap.js?v=0.7"></script>
 </body>
 </html>

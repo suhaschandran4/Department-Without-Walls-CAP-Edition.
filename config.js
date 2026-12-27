@@ -1,7 +1,7 @@
 /* Department Without Walls: Child and Adolescent Psychiatry Edition. The one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.5',
+  version: '0.7',
   updated: '2026-12-27',
 
   /* The look the edition opens in: 'terra', 'navy', 'plum', or '' for the look of the PG and Faculty Editions. A reader's own choice, made on the About page, is kept on their device and wins. */
@@ -15,6 +15,10 @@ window.DWW_CONFIG = {
   /* Where error reports go. Leave the address empty and the report opens as text to copy. */
   feedback: { email: 'suhas.c@stjohns.in', form: '' },
 
+  /* Your hospital's own numbers, shown to everyone who opens this copy, under "A child in danger now?". Work numbers only.
+     Example: contacts: [{ who: 'Child psychiatry consultant on duty', tel: '080 0000 0000' }] */
+  contacts: [],
+
   /* Hold back every part that no teacher has checked. With true, only the parts listed under reviewed are shown. */
   withhold: false,
 
@@ -22,7 +26,7 @@ window.DWW_CONFIG = {
   hold: [],
 
   /* The first parts proposed for teachers to read. With onlyFirst: true, these are the only parts the edition shows, and everything else is hidden.
-     A second group to read next, because residents will look things up in them: commonBox, examSec, mseSec, milesSec, testsSec, earlyBox. */
+     A second group to read next, because residents will look things up in them: commonBox, flagsSec, lawSec, examSec, mseSec, milesSec, testsSec, earlyBox, simBox, againBox, stepsBox, pairBox, nowordsBox, waitBox, takeBox, machineBox, appsBox. */
   first: ['firstdaySec', 'beforeBox', 'histSec', 'talkSec', 'wordsBox', 'roomwBox', 'debriefBox', 'observeBox', 'clockBox', 'voicesBox', 'detectiveBox', 'quietBox', 'twoBox', 'calibBox', 'testdayBox', 'wrongsBox', 'disagreeBox', 'uncertainBox', 'abcBox', 'schoolBox', 'wardBox', 'missingBox', 'pathsBox', 'postingBox', 'presentBox'],
   onlyFirst: false,
 
@@ -34,18 +38,18 @@ window.DWW_CONFIG = {
   /* Every outside source the edition relies on, when it was read and how far the reading went. Shown on the About page. */
   facts: [
     {
-        "t": "How to assess a child: several informants and visits, the child seen alone, physical examination, no standard set of tests, EEG for suspected seizures, new wetting or soiling as a reason to think of abuse, the phone as rarely the main problem",
+        "t": "How to assess a child: several informants and visits, the child seen alone, physical examination, no standard set of tests, an EEG when seizures are suspected or in groups at high risk of them, new wetting or soiling as a reason to think of abuse, the phone as rarely the main problem",
         "where": "Reference: Examining a child, A child's mental state; Two formulations; Viva questions",
         "src": "Srinath S, Jacob P, Sharma E, Gautam A. Clinical Practice Guidelines for Assessment of Children and Adolescents. Indian J Psychiatry. 2019;61(Suppl 2):158-175. doi:10.4103/psychiatry.IndianJPsychiatry_580_18",
         "d": "27 December 2026",
         "how": "Read in full as text on PubMed Central. Its tables and boxes are pictures and were not read."
     },
     {
-        "t": "ADHD: 5 to 7% of school-age children; two or more settings; scales not necessary and not a replacement for assessment; test scores falsely low until attention is helped",
-        "where": "Reference: Twelve common presentations; Is today the day to test?",
+        "t": "ADHD: 5 to 7% of school-age children; two or more settings; scales not necessary and not a replacement for assessment; scores that can come out wrongly low; a teacher's account asked for with the parents' consent; explaining begins with what the family itself believes; a diagnosis not given to a school without consent",
+        "where": "Reference: Twelve common presentations; Is today the day to test?; Cases that branch: Mehul",
         "src": "Shah R, Grover S, Avasthi A. Clinical Practice Guidelines for the Assessment and Management of Attention-Deficit/Hyperactivity Disorder. Indian J Psychiatry. 2019;61(Suppl 2):176-193. doi:10.4103/psychiatry.IndianJPsychiatry_543_18",
         "d": "27 December 2026",
-        "how": "The sections on assessment were read. The sections on treatment were not."
+        "how": "The sections on assessment, and on telling the family, were read. The sections on medicines were not."
     },
     {
         "t": "Intellectual disability: old norms, scores not to be read rigidly, everyday skills given more weight when the two disagree",
@@ -69,11 +73,11 @@ window.DWW_CONFIG = {
         "how": "The sections on assessment were read. The figures are ones the guideline quotes from earlier studies."
     },
     {
-        "t": "Low mood: irritability in place of sadness, falling marks and avoiding school as alarms",
-        "where": "Reference: Twelve common presentations",
+        "t": "Low mood: irritability in place of sadness, falling marks and avoiding school as alarms; asking directly about suicidal thoughts; what to look at again before a depression is called resistant",
+        "where": "Reference: Twelve common presentations; Cases that branch: Mira",
         "src": "Grover S, Avasthi A. Clinical Practice Guidelines for the management of depression in children and adolescents. Indian J Psychiatry. 2019;61(Suppl 2):226-240. doi:10.4103/psychiatry.IndianJPsychiatry_563_18",
         "d": "27 December 2026",
-        "how": "The sections on assessment were read."
+        "how": "The sections on assessment, poor response, resistant depression and safety were read. The sections on choosing medicines were not used."
     },
     {
         "t": "Conduct problems: a pattern and not an act; \"delinquency\" a legal word; severe punishment increases aggression",
@@ -90,11 +94,11 @@ window.DWW_CONFIG = {
         "how": "The sections on assessment were read."
     },
     {
-        "t": "Dissociative symptoms: a stressful event found in 62 to 82% in Indian studies; about 4% wrongly diagnosed; very rare in preschool children; normal tests not enough",
-        "where": "Reference: Twelve common presentations; Viva questions",
+        "t": "Dissociative symptoms: a stressful event found in 62 to 82% in Indian studies; about 4% wrongly diagnosed; very rare in preschool children; normal tests not enough; signs that suggest it and do not prove it; no confrontation; recovery to be expected",
+        "where": "Reference: Twelve common presentations; Viva questions; Cases that branch: Tulsi",
         "src": "Agarwal V, Sitholey P, Srivastava C. Clinical Practice Guidelines for the management of Dissociative disorders in children and adolescents. Indian J Psychiatry. 2019;61(Suppl 2):247-253. doi:10.4103/psychiatry.IndianJPsychiatry_493_18",
         "d": "27 December 2026",
-        "how": "The sections on assessment were read. The figures are ones the guideline quotes from earlier studies."
+        "how": "The sections on assessment and on explaining it to the family were read. The figures are ones the guideline quotes from earlier studies."
     },
     {
         "t": "Body symptoms: a positive reason, with the paediatrician kept involved",
@@ -104,11 +108,11 @@ window.DWW_CONFIG = {
         "how": "Part of the section on assessment was read."
     },
     {
-        "t": "Psychosis: when unsure, the diagnosis kept open and the child followed",
-        "where": "Reference: Twelve common presentations",
+        "t": "Psychosis: when it is not clear, the diagnosis kept open and the young person followed; great caution with the word schizophrenia; what should make you think of a physical cause",
+        "where": "Reference: Twelve common presentations; Cases that branch: Raghu",
         "src": "Grover S, Avasthi A. Clinical Practice Guidelines for the Management of Schizophrenia in Children and Adolescents. Indian J Psychiatry. 2019;61(Suppl 2):277-293. doi:10.4103/psychiatry.IndianJPsychiatry_556_18",
         "d": "27 December 2026",
-        "how": "Part of the section on assessment was read."
+        "how": "The section on assessment was read. The sections on medicines were not."
     },
     {
         "t": "Bipolar disorder: disputed under the age of 12",
@@ -139,7 +143,7 @@ window.DWW_CONFIG = {
         "how": "Only the abstract was read."
     },
     {
-        "t": "Bengaluru survey: bed-wetting among the most frequent diagnoses at 4 to 16; breath-holding spells among the commonest under 4",
+        "t": "Bengaluru survey: bed-wetting among the most frequent diagnoses at 4 to 16; breath-holding spells among the most common from birth to 3",
         "where": "Reference: Twelve common presentations; The first three years",
         "src": "Srinath S, Girimaji SC, Gururaj G, Seshadri S, Subbakrishna DK, Bhola P, et al. Epidemiological study of child & adolescent psychiatric disorders in urban & rural areas of Bangalore, India. Indian J Med Res. 2005;122(1):67-79. PMID 16106093",
         "d": "27 December 2026",
@@ -188,6 +192,104 @@ window.DWW_CONFIG = {
         "how": "Only the abstract was read."
     },
     {
+        "t": "Spaced practice and recall: 56 studies, with a benefit found in 43 of 63 experiments, mostly on marks",
+        "where": "The second encounter; Five to go over (reading)",
+        "src": "Trumble E, Lodge J, Mandrusiak A, Forbes R. Systematic review of distributed practice and retrieval practice in health professions education. Adv Health Sci Educ Theory Pract. 2024;29(2):689-714. doi:10.1007/s10459-023-10274-3",
+        "d": "27 December 2026",
+        "how": "Only the abstract was read. It is about marks in health professions education, and not about child psychiatry or about patients."
+    },
+    {
+        "t": "Names in DSM-5 and ICD-11",
+        "where": "Reference: Names that have changed",
+        "src": "First MB, Gaebel W, Maj M, Stein DJ, Kogan CS, Saunders JB, et al. An organization- and category-level comparison of diagnostic requirements for mental disorders in ICD-11 and DSM-5. World Psychiatry. 2021;20(1):34-51. doi:10.1002/wps.20825",
+        "d": "27 December 2026",
+        "how": "The abstract, and the table that lists the names in both, were read."
+    },
+    {
+        "t": "Names changed in DSM-5-TR",
+        "where": "Reference: Names that have changed",
+        "src": "First MB, Yousif LH, Clarke DE, Wang PS, Gogtay N, Appelbaum PS. DSM-5-TR: overview of what's new and what's changed. World Psychiatry. 2022;21(2):218-219. doi:10.1002/wps.20989",
+        "d": "27 December 2026",
+        "how": "The opening part was read, as a web search returned it."
+    },
+    {
+        "t": "One programme, offered in two ways: 230 of 248 students finished it in school with a counsellor beside them",
+        "where": "Before they leave",
+        "src": "Gonsalves PP, Hodgson ES, Bhat B, Sharma R, Jambhale A, Michelson D, et al. App-based guided problem-solving intervention for adolescent mental health: a pilot cohort study in Indian schools. Evid Based Ment Health. 2021;24(1):11-18. doi:10.1136/ebmental-2020-300194",
+        "d": "27 December 2026",
+        "how": "Read in full as text, without its tables and figures. There was no comparison group."
+    },
+    {
+        "t": "The same programme online, during the pandemic: 11 joined, and none of the five who were given it finished",
+        "where": "Before they leave",
+        "src": "Gonsalves PP, Bhat B, Sharma R, Jambhale A, Chodankar B, Verma M, et al. Pilot randomised controlled trial of a remotely delivered online intervention for adolescent mental health problems in India: lessons learned about low acceptability and feasibility during the COVID-19 pandemic. BJPsych Open. 2022;9(1):e7. doi:10.1192/bjo.2022.624",
+        "d": "27 December 2026",
+        "how": "The method, results and discussion were read. The authors say that they cannot tell which barrier mattered most."
+    },
+    {
+        "t": "While families wait: 18 studies, 1,253 children, promising results, and mostly small or weak studies",
+        "where": "The appointment is six weeks away",
+        "src": "Valentine AZ, Hall SS, Sayal K, Hall CL. Waiting-list interventions for children and young people using child and adolescent mental health services: a systematic review. BMJ Ment Health. 2024;27(1). doi:10.1136/bmjment-2023-300844",
+        "d": "27 December 2026",
+        "how": "The abstract and part of the method were read."
+    },
+    {
+        "t": "Parents working online with a therapist's support did no worse than usual treatment for a child's anxiety: 444 families",
+        "where": "Something to take home",
+        "src": "Creswell C, Taylor L, Giles S, Howitt S, Radley L, Whitaker E, et al. Digitally augmented, parent-led CBT versus treatment as usual for child anxiety problems in child mental health services in England and Northern Ireland: a pragmatic, non-inferiority, clinical effectiveness and cost-effectiveness randomised controlled trial. Lancet Psychiatry. 2024;11(3):193-209. doi:10.1016/S2215-0366(23)00429-7",
+        "d": "27 December 2026",
+        "how": "Only the abstract was read. The trial was in England and Northern Ireland. The correction was not seen. A correction to it has been published."
+    },
+    {
+        "t": "Reminders at a community clinic near Bengaluru: 66 of 106 came on the day with a text message, 49 of 108 without. When those who had missed were telephoned, 66 of the 84 who answered came",
+        "where": "The lost referral",
+        "src": "Singh G, Manjunatha N, Rao S, Shashidhara HN, Moirangthem S, Madegowda RK, et al. Use of Mobile Phone Technology to Improve follow-up at a Community Mental Health Clinic: A Randomized Control Trial. Indian J Psychol Med. 2017;39(3):276-280. doi:10.4103/0253-7176.207325",
+        "d": "27 December 2026",
+        "how": "Read in full as text, without its tables. Patients of all diagnoses, who could manage a message in English."
+    },
+    {
+        "t": "What 73 mental health apps claimed: 64% that they work, one that cited a published paper",
+        "where": "Would you recommend this app?",
+        "src": "Larsen ME, Huckvale K, Nicholas J, Torous J, Birrell L, Li E, et al. Using science to sell apps: Evaluation of mental health app store quality claims. NPJ Digit Med. 2019;2:18. doi:10.1038/s41746-019-0093-1",
+        "d": "27 December 2026",
+        "how": "Only the abstract was read. The apps were for adults, and were looked at several years ago."
+    },
+    {
+        "t": "Where the data go: 33 of 36 apps sent some to another company",
+        "where": "Would you recommend this app?",
+        "src": "Huckvale K, Torous J, Larsen ME. Assessment of the Data Sharing and Privacy Practices of Smartphone Apps for Depression and Smoking Cessation. JAMA Netw Open. 2019;2(4):e192542. doi:10.1001/jamanetworkopen.2019.2542",
+        "d": "27 December 2026",
+        "how": "Only the abstract was read. Apps for depression and for stopping smoking, looked at in 2018 in the United States and Australia."
+    },
+    {
+        "t": "How long people go on: in 93 apps, a median of 3.9% were still using it after 15 days",
+        "where": "Would you recommend this app?",
+        "src": "Baumel A, Muench F, Edan S, Kane JM. Objective User Engagement With Mental Health Apps: Systematic Search and Panel-Based Usage Analysis. J Med Internet Res. 2019;21(9):e14567. doi:10.2196/14567",
+        "d": "27 December 2026",
+        "how": "Only the abstract was read."
+    },
+    {
+        "t": "What a machine makes up and leaves out: 1.47% and 3.45% in 12,999 sentences",
+        "where": "What the machine left out",
+        "src": "Asgari E, Monta\u00f1a-Brown N, Dubois M, Khalil S, Balloch J, Yeung JA, et al. A framework to assess clinical safety and hallucination rates of LLMs for medical text summarisation. NPJ Digit Med. 2025;8(1):274. doi:10.1038/s41746-025-01670-7",
+        "d": "27 December 2026",
+        "how": "Only the abstract was read. It is by a company that makes such a tool, and is about notes of consultations, not formulations."
+    },
+    {
+        "t": "Children who look after an ill parent: they ask for information and support, and some speak of gains as well",
+        "where": "Same referral, different decision",
+        "src": "Ballal D, Navaneetham J, Chandra PS. Children of Parents with Mental Illness: The Need for Family Focussed Interventions in India. Indian J Psychol Med. 2019;41(3):228-234. doi:10.4103/IJPSYM.IJPSYM_430_18",
+        "d": "27 December 2026",
+        "how": "Read in full as text. It is a review, mostly of studies from other countries. The authors say that little is known from India."
+    },
+    {
+        "t": "Few tests of learning disability exist in Indian languages",
+        "where": "Same referral, different decision",
+        "src": "Tom A, Madegowda RK, Manjunatha N, Kumar CN, Math SB. Specific Learning Disability: Ten Challenges and Ten Recommendations in Current Indian Context. Indian J Psychol Med. 2025:02537176251326108. doi:10.1177/02537176251326108",
+        "d": "27 December 2026",
+        "how": "The ten challenges were read. It names the NIMHANS battery in English, Kannada and Hindi, and the GLAD in English and Hindi."
+    },
+    {
         "t": "What the practical examination in MD Psychiatry contains: a long case, a neurology short case, a psychiatry short case and a viva",
         "where": "Academic training: The child as a long case",
         "src": "National Medical Commission. Guidelines for competency based postgraduate training programme for MD in Psychiatry. The copy on the website of the Kalinga Institute of Medical Sciences.",
@@ -200,6 +302,90 @@ window.DWW_CONFIG = {
         "src": "Stated by Dr Suhas Chandran from experience.",
         "d": "27 December 2026",
         "how": "No count was found or looked for. If you know of one, please send it."
+    },
+    {
+        "t": "Child and adolescent psychiatry in the MD curriculum: three months in thirty-six, which may be changed slightly for what a college has. At least 100 hours of supervised psychological interventions in the whole course",
+        "where": "Design a posting",
+        "src": "National Medical Commission. Guidelines for competency based postgraduate training programme for MD in Psychiatry (revised), pages 12 and 13. nmc.org.in",
+        "d": "27 December 2026",
+        "how": "Read through a web tool in the Commission's own file."
+    },
+    {
+        "t": "Child and adolescent psychiatry in the DNB curriculum: a posting of three months, and the weekly child guidance clinic during ward and outpatient postings",
+        "where": "Design a posting",
+        "src": "National Board of Examinations in Medical Sciences. Curriculum for DNB Psychiatry, pages 15, 17 and 18.",
+        "d": "27 December 2026",
+        "how": "Read through a web tool, in a copy on the Medical Dialogues website. The Board's own site did not answer. The document carries no date, so check the current one."
+    },
+    {
+        "t": "Reporting a sexual offence against a child: who is asked to report, and to whom",
+        "where": "Law and safeguarding; the safety notice",
+        "src": "Protection of Children from Sexual Offences Act, 2012, sections 2(1)(d), 19 and 21. India Code.",
+        "d": "27 December 2026",
+        "how": "Those sections were read through a web tool in the copy on India Code. Not checked by a lawyer."
+    },
+    {
+        "t": "Children in need of care and protection: where the Act speaks of the Child Welfare Committee, of children found alone, of cruelty and of corporal punishment",
+        "where": "Law and safeguarding",
+        "src": "Juvenile Justice (Care and Protection of Children) Act, 2015. Legislative Department, Government of India.",
+        "d": "27 December 2026",
+        "how": "The list of sections was read, and section 32 in part. Not checked by a lawyer."
+    },
+    {
+        "t": "Minors in the Mental Healthcare Act: nominated representative, confidentiality, admission, emergency treatment, research",
+        "where": "Law and safeguarding",
+        "src": "Mental Healthcare Act, 2017, sections 15, 23, 24, 87, 94 and 99. Copy on the website of the National Health Systems Resource Centre.",
+        "d": "27 December 2026",
+        "how": "The headings, and sections 15 and 23, were read through a web tool. The first lines of section 87 were read in a web search. Not checked by a lawyer."
+    },
+    {
+        "t": "Disability certificates: which sections of the Act, and that the assessment guidelines were notified again on 14 March 2024",
+        "where": "Law and safeguarding",
+        "src": "Rights of Persons with Disabilities Act, 2016, sections 56 to 59. India Code. The list of notifications of the Department of Empowerment of Persons with Disabilities.",
+        "d": "27 December 2026",
+        "how": "Only the headings and the list were read. Not checked by a lawyer."
+    },
+    {
+        "t": "Physical punishment and mental harassment at school",
+        "where": "Law and safeguarding",
+        "src": "Right of Children to Free and Compulsory Education Act, 2009, section 17, as quoted on Vikaspedia, a portal of the Government of India.",
+        "d": "27 December 2026",
+        "how": "The first line of the section was read as quoted there. Not checked by a lawyer."
+    },
+    {
+        "t": "Research with children has national ethical guidelines of its own",
+        "where": "Law and safeguarding; Thesis questions",
+        "src": "Indian Council of Medical Research. National Ethical Guidelines for Biomedical Research Involving Children. New Delhi, October 2017.",
+        "d": "27 December 2026",
+        "how": "Only its first pages were seen."
+    },
+    {
+        "t": "Tele MANAS on 14416, free, day and night",
+        "where": "The safety notice",
+        "src": "Ministry of Health and Family Welfare. Press Information Bureau, 13 October 2024, and the Ministry's statement for World Mental Health Day 2026.",
+        "d": "27 December 2026",
+        "how": "Read as a web search returned them."
+    },
+    {
+        "t": "1098 is the Child Helpline, day and night, and is joined to 112, the national emergency number",
+        "where": "The safety notice",
+        "src": "Ministry of Women and Child Development. Answers in Parliament on 11 December 2024 and 5 December 2025.",
+        "d": "27 December 2026",
+        "how": "The answers were read as a web search returned them."
+    },
+    {
+        "t": "Scales and \"low, medium, high\" are not to be used to predict suicide or self-harm, or to decide who is treated",
+        "where": "What this edition will not build",
+        "src": "National Institute for Health and Care Excellence. Self-harm: assessment, management and preventing recurrence. NG225, 2022, recommendations 1.6.1 to 1.6.4.",
+        "d": "27 December 2026",
+        "how": "Those recommendations were read through a web tool. It is a British guideline."
+    },
+    {
+        "t": "The company that serves these pages keeps a record of each visitor's internet address",
+        "where": "About: Your data",
+        "src": "GitHub Docs. What is GitHub Pages? Section on data collection.",
+        "d": "27 December 2026",
+        "how": "Read on the company's own page."
     },
     {
         "t": "Young psychiatrists' rating of their own training in child and adolescent psychiatry",

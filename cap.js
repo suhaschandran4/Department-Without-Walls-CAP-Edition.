@@ -12,13 +12,26 @@
   function ul(a) { return '<ul>' + a.map(function (x) { return '<li>' + E(x) + '</li>'; }).join('') + '</ul>'; }
   function ps(a) { return a.map(function (x) { return '<p>' + E(x) + '</p>'; }).join(''); }
   function said(t) { return '<p class="said">' + E(t) + '</p>'; }
+  function lead1(t) { var m = /^(.+?[.?!])(\s+)([\s\S]+)$/.exec(t); return m ? '<b>' + E(m[1]) + '</b> ' + E(m[3]) : '<b>' + E(t) + '</b>'; }   /* the first sentence in bold, and the rest as it is */
   function told(t) { return '<p class="said plain">' + E(t) + '</p>'; }   /* a description, not somebody's words */
   function card(h, b, extra) { return '<div class="card36' + (b ? ' b36' : '') + '"' + (extra || '') + '>' + h + '</div>'; }
   function tag(t) { return '<p class="tag36">' + E(t) + '</p>'; }
   function wire(box, fn) { box.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (!b || !box.contains(b) || stopped(b)) return; fn(b.getAttribute('data-a'), b.getAttribute('data-n'), b, e); }); }
   function picker(label, items, cur, a, col) { return '<div class="list37' + (col ? ' col37' : '') + '" role="group" aria-label="' + E(label) + '">' + items.map(function (t, i) { return btn(t, a, i, 'small', i === cur); }).join('') + '</div>'; }
   function focusTo(box, sel) { var e = box.querySelector(sel); if (!e) return; if (!e.hasAttribute('tabindex')) e.setAttribute('tabindex', '-1'); try { e.focus(); } catch (x) {} }
-  function printEl(el) { if (!el) return; el.classList.add('pk-on'); document.body.classList.add('pk'); function done() { el.classList.remove('pk-on'); document.body.classList.remove('pk'); window.removeEventListener('afterprint', done); } window.addEventListener('afterprint', done); D.printPage(); setTimeout(done, 1500); }
+  function printEl(el) {
+    if (!el) return; var ft = D.printFoot ? D.printFoot(el) : null, gone = false; if (ft) el.appendChild(ft);
+    var shut = [].filter.call(el.querySelectorAll('details'), function (d) { return !d.open; }); shut.forEach(function (d) { d.open = true; });   /* paper cannot be unfolded */
+    var up = [], q; for (q = el.parentElement; q && q !== document.body; q = q.parentElement) { q.classList.add('pk-path'); up.push(q); }   /* everything beside the sheet is taken out of the page, so that no blank paper follows it */
+    el.classList.add('pk-on'); document.body.classList.add('pk');
+    function done() { if (gone) return; gone = true; up.forEach(function (x) { x.classList.remove('pk-path'); }); el.classList.remove('pk-on'); document.body.classList.remove('pk'); if (ft) ft.remove(); shut.forEach(function (d) { d.open = false; }); window.removeEventListener('afterprint', done); }
+    window.addEventListener('afterprint', done); D.printPage(); setTimeout(done, 1500);
+  }
+  /* an address may name a case or a card: refer.html#common:4 opens the fifth. pick(n) is told the number, now and whenever the address changes */
+  function byAddress(sid, len, pick) {
+    function go() { var m = new RegExp('^#' + sid + ':(\\d+)$').exec(location.hash || ''); if (m && +m[1] < len) { pick(+m[1]); return true; } return false; }
+    window.addEventListener('hashchange', go); return go();
+  }
   function me() { var m = D.store.get('me', {}) || {}; return m.role || ''; }
   function mySet() { var m = D.store.get('me', {}) || {}; return m.set || ''; }
 
@@ -129,7 +142,7 @@
     function draw(f) {
       var it = items[S.c];
       var h = picker(opt.pick || 'Phrases', items.map(function (x) { return x[0]; }), S.c, 'pick', false) + card(tag(opt.tag || 'In the notes') + said(it[0]) + '<p class="q36">' + E(opt.ask || 'What would you need to write instead? Say it, then look.') + '</p>' + (S.open ? '' : gate(id, S.c, opt.show || 'Show what to pin down', 'show', opt.mine || 'What you would write')), false, ' data-case');
-      if (S.open) h += card(yours(id, S.c) + tag(opt.pin || 'Pin down') + ul(it[1]) + tag(opt.out || 'One way it could read') + said(it[2]), true, ' data-ans') + (opt.keep ? '<p class="given36"><b>To keep:</b> ' + E(opt.keep) + '</p>' : '') + '<div class="row">' + (S.c < items.length - 1 ? btn(opt.next || 'Next phrase', 'pick', S.c + 1) : '') + '</div>' + tail(id, false);
+      if (S.open) h += card(yours(id, S.c) + tag(opt.pin || 'Pin down') + ul(it[1]) + tag(opt.out || 'One way it could read') + (opt.rows ? it[2].map(function (t, i) { return '<p class="part36"><span>' + E(opt.rows[i]) + '</span>' + E(t) + '</p>'; }).join('') : said(it[2])), true, ' data-ans') + (opt.keep ? '<p class="given36"><b>To keep:</b> ' + E(opt.keep) + '</p>' : '') + '<div class="row">' + (S.c < items.length - 1 ? btn(opt.next || 'Next phrase', 'pick', S.c + 1) : '') + '</div>' + tail(id, false);
       box.innerHTML = h; if (f) focusTo(box, f);
     }
     wire(box, function (a, n) { if (a === 'pick') { S.c = +n; S.open = false; draw('[data-case]'); } else if (a === 'show') { S.open = true; draw('[data-ans]'); } });
@@ -170,12 +183,12 @@
   /* ================= the same symptom at different ages ================= */
   function matrix(id, M) {
     var box = boxOf(id); if (!box || !M) return;
-    var S = { i: 0, b: 0, t: {} };
+    var S = { i: 0, b: 0, t: {} }, W = M.words || { a: 'A behaviour', b: 'An age', al: 'Behaviour', bl: 'Age', at: ', at ', c: ['How it usually reads', 'Ask', 'Look further if'], t: 'Now change the child, not the age' };
     function draw(f) {
       var it = M.items[S.i], band = M.bands[S.b], cell = it[band[0]];
-      var h = '<p class="q36">A behaviour</p>' + picker('Behaviour', M.items.map(function (x) { return x.name; }), S.i, 'item', false) + '<p class="q36">An age</p>' + picker('Age', M.bands.map(function (x) { return x[1]; }), S.b, 'band', false);
-      h += card('<h3 class="ct">' + E(it.name) + ', at ' + E(band[1]) + '</h3>' + tag('How it usually reads') + '<p>' + E(cell[0]) + '</p>' + tag('Ask') + '<p>' + E(cell[1]) + '</p>' + tag('Look further if') + '<p>' + E(cell[2]) + '</p>', true, ' data-case');
-      h += '<p class="q36">Now change the child, not the age</p>' + M.toggles.map(function (t) { return '<label class="opt36"><input type="checkbox" data-t="' + t[0] + '"' + (S.t[t[0]] ? ' checked' : '') + '><span>' + E(t[1]) + (S.t[t[0]] ? '<br><span class="tnote">' + E(t[2]) + '</span>' : '') + '</span></label>'; }).join('');
+      var h = '<p class="q36">' + E(W.a) + '</p>' + picker(W.al, M.items.map(function (x) { return x.name; }), S.i, 'item', false) + '<p class="q36">' + E(W.b) + '</p>' + picker(W.bl, M.bands.map(function (x) { return x[1]; }), S.b, 'band', false);
+      h += card('<h3 class="ct">' + E(it.name) + E(W.at) + E(W.at === ': ' ? band[1].charAt(0).toLowerCase() + band[1].slice(1) : band[1]) + '</h3>' + W.c.map(function (t, i) { return tag(t) + '<p>' + E(cell[i]) + '</p>'; }).join(''), true, ' data-case');
+      h += '<p class="q36">' + E(W.t) + '</p>' + M.toggles.map(function (t) { return '<label class="opt36"><input type="checkbox" data-t="' + t[0] + '"' + (S.t[t[0]] ? ' checked' : '') + '><span>' + E(t[1]) + (S.t[t[0]] ? '<br><span class="tnote">' + E(t[2]) + '</span>' : '') + '</span></label>'; }).join('');
       h += '<p class="given36">' + E(M.four) + '</p>' + tail(id, false);
       box.innerHTML = h; if (f) focusTo(box, f);
     }
@@ -238,24 +251,31 @@
     function num(v) { v = parseFloat(v); return isFinite(v) && v > 0 ? v : 0; }
     function rowH(r, i) {
       return '<tr><td><input type="text" data-f="0" value="' + E(r[0]) + '" aria-label="Part of the plan, row ' + (i + 1) + '"></td>' + [1, 2, 3, 4].map(function (k) { return '<td><input type="number" min="0" step="' + (k === 1 ? '0.25' : '5') + '" data-f="' + k + '" value="' + r[k] + '" aria-label="' + ['', 'Sessions a week', 'Minutes each', 'Minutes of travel each way', 'Fee in rupees'][k] + ', row ' + (i + 1) + '"></td>'; }).join('') +
-        '<td><input type="checkbox" data-f="5"' + (r[5] ? ' checked' : '') + ' aria-label="In school hours, row ' + (i + 1) + '"></td><td><input type="checkbox" data-f="6"' + (r[6] ? ' checked' : '') + ' aria-label="The child attends, row ' + (i + 1) + '"></td></tr>';
+        '<td><input type="checkbox" data-f="5"' + (r[5] ? ' checked' : '') + ' aria-label="In school hours, row ' + (i + 1) + '"></td><td><input type="checkbox" data-f="6"' + (r[6] ? ' checked' : '') + ' aria-label="The child attends, row ' + (i + 1) + '"></td><td>' + btn('Take out', 'out') + '</td></tr>';
     }
-    box.innerHTML = '<p>' + E(B.intro) + '</p><div class="wrap36"><table class="t36" id="buT"><thead><tr><th scope="col">Part of the plan</th><th scope="col">Sessions a week</th><th scope="col">Minutes each</th><th scope="col">Travel each way, minutes</th><th scope="col">Fee, rupees</th><th scope="col">In school hours</th><th scope="col">The child attends</th></tr></thead><tbody>' + B.rows.map(rowH).join('') + '</tbody></table></div>' +
+    box.innerHTML = '<p>' + E(B.intro) + '</p><div class="wrap36"><table class="t36" id="buT"><thead><tr><th scope="col">Part of the plan</th><th scope="col">Sessions a week</th><th scope="col">Minutes each</th><th scope="col">Travel each way, minutes</th><th scope="col">Fee, rupees</th><th scope="col">In school hours</th><th scope="col">The child attends</th><th scope="col">Take it out</th></tr></thead><tbody>' + B.rows.map(rowH).join('') + '</tbody></table></div><p id="buGone" aria-live="polite"></p>' +
       '<div class="row">' + btn('Add a row', 'add') + btn('Start again with the invented plan', 'reset') + '</div>' +
-      '<div class="f37 fam"><div><label for="buB">What the family says it can spend in a month, in rupees</label><input type="number" id="buB" min="0" step="500" value="' + B.family.budget + '"></div><div><label for="buH">Hours a week a caregiver can give</label><input type="number" id="buH" min="0" step="1" value="' + B.family.hours + '"></div><div><label for="buF">Fare for one journey, in rupees</label><input type="number" id="buF" min="0" step="10" value="' + B.family.fare + '"></div></div>' +
-      '<div class="card36 b36" id="buOut" aria-live="polite"></div>' + (X.cost ? '<details class="card36" id="buCost"><summary>What might this plan cost the child?</summary>' + ul(X.cost) + '<p class="small muted">Weigh these with the family and the child. They are not reasons to leave out care a child needs.</p></details>' : '') + '<p class="q36">Now decide</p>' + ul(B.ask) + '<p class="small muted">' + E(B.note) + '</p>' + tail(id, true);
+      '<div class="f37 fam"><div><label for="buB">What the family says it can spend in a month, in rupees</label><input type="number" id="buB" min="0" step="500" value="' + B.family.budget + '"></div><div><label for="buH">Hours a week a caregiver can give</label><input type="number" id="buH" min="0" step="1" value="' + B.family.hours + '"></div><div><label for="buF">Fare for one journey, in rupees</label><input type="number" id="buF" min="0" step="10" value="' + B.family.fare + '"></div><div><label for="buX">Exercises at home, in minutes a day</label><input type="number" id="buX" min="0" step="5" value="0"></div><div><label for="buL">Pay lost for one visit, in rupees</label><input type="number" id="buL" min="0" step="50" value="0"></div></div><div class="row noprint">' + btn('Put in what is usually left out', 'left') + '</div>' +
+      '<div class="card36 b36" id="buOut" aria-live="polite"></div><p class="q36">Something changes at home</p>' + picker('Something changes at home', B.turn.map(function (x) { return x[0]; }), -1, 'turn', false) + '<div id="buTurn" aria-live="polite"></div>' + (X.cost ? '<details class="card36" id="buCost"><summary>What might this plan cost the child?</summary>' + ul(X.cost) + '<p class="small muted">Weigh these with the family and the child. They are not reasons to leave out care a child needs.</p></details>' : '') + '<p class="q36">Now decide</p>' + ul(B.ask) + '<p class="small muted">' + E(B.note) + '</p>' + tail(id, true);
     function calc() {
       var rows = [].slice.call(box.querySelectorAll('#buT tbody tr')), W = 4.3, visits = 0, mins = 0, fees = 0, school = 0, child = 0, fare = num($('buF').value);
       rows.forEach(function (tr) { var g = function (k) { return tr.querySelector('[data-f="' + k + '"]'); }, n = num(g(1).value), m = num(g(2).value), t = num(g(3).value), f = num(g(4).value); visits += n; mins += n * (m + 2 * t); fees += n * (f + 2 * fare); if (g(5).checked) school += n; if (g(6).checked) child += n * (m + 2 * t); });
+      var home = num($('buX').value) * 7, lost = num($('buL').value); mins += home; child += home; fees += visits * lost;
       var v = Math.round(visits * W), hrsW = mins / 60, cost = Math.round(fees * W / 10) * 10, bud = num($('buB').value), free = num($('buH').value);
       function r1(x) { return (Math.round(x * 10) / 10).toString(); }
-      $('buOut').innerHTML = tag('In one month this plan asks for') + '<ul><li><b>' + v + ' appointments</b> and ' + (v * 2) + ' journeys.</li><li><b>About ' + r1(hrsW) + ' hours a week</b> of a caregiver\'s time, in sessions and travel. The family says it has ' + r1(free) + '.' + (hrsW > free ? ' <b>That is ' + r1(hrsW - free) + ' hours a week more than they have.</b>' : '') + '</li><li><b>About \u20b9' + cost.toLocaleString('en-IN') + '</b> in fees and fares. The family says it has \u20b9' + bud.toLocaleString('en-IN') + '.' + (cost > bud ? ' <b>That is \u20b9' + (cost - bud).toLocaleString('en-IN') + ' more than they have.</b>' : '') + '</li><li><b>About ' + Math.round(school * W) + ' school sessions</b> missed.</li><li>The child spends <b>about ' + r1(child / 60) + ' hours a week</b> in sessions and travel.</li></ul>';
+      $('buOut').innerHTML = tag('In one month this plan asks for') + '<ul><li><b>' + v + ' appointments</b> and ' + (v * 2) + ' journeys.</li><li><b>About ' + r1(hrsW) + ' hours a week</b> of a caregiver\'s time, in sessions' + (home ? ', travel and exercises at home' : ' and travel') + '. The family says it has ' + r1(free) + '.' + (hrsW > free ? ' <b>That is ' + r1(hrsW - free) + ' hours a week more than they have.</b>' : '') + '</li><li><b>About \u20b9' + cost.toLocaleString('en-IN') + '</b> in fees' + (lost ? ', fares and lost pay' : ' and fares') + '. The family says it has \u20b9' + bud.toLocaleString('en-IN') + '.' + (cost > bud ? ' <b>That is \u20b9' + (cost - bud).toLocaleString('en-IN') + ' more than they have.</b>' : '') + '</li><li><b>About ' + Math.round(school * W) + ' school sessions</b> missed.</li><li>The child spends <b>about ' + r1(child / 60) + ' hours a week</b> in sessions' + (home ? ', travel and exercises at home' : ' and travel') + '.</li></ul>';
     }
+    var gone = [];
+    function sayGone() { $('buGone').innerHTML = gone.length ? '<b>You have taken out:</b> ' + E(gone.join(', ')) + '. Who will tell the family, and the person who recommended it?' : ''; }
     box.addEventListener('input', calc); box.addEventListener('change', calc);
-    wire(box, function (a) {
+    function press(n) { [].forEach.call(box.querySelectorAll('[data-a=turn]'), function (x, i) { x.setAttribute('aria-pressed', i === n ? 'true' : 'false'); }); }
+    wire(box, function (a, n, b) {
       var tb = box.querySelector('#buT tbody');
       if (a === 'add') { if (tb.rows.length >= 9) { D.toast('Nine rows is the most this table takes'); return; } tb.insertAdjacentHTML('beforeend', rowH(['', 1, 45, 30, 0, 0, 1], tb.rows.length)); tb.rows[tb.rows.length - 1].querySelector('input').focus(); calc(); }
-      else if (a === 'reset') { tb.innerHTML = B.rows.map(rowH).join(''); $('buB').value = B.family.budget; $('buH').value = B.family.hours; $('buF').value = B.family.fare; calc(); }
+      else if (a === 'reset') { tb.innerHTML = B.rows.map(rowH).join(''); $('buB').value = B.family.budget; $('buH').value = B.family.hours; $('buF').value = B.family.fare; $('buX').value = 0; $('buL').value = 0; gone = []; sayGone(); $('buTurn').innerHTML = ''; press(-1); calc(); }
+      else if (a === 'left') { $('buX').value = B.left[0]; $('buL').value = B.left[1]; calc(); focusTo(box, '#buOut'); }
+      else if (a === 'out') { var tr = b.closest('tr'), nm = tr.querySelector('[data-f="0"]').value, nx = tr.nextElementSibling || tr.previousElementSibling; if (nm) gone.push(nm); tr.remove(); sayGone(); calc(); var e = nx && nx.querySelector('[data-a=out]'); if (e) e.focus(); }
+      else if (a === 'turn') { var t = B.turn[+n]; $('buH').value = t[1]; $('buB').value = t[2]; $('buTurn').innerHTML = card('<p>' + E(t[3]) + '</p><p class="q36">' + E(B.taken) + '</p>', false, ' data-turn'); press(+n); calc(); focusTo(box, '[data-turn]'); }
     });
     calc();
   }
@@ -308,13 +328,19 @@
   /* ================= end of clinic ================= */
   function debrief(id, Q) {
     var box = boxOf(id); if (!box || !Q) return;
-    var S = { t: -1 };
+    var S = { t: -1, w: -1 }, X1 = Q.exit;
     function draw(f) {
-      var h = card(tag('Seven questions. Answer in your head, or in your own notebook without names.') + '<ol>' + Q.qs.map(function (q) { return '<li>' + E(q) + '</li>'; }).join('') + '</ol>') + '<p class="q36">What was today mostly about?</p>' + picker('Today', Q.topics.map(function (x) { return x[0]; }), S.t, 'topic', true);
+      var h = '';
+      if (X1) {
+        h += '<div class="card36 b36">' + tag('Twenty seconds') + '<p class="q36">' + E(X1.q) + '</p>' + picker(X1.q, X1.o.map(function (x) { return x[0]; }), S.w, 'who', true);
+        if (S.w >= 0) { var o = X1.o[S.w], l = o[2]; h += '<div data-who>' + tag(X1.carry) + said(o[1]) + '<p class="uses"><b>' + E(X1.next) + ':</b> <a href="' + l[0] + (l[2] ? ':' + l[2] : '') + '">' + E(l[1]) + '</a></p></div>'; }
+        h += '<p class="small muted">' + E(X1.keep) + '</p></div>';
+      }
+      h += '<details class="card36"' + (S.t >= 0 ? ' open' : '') + '><summary>If you have three minutes</summary><p class="small muted">Seven questions. Answer in your head, or in your own notebook without names.</p><ol>' + Q.qs.map(function (q) { return '<li>' + E(q) + '</li>'; }).join('') + '</ol><p class="q36">What was today mostly about?</p>' + picker('Today', Q.topics.map(function (x) { return x[0]; }), S.t, 'topic', true);
       if (S.t >= 0) { var t = Q.topics[S.t]; h += card(tag('Five minutes, tonight or tomorrow') + '<p><a href="' + t[1] + '">' + E(t[2]) + '</a></p>' + tag('Ask your supervisor') + said(t[3]) + tag('Try in the next clinic') + '<p>' + E(t[4]) + '</p>', true, ' data-ans'); }
-      box.innerHTML = h; if (f) focusTo(box, f);
+      box.innerHTML = h + '</details>'; if (f) focusTo(box, f);
     }
-    wire(box, function (a, n) { if (a === 'topic') { S.t = +n; draw('[data-ans]'); } });
+    wire(box, function (a, n) { if (a === 'topic') { S.t = +n; draw('[data-ans]'); } else if (a === 'who') { S.w = +n; draw('[data-who]'); } });
     draw();
   }
 
@@ -322,13 +348,15 @@
   function resChecks(list, sel, name) { return list.map(function (r) { return '<label class="opt36"><input type="checkbox" name="' + name + '" value="' + r[0] + '"' + (sel[r[0]] ? ' checked' : '') + '><span>' + E(r[1]) + '</span></label>'; }).join(''); }
   function planner(id) {
     var box = boxOf(id); if (!box || !X.acts) return;
-    var sv = D.store.get('plan', {}) || {}, S = { w: +sv.w || 4, r: sv.r || {} }, RN = {}; X.res.forEach(function (r) { RN[r[0]] = r[1]; });
-    box.innerHTML = '<div class="f37"><div><label for="plW">How many weeks do you have?</label><input type="number" id="plW" min="1" max="52" step="1" value="' + S.w + '"></div></div><fieldset class="resf"><legend class="q36">What is there, here or within reach?</legend>' + resChecks(X.res, S.r, 'plR') + '</fieldset><div class="row">' + btn('Make my plan', 'make', null, 'primary small') + '</div><div id="plOut" tabindex="-1"></div>';
+    var sv = D.store.get('plan', {}) || {}, S = { w: +sv.w || 4, r: sv.r || {}, c: sv.c ? 1 : 0 }, RN = {}; X.res.forEach(function (r) { RN[r[0]] = r[1]; });
+    box.innerHTML = '<fieldset class="optrow"><legend>How do you attend?</legend><label><input type="radio" name="plC" value="0"' + (S.c ? '' : ' checked') + '> Every day of a posting</label><label><input type="radio" name="plC" value="1"' + (S.c ? ' checked' : '') + '> One clinic a week</label></fieldset><div class="f37"><div><label for="plW" id="plWl">How many weeks do you have?</label><input type="number" id="plW" min="1" max="52" step="1" value="' + S.w + '"></div></div><fieldset class="resf"><legend class="q36">What is there, here or within reach?</legend>' + resChecks(X.res, S.r, 'plR') + '</fieldset><div class="row">' + btn('Make my plan', 'make', null, 'primary small') + '</div><div id="plOut" tabindex="-1"></div>';
     function make(focus) {
       var w = Math.max(1, Math.min(52, parseInt($('plW').value, 10) || 1)), r = {}; [].forEach.call(box.querySelectorAll('[name=plR]:checked'), function (c) { r[c.value] = 1; });
-      S = { w: w, r: r }; D.store.set('plan', S);
+      var cl = +((box.querySelector('[name=plC]:checked') || {}).value || 0);
+      S = { w: w, r: r }; if (cl) S.c = 1; D.store.set('plan', S);
       var can = [], cannot = [];
       X.acts.forEach(function (a) { var okk = !a[1].length || a[1].some(function (k) { return r[k]; }); (okk ? can : cannot).push(a); });
+      if (cl) { clinics(w, can, cannot, focus); return; }
       if (w <= 2) can = can.filter(function (a) { return a[3]; });
       var weeks = [], i; for (i = 0; i < w; i++) weeks.push([]);
       var e1 = Math.max(1, Math.round(w * 0.25)), e3 = Math.max(1, Math.round(w * 0.3)), mid0 = Math.min(e1, w - 1), late0 = Math.max(w - e3, 0), cnt = [0, 0, 0];
@@ -341,6 +369,14 @@
       if (cannot.length) h += '<p class="q36">Not possible with what is here</p><ul>' + cannot.map(function (a) { return '<li>' + E(a[0]) + ' <span class="small muted">Needs one of: ' + E(a[1].map(function (k) { return RN[k].charAt(0).toLowerCase() + RN[k].slice(1); }).join('; ')) + '.</span></li>'; }).join('') + '</ul><p><a href="#nounit">What each local service can teach, and what still needs a specialist</a></p>';
       h += '</div><div class="row noprint">' + btn('Copy the plan', 'copy') + btn('Print it', 'print') + '</div>';
       $('plOut').innerHTML = h; if (focus) $('plOut').focus();
+    }
+    /* one clinic a week: one thing for each clinic, what must not be missed first, and the rest named as what this leaves out */
+    function clinics(w, can, cannot, focus) {
+      var first = can.filter(function (a) { return a[3]; }), rest = can.filter(function (a) { return !a[3]; }), take = first.concat(rest).slice(0, w), left = first.concat(rest).slice(w), again = Math.max(0, w - take.length);
+      take.sort(function (x, y) { return x[2] - y[2]; });
+      var h = '<div id="plSheet"><h3 class="ct">One clinic a week: ' + w + (w === 1 ? ' clinic' : ' clinics') + '</h3><p class="small muted">One thing to aim for in each. Count clinics, not weeks: a holiday does not put you behind.</p><ol>' + take.map(function (a) { return '<li>' + E(a[0]) + '</li>'; }).join('') + '</ol>' + (again ? '<p>For the other ' + again + ': see a child again whom you have seen before. That is what a weekly clinic can teach and a short posting cannot.</p>' : '');
+      if (left.length || cannot.length) h += '<p class="q36">What this leaves out</p><p class="small muted">Ask where else you could do these: a posting at another centre, or a few whole days here.</p>' + ul(left.concat(cannot).map(function (a) { return a[0]; }));
+      $('plOut').innerHTML = h + '<p class="small muted">This is a floor, not a timetable. It sets no requirement: your department and university do.</p></div><div class="row noprint">' + btn('Copy the plan', 'copy') + btn('Print it', 'print') + '</div>'; if (focus) $('plOut').focus();
     }
     wire(box, function (a) {
       if (a === 'make') make(true);
@@ -397,7 +433,7 @@
     function draw(focusId) {
       var gaps = X.ladder.filter(function (L) { return St[L[0]] === 3 || St[L[0]] === 2; });
       var h = '<ul class="lad37">' + X.ladder.map(function (L) { var v = +St[L[0]] || 0; return '<li><label for="au_' + L[0] + '">' + E(L[1]) + '</label><div class="row"><select id="au_' + L[0] + '" data-au="' + L[0] + '">' + O.map(function (t, k) { return '<option value="' + k + '"' + (k === v ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></div></li>'; }).join('') + '</ul>';
-      h += '<div id="auSheet">' + card(tag('What this department cannot yet provide in full') + (gaps.length ? ul(gaps.map(function (L) { return L[1] + (St[L[0]] === 2 ? ' (partly)' : ''); })) : '<p>Nothing marked yet.</p>') + '<p class="small muted">For each gap: is there a local service that covers part of it, or a centre the resident could be posted to? <a href="posting.html#nounit">What each local service can teach</a></p>', true) + '</div><div class="row noprint">' + btn('Copy the list', 'copy') + btn('Print it', 'print') + '</div>';
+      h += '<div id="auSheet">' + card(tag('What this department cannot yet provide in full') + (gaps.length ? ul(gaps.map(function (L) { return L[1] + (St[L[0]] === 2 ? ' (partly)' : ''); })) : '<p>Nothing marked yet.</p>') + '<p class="small muted">For each gap: is there a local service that covers part of it, or a centre the resident could be posted to? <a href="train.html#nounit">What each local service can teach</a></p>', true) + '</div><div class="row noprint">' + btn('Copy the list', 'copy') + btn('Print it', 'print') + '</div>';
       box.innerHTML = h; if (focusId) { var e = $(focusId); if (e) e.focus(); }
     }
     box.addEventListener('change', function (e) { var k = e.target.getAttribute && e.target.getAttribute('data-au'); if (!k) return; var v = +e.target.value; if (v) St[k] = v; else delete St[k]; D.store.set('audit', St); var y = window.scrollY; draw('au_' + k); window.scrollTo(0, y); });
@@ -409,15 +445,15 @@
     var F = X.form;
     box.innerHTML = '<div id="waSheet"><div class="f37"><div><label for="waC">Resident: initials or a code only</label><input type="text" id="waC" maxlength="12" autocomplete="off"></div><div><label for="waD">Date</label><input type="date" id="waD" value="' + D.iso(D.today()) + '"></div></div>' +
       F.rows.map(function (r) { return '<fieldset class="optrow"><legend>' + E(r[0]) + '</legend>' + F.opts.map(function (o, k) { return '<label><input type="radio" name="wa_' + r[1] + '" value="' + k + '"> ' + E(o) + '</label>'; }).join('') + '</fieldset>'; }).join('') +
-      '<div class="f37"><div><label for="waG">One thing done well, in the resident\'s hearing</label><textarea id="waG"></textarea></div><div><label for="waT">One thing to try next time</label><textarea id="waT"></textarea></div></div></div>' +
+      '<div class="f37"><div><label for="waG">One thing done well, in the resident\'s hearing</label><textarea id="waG"></textarea></div><div><label for="waT">One thing to try next time</label><textarea id="waT"></textarea></div><div><label for="waH">Words you heard, exactly, for the mark that matters most</label><textarea id="waH"></textarea></div></div></div>' +
       '<p class="given36">' + E(X.teachq) + '</p><p class="small muted">Nothing about the child goes on this note. It is not kept on this device: copy or print it, and give it to the resident.</p><div class="row noprint">' + btn('Copy the note', 'copy', null, 'primary small') + btn('Print it', 'print') + btn('Clear', 'clear') + '</div>';
     wire(box, function (a) {
       if (a === 'copy') {
         var L = ['Observed child interview: a teaching note', 'Resident: ' + ($('waC').value || '(not filled)') + '   Date: ' + ($('waD').value || ''), ''];
         F.rows.forEach(function (r) { var c = box.querySelector('[name=wa_' + r[1] + ']:checked'); L.push(r[0] + ': ' + (c ? F.opts[+c.value] : '(not marked)')); });
-        L.push('', 'Done well: ' + ($('waG').value || '(not filled)'), 'To try next time: ' + ($('waT').value || '(not filled)'), '', 'A teaching note. It certifies nothing.'); D.copy(L.join('\n'));
+        L.push('', 'Done well: ' + ($('waG').value || '(not filled)'), 'To try next time: ' + ($('waT').value || '(not filled)'), 'Words heard: ' + ($('waH').value || '(not filled)'), '', 'A teaching note. It certifies nothing.'); D.copy(L.join('\n'));
       } else if (a === 'print') printEl($('waSheet'));
-      else if (a === 'clear') { [].forEach.call(box.querySelectorAll('input[type=radio]'), function (r) { r.checked = false; }); ['waC', 'waG', 'waT'].forEach(function (k) { $(k).value = ''; }); $('waC').focus(); }
+      else if (a === 'clear') { [].forEach.call(box.querySelectorAll('input[type=radio]'), function (r) { r.checked = false; }); ['waC', 'waG', 'waT', 'waH'].forEach(function (k) { $(k).value = ''; }); $('waC').focus(); }
     });
   }
 
@@ -541,15 +577,16 @@
   }
 
   /* ================= trace the handover: where did the account first say more than was observed? ================= */
-  function leap(id, chains) {
+  function leap(id, chains, O) {
+    O = O || {};
     var box = boxOf(id); if (!box || !chains) return;
     var S = { c: 0, p: -1 };
     function draw(f) {
       var L = chains[S.c], right = S.p === L.right;
-      var h = picker('Chains', chains.map(function (x) { return x.title; }), S.c, 'pick', true);
-      h += card(tag('Find the first leap') + '<h3 class="ct">' + E(L.title) + '</h3><p>' + E(L.lead) + '</p><div class="list37 col37" role="group" aria-label="The records, in order">' + L.recs.map(function (r, i) { return '<button type="button" class="small" data-a="leap" data-n="' + i + '" aria-pressed="' + (S.p === i ? 'true' : 'false') + '">' + E(r[0] + ' / ' + r[1] + ': "' + r[2] + '"') + '</button>'; }).join('') + '</div>' +
-        (S.p < 0 ? '<p class="small muted">Choose the record where the account first says more than its source.</p>' : '<p class="verdict" tabindex="-1"><b>' + E(right ? L.fb : (S.p < L.right ? L.early : L.late)) + '</b></p>'), false, ' data-case');
-      if (right) h += card(tag('One defensible handover') + said(L.hand) + tag('What it kept') + '<p>' + E(L.kept) + '</p>', true, ' data-ans') + '<p class="small muted">A spoken rehearsal. Real records belong in your hospital\'s own system.</p><div class="row">' + (S.c < chains.length - 1 ? btn('The next chain', 'pick', S.c + 1, 'primary small') : '') + '</div>' + (S.c === chains.length - 1 ? tail(id, true) : lvCard(id));
+      var h = picker(O.pick || 'Chains', chains.map(function (x) { return x.title; }), S.c, 'pick', true);
+      h += card(tag(O.tag || 'Find the first leap') + '<h3 class="ct">' + E(L.title) + '</h3><p>' + E(L.lead) + (O.lead ? ' ' + E(O.lead) : '') + '</p><div class="list37 col37" role="group" aria-label="' + E(O.list || 'The records, in order') + '">' + L.recs.map(function (r, i) { return '<button type="button" class="small" data-a="leap" data-n="' + i + '" aria-pressed="' + (S.p === i ? 'true' : 'false') + '">' + E(O.tag ? r[0] + '. ' + r[1] + ': ' + r[2] : r[0] + ' / ' + r[1] + ': "' + r[2] + '"') + '</button>'; }).join('') + '</div>' +
+        (S.p < 0 ? '<p class="small muted">' + E(O.hint || 'Choose the record where the account first says more than its source.') + '</p>' : '<p class="verdict" tabindex="-1">' + lead1(right ? L.fb : (S.p < L.right ? L.early : L.late)) + '</p>'), false, ' data-case');
+      if (right) h += card(tag(O.hand || 'One defensible handover') + (O.hand ? told(L.hand) : said(L.hand)) + tag(O.kept || 'What it kept') + '<p>' + E(L.kept) + '</p>', true, ' data-ans') + '<p class="small muted">' + E(O.foot || 'A spoken rehearsal. Real records belong in your hospital\'s own system.') + '</p><div class="row">' + (S.c < chains.length - 1 ? btn(O.next || 'The next chain', 'pick', S.c + 1, 'primary small') : '') + '</div>' + (S.c === chains.length - 1 ? tail(id, true) : lvCard(id));
       box.innerHTML = h; if (f) focusTo(box, f);
     }
     wire(box, function (a, n) { if (a === 'pick') { S.c = +n; S.p = -1; draw('[data-case]'); } else if (a === 'leap') { S.p = +n; draw('.verdict'); } });
@@ -591,7 +628,7 @@
       var free = 0; for (var d = 0; d < 7; d++) for (var sl = 2; sl < 4; sl++) if (!used[d + '-' + sl]) free++;
       var h = '<div class="wrap36"><table class="t36 wk37"><caption>Chetan\'s week' + (list.length ? ', with ' + list.length + ' of ' + W.recs.length + ' recommendations laid on it' : ', before anything is added') + '</caption><thead><tr><th scope="col">Day</th>' + W.slots.map(function (x) { return '<th scope="col">' + E(x) + '</th>'; }).join('') + '</tr></thead><tbody>' +
         W.days.map(function (dn, d) { return '<tr><th scope="row">' + E(dn) + '</th>' + W.slots.map(function (_, sl) { var u = used[d + '-' + sl]; return '<td' + (u ? ' class="hit"' : '') + '>' + (u ? '<b>' + u.map(E).join(' + ') + '</b><s>' + E(W.base[d][sl]) + '</s>' : E(W.base[d][sl])) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
-      h += '<div class="card36 b36"><p><b>Afternoons and evenings with nothing added: ' + free + ' of 14.</b></p>' + (list.length ? list.map(function (r) { return '<p class="part36"><span>' + E(r[1]) + '</span>' + E(r[3]) + ' <i>Gives way:</i> ' + E(r[4]) + '</p>'; }).join('') : '<p class="small muted">Turn on a recommendation to see where it lands and what gives way.</p>') + '</div>';
+      h += '<div class="card36 b36"><p><b>Afternoons and evenings with nothing added: ' + free + ' of 14.</b></p>' + (list.length ? list.map(function (r) { return '<p class="part36"><span>' + E(r[1]) + '</span>' + E(r[3]) + ' <i>Gives way:</i> ' + E(r[4]) + '</p>'; }).join('') + (W.child && on[W.child.k] ? '<p class="who37">' + E(W.child.who) + '</p>' + said(W.child.says) + '<p>' + E(W.child.ask) + '</p>' : '') : '<p class="small muted">Turn on a recommendation to see where it lands and what gives way.</p>') + '</div>';
       $('wkOut').innerHTML = h;
     }
     box.innerHTML = '<p>' + E(W.family) + '</p><fieldset class="resf"><legend class="q36">Six recommendations, each reasonable on its own</legend>' + W.recs.map(function (r) { return '<label class="opt36"><input type="checkbox" data-rec="' + r[0] + '"> <span>' + E(r[1]) + '</span></label>'; }).join('') + '</fieldset><div id="wkOut" aria-live="polite"></div>' +
@@ -666,7 +703,7 @@
       box.innerHTML = h; if (f) focusTo(box, '[data-case]');
     }
     wire(box, function (a, n) { if (a === 'pick') { S.c = +n; draw(1); } else if (a === 'print') printEl($(SH)); });
-    draw();
+    if (!byAddress(id.replace(/Box$/, ''), list.length, function (n) { S.c = n; draw(); })) draw();
   }
 
   /* ================= words that are easily confused ================= */
@@ -715,12 +752,14 @@
   function paths(id, P, mini) {
     var box = boxOf(id, mini); if (!box || !P) return;
     if (mini && D.heldC('pathsBox')) { box.innerHTML = ''; return; }
-    P = P.map(function (p) { return { k: p.k, t: p.t, how: p.how, items: p.items.filter(function (i) { return !i[3] || !D.heldC(i[3]); }) }; }).filter(function (p) { return p.items.length; });
+    P = P.map(function (p) { return { k: p.k, t: p.t, who: p.who, how: p.how, items: p.items.filter(function (i) { return !i[3] || !D.heldC(i[3]); }) }; }).filter(function (p) { return p.items.length; });
     function get() { var v = D.store.get('path', {}) || {}; return { k: v.k || '', done: v.done || {} }; }
     function cur(v) { return P.filter(function (p) { return p.k === v.k; })[0]; }
     function draw(f) {
       var v = get(), p = cur(v), h = '';
-      if (!p || !mini) h += (mini ? '<p class="small">How long do you have for child psychiatry?</p>' : '<p class="q36">How long do you have?</p>') + picker('Path', P.map(function (x) { return x.t; }), p ? P.indexOf(p) : -1, 'path', false);
+      if (!p || !mini) h += (mini ? '<p class="tdt">Ten minutes a day</p><p class="small">One part at a time. How long do you have for child psychiatry?</p>' : '') + (X.pathWho || []).map(function (w) {
+        return '<p class="' + (mini ? 'small phw' : 'q36') + '">' + E(w[1]) + '</p><div class="list37" role="group" aria-label="' + E(w[1]) + '">' + P.map(function (x, i) { return x.who === w[0] ? btn(x.t, 'path', i, 'small', x === p) : ''; }).join('') + '</div>';
+      }).join('');
       if (p) {
         var left = p.items.filter(function (i) { return !v.done[i[4]]; }), n = p.items.length - left.length, nx = left[0];
         if (nx) h += '<div class="todayc" data-case><p class="tag36">' + E(p.t) + ': part ' + (n + 1) + ' of ' + p.items.length + '</p><p class="tdt"><a href="' + nx[0] + '">' + E(nx[1]) + '</a></p><p>' + E(nx[2]) + '</p><div class="row"><a class="btnl" href="' + nx[0] + '">Open it</a>' + btn('Done. Show the next one', 'done', nx[4]) + '</div></div>';
@@ -758,7 +797,7 @@
   }
 
   /* ================= "What have I missed?": eleven areas to look back over, after a case ================= */
-  var MISSED_ON = ['earlyBox', 'missingBox', 'longcaseBox', 'firstBox', 'medmapBox', 'scoreBox', 'abcBox', 'differenceBox', 'voicesBox', 'secondBox', 'detectiveBox', 'invisibleBox', 'growBox', 'archiveBox', 'quietBox', 'twoBox', 'lensesBox', 'opinionBox', 'prevdxBox', 'calibBox', 'mindBox', 'turningBox', 'clockBox', 'strengthsBox', 'agendaBox', 'mdtBox'];
+  var MISSED_ON = ['simBox', 'earlyBox', 'missingBox', 'longcaseBox', 'firstBox', 'medmapBox', 'scoreBox', 'abcBox', 'differenceBox', 'voicesBox', 'secondBox', 'detectiveBox', 'invisibleBox', 'growBox', 'archiveBox', 'quietBox', 'twoBox', 'lensesBox', 'opinionBox', 'prevdxBox', 'calibBox', 'mindBox', 'turningBox', 'clockBox', 'strengthsBox', 'agendaBox', 'mdtBox'];
   function missedAll() {
     var M = X.missed; if (!M) return;
     MISSED_ON.forEach(function (id) {
@@ -773,7 +812,7 @@
   /* ================= the challenges of training, and where each stands in this edition ================= */
   function cmap(id, M) {
     var box = boxOf(id); if (!box || !M) return;
-    var ST = X.mapStatus, SG = X.mapStage, NM = X.mapNames || {}, S = { st: '', sg: '', q: '' }, t = null;
+    var ST = X.mapStatus, SG = X.mapStage, NM = X.mapNames || {}, KD = X.mapKinds || {}, DO = X.mapDo || [], S = { st: '', sg: '', ac: '', q: '' }, t = null;
     var all = []; M.forEach(function (d, k) { d[1].forEach(function (r) { all.push({ d: k, n: r[0], t: r[1], sg: r[2], st: r[3], l: r[4], m: r[5] }); }); });
     function lab(list, k) { for (var i = 0; i < list.length; i++) if (list[i][0] === k) return list[i][1]; return ''; }
     function n(k) { return all.filter(function (r) { return r.st === k; }).length; }
@@ -782,19 +821,26 @@
       return '<li data-n="' + r.n + '"><span class="mn">' + r.n + '</span><div><span class="mt">' + E(r.t) + '</span> <span class="mtag s-' + r.st + '">' + E(lab(ST, r.st)) + '</span><span class="mtag">' + E(lab(SG, r.sg)) + '</span></div>' +
         (r.l.length ? '<div class="ml">' + r.l.map(function (x) { return '<a href="' + x + '">' + E(NM[x] || x) + '</a>'; }).join('') + '</div>' : '') + (r.m ? '<p class="mm">' + E(r.m) + '</p>' : '') + '</li>';
     }
+    function words() { return S.q.toLowerCase().split(/\s+/).filter(Boolean); }
+    function named(r) { var x = r.t.toLowerCase(); return words().every(function (w) { return x.indexOf(w) >= 0; }); }
     function match(r) {
       if (S.st && r.st !== S.st) return false;
+      if (S.ac && !r.l.some(function (x) { return KD[x] === S.ac; })) return false;
       if (S.sg && !(r.sg === S.sg || r.sg === 'B')) return false;
-      if (S.q) { var hay = (r.t + ' ' + M[r.d][0] + ' ' + sub(M[r.d], r.n) + ' ' + r.m + ' ' + r.l.map(function (x) { return NM[x] || ''; }).join(' ')).toLowerCase(); return S.q.toLowerCase().split(/\s+/).every(function (w) { return !w || hay.indexOf(w) >= 0; }); }
+      if (S.q) { var hay = (r.t + ' ' + M[r.d][0] + ' ' + sub(M[r.d], r.n) + ' ' + r.m + ' ' + r.l.map(function (x) { return NM[x] || ''; }).join(' ')).toLowerCase(); return words().every(function (w) { return hay.indexOf(w) >= 0; }); }
       return true;
     }
     function filters() {
       $('mapF').innerHTML = '<p class="tag36" id="mapF1">Where it stands</p><div class="list37" role="group" aria-labelledby="mapF1">' + btn('All ' + all.length, 'st', '', 'small', S.st === '') + ST.map(function (x) { return btn(x[1] + ' (' + n(x[0]) + ')', 'st', x[0], 'small', S.st === x[0]); }).join('') + '</div>' +
-        '<p class="tag36" id="mapF2">Stage of training</p><div class="list37" role="group" aria-labelledby="mapF2">' + btn('Any stage', 'sg', '', 'small', S.sg === '') + btn('PG posting', 'sg', 'P', 'small', S.sg === 'P') + btn('Fellowship and DM', 'sg', 'A', 'small', S.sg === 'A') + '</div>';
+        '<p class="tag36" id="mapF2">Stage of training</p><div class="list37" role="group" aria-labelledby="mapF2">' + btn('Any stage', 'sg', '', 'small', S.sg === '') + btn('PG posting', 'sg', 'P', 'small', S.sg === 'P') + btn('Fellowship and DM', 'sg', 'A', 'small', S.sg === 'A') + '</div><p class="tag36" id="mapF3">What there is to do</p><div class="list37" role="group" aria-labelledby="mapF3">' + btn('Anything', 'ac', '', 'small', S.ac === '') + DO.map(function (x) { return btn(x[1], 'ac', x[0], 'small', S.ac === x[0]); }).join('') + '</div>';
     }
     function list() {
-      var rows = all.filter(match), h = '';
-      M.forEach(function (d, k) {
+      var rows = all.filter(match), h = '', hit = [];
+      if (S.q) {
+        hit = rows.filter(named); var rel = rows.filter(function (r) { return hit.indexOf(r) < 0; });
+        if (hit.length) h += '<h3 class="ct">Named in the challenge itself (' + hit.length + ')</h3><ul class="map37">' + hit.map(row).join('') + '</ul>';
+        if (rel.length) h += '<h3 class="ct">Found in its group, its note or a linked part (' + rel.length + ')</h3><ul class="map37">' + rel.map(row).join('') + '</ul>';
+      } else M.forEach(function (d, k) {
         var mine = rows.filter(function (r) { return r.d === k; }); if (!mine.length) return;
         h += '<h3 class="ct">' + (k + 1) + '. ' + E(d[0]) + '</h3>';
         if (!d[2]) { h += '<ul class="map37">' + mine.map(row).join('') + '</ul>'; return; }
@@ -803,17 +849,414 @@
         if (open) h += '</ul>';
       });
       $('mapOut').innerHTML = h || '<p class="given36">Nothing matches. Try fewer words, or another filter.</p>';
-      $('mapCount').textContent = 'Showing ' + rows.length + ' of ' + all.length + '.';
+      $('mapCount').textContent = 'Showing ' + rows.length + ' of ' + all.length + '.' + (S.q && rows.length ? ' ' + hit.length + ' named in the challenge itself.' : '');
     }
     box.innerHTML = '<div class="card36 b36" id="mapSum"><p><b>Of ' + all.length + ' challenges:</b> ' + ST.map(function (x) { return n(x[0]) + ' ' + (X.mapSay || {})[x[0]]; }).join('; ') + '.</p><p class="small muted">The list is a planning document, not a count of how common each problem is. "Practised here" means an exercise exists. It does not mean anyone has learnt it, and none of the exercises has been checked by a teacher.</p></div>' +
-      '<div id="mapF"></div><div class="f37"><div><label for="mapQ">Find a word</label><input type="search" id="mapQ" autocomplete="off"></div></div><p class="small muted" id="mapCount" aria-live="polite"></p><div id="mapOut"></div>';
+      '<div class="f37"><div><label for="mapQ">Find a word</label><input type="search" id="mapQ" autocomplete="off"></div></div><details class="card36 mapfd" id="mapFd"' + (window.innerWidth > 640 ? ' open' : '') + '><summary>Choose by where it stands, by stage, or by what there is to do</summary><div id="mapF"></div></details><p class="small muted" id="mapCount" aria-live="polite"></p><div id="mapOut"></div>';
     filters(); list();
     wire(box, function (a, v) {
-      if (a !== 'st' && a !== 'sg') return;
+      if (a !== 'st' && a !== 'sg' && a !== 'ac') return;
       S[a] = v || ''; filters(); list();
       var b = box.querySelector('#mapF [data-a=' + a + '][aria-pressed=true]'); if (b) b.focus();
     });
     $('mapQ').addEventListener('input', function () { clearTimeout(t); var v = this.value; t = setTimeout(function () { S.q = v.trim(); list(); }, 150); });
+  }
+
+  /* ================= 0.6: the second encounter. One idea met three times, days apart, in three families.
+     On the reader's own device it remembers which visit is next and from when. On any other device a code carries it. Nothing typed is kept, and nothing is added up ================= */
+  function due(d) { return d && D.parseD(d) <= D.today(); }
+  function again(id, T, O) {
+    var box = boxOf(id); if (!box || !T) return;
+    var S = { t: -1, v: 0, st: 0, nud: 0, ask: [], w: 0, op: -1, oth: -1, mk: {}, cl: -1, teach: 0, pr: -1, tm: {} };
+    function st() { return D.store.get('again', {}) || {}; }
+    function own() { return D.device() === 'own'; }
+    function fresh(t, v) { var k = S.teach; S = { t: t, v: v, st: 0, nud: 0, ask: [], w: Math.floor(Math.random() * 3), op: -1, oth: -1, mk: {}, cl: -1, teach: k, pr: -1, tm: {} }; forget(id, t + '.'); }
+    function finish() {   /* the visit has been worked to its end: the next one waits */
+      if (!own() || S.teach) return; var a = st(), c = T[S.t].code, r = a[c] || { v: 0 }; if (S.v < r.v && r.v < 3) return;
+      a[c] = { v: S.v + 1, d: S.v < 2 ? D.iso(D.addDays(D.today(), O.days[S.v])) : D.iso(D.today()) }; D.store.set('again', a);
+    }
+    function status(t) { var r = st()[t.code]; if (!r) return ''; if (r.v >= 3) return 'all three done'; return 'visit ' + (r.v + 1) + (due(r.d) ? ' is ready' : ' from ' + D.fmt(D.parseD(r.d))); }
+    function top(t, v) { return card(tag(t.code + ' ' + (S.v + 1)) + '<h3 class="ct">' + E(v.who) + '</h3>' + told(v.told) + v.says.map(function (x) { return '<p class="who37">' + E(x[0]) + '</p>' + said(x[1]); }).join(''), false, ' data-case'); }
+    function marks(t) {
+      if (S.teach) return teachM(t);
+      return card(tag('Look back. Three things this thread is about') + t.marks.map(function (m, i) { return '<p class="q36">' + E(m) + '</p>' + picker(m, O.self, S.mk[i] == null ? -1 : S.mk[i], 'mk' + i, false); }).join('') + '<p class="small muted">' + E(O.note) + '</p>', false, ' data-marks');
+    }
+    function teachM(t) {
+      return '<div id="agT">' + card(tag('With a resident: what you heard') + '<ol>' + O.teach.map(function (x) { return '<li>' + E(x) + '</li>'; }).join('') + '</ol><p class="q36">Which one did you think would be left out?</p>' + picker('Your guess, before the visit', t.marks, S.pr, 'pr', true) +
+        t.marks.map(function (m, i) { return '<fieldset class="optrow"><legend>' + E(m) + '</legend>' + O.seen.map(function (o, k) { return '<label><input type="radio" name="agm' + i + '" value="' + k + '"' + (S.tm['m' + i] === k ? ' checked' : '') + '> ' + E(o) + '</label>'; }).join('') + '<label class="agw" for="agw' + i + '">The words you heard</label><input type="text" id="agw' + i + '" data-w="' + i + '" value="' + E(S.tm['w' + i] || '') + '" autocomplete="off"></fieldset>'; }).join('') +
+        '<div class="f37"><div><label for="agN">One thing to do again, with another family, and when</label><input type="text" id="agN" data-w="n" value="' + E(S.tm.wn || '') + '" autocomplete="off"></div></div>', false, ' data-marks') + '</div><div class="row noprint">' + btn('Copy the slip for the resident', 'slip', null, 'primary small') + btn('Print it', 'slipp') + '</div><p class="small muted">Nothing on the slip is kept here. Give it to the resident. It certifies nothing.</p>';
+    }
+    function after(t) {
+      var h = '', nx = S.v < 2;
+      if (nx) {
+        var r = st()[t.code];
+        h += '<div class="todayc" data-next><p class="tag36">The next visit</p><p class="tdt">' + E(t.code + ' ' + (S.v + 2)) + '</p><p>' + E(O.gap[S.v]) + '</p>' + (own() && r && !S.teach ? '<p>It is noted for <b>' + E(D.fmt(D.parseD(r.d))) + '</b>. The home page will tell you.</p>' : '<p>Write the code on your card. This device does not remember it.</p>') + '<div class="row">' + btn('Open it now anyway', 'open', S.t + ':' + (S.v + 1) + ':1') + btn('Another thread', 'list') + '</div></div>';
+      } else h += card(tag('One idea, three families') + '<ul>' + t.v.map(function (v, i) { return '<li><b>' + E(v.who) + '</b> ' + E(i < 2 ? v.nudge : 'One report, and three ways for it to be true.') + '</li>'; }).join('') + '</ul>', true) + '<div class="row">' + btn('Another thread', 'list', null, 'primary small') + '</div>';
+      return h;
+    }
+    function early(t, v) {   /* visits one and two */
+      var k = S.t + '.' + S.v, h = '<p class="q36"' + (S.st === 0 ? ' data-cur' : '') + '>1. ' + E(v.ask) + '</p>';
+      if (S.st === 0) return h + gate(id, k + 'a', 'See what you find out', 'go', 'Your question, in a few words') + '<div class="row">' + (S.nud ? '' : btn('Give me a nudge', 'nudge')) + '</div>' + (S.nud ? '<p class="given36" data-nudge>' + E(v.nudge) + '</p>' : '');
+      h += card(yours(id, k + 'a') + (S.nud ? '' : tag('A question that opens it') + '<p>' + E(v.nudge) + '</p>') + tag('What you then find out') + ps(v.more), true, ' data-ans="0"');
+      h += '<p class="q36"' + (S.st === 1 ? ' data-cur' : '') + '>2. ' + E(v.then) + '</p>';
+      if (S.st === 1) return h + gate(id, k + 'b', 'Compare', 'go', 'What you would say');
+      return h + card(yours(id, k + 'b') + tag('One way to think about it') + ul(v.model) + tag('It could be said like this') + said(v.say), true, ' data-ans="1"') + '<p class="given36"><b>To keep:</b> ' + E(t.carry) + '</p>' + marks(t) + after(t) + tail(id, true);
+    }
+    function late(t, v) {   /* visit three: the same report can be true in three ways, and the reader gets one of them */
+      var W = v.ways[S.w], h = '<p class="q36" data-cur>You have time for three questions. Choose them.</p><div class="list37 col37" role="group" aria-label="Questions">' + v.asks.map(function (q, i) { return btn(q, 'ask', i, 'small', S.ask.indexOf(i) >= 0); }).join('') + '</div>';
+      if (S.ask.length) h += card(S.ask.map(function (i) { return '<p class="part36"><span>' + E(v.asks[i]) + '</span>' + E(W.a[i]) + '</p>'; }).join(''), true, ' data-ans="0"');
+      if (S.ask.length < 3) return h + '<p class="small muted">' + (3 - S.ask.length) + (S.ask.length === 2 ? ' question' : ' questions') + ' left.</p>';
+      h += '<p class="q36" data-q2>On what you have heard, what does the report mean?</p>' + picker('Your conclusion', v.opts, S.op, 'op', true);
+      if (S.op < 0) return h;
+      var had = v.key.filter(function (i) { return S.ask.indexOf(i) >= 0; }), miss = v.key.filter(function (i) { return S.ask.indexOf(i) < 0; }), fb;
+      if (S.op === 3) fb = had.length < 2 ? 'That is a sound answer to what you asked. One question would have told you more.' : 'You could say a little more than that. You had asked the two questions that tell the three apart.';
+      else if (S.op === W.truth) fb = had.length ? 'Yes. And you asked something that could show it.' : 'You are right, and nothing that you asked could have told you so. Another day the same answers would fit something else.';
+      else fb = had.length ? 'Look again. That is not what you were told.' : 'Not this time. Your three questions could not have told you, so "I cannot tell yet" was the safer answer.';
+      h += card('<p class="verdict" tabindex="-1"><b>' + E(fb) + '</b></p>' + miss.map(function (i) { return '<p class="part36"><span>You did not ask: ' + E(v.asks[i]) + '</span>' + E(W.a[i]) + '</p>'; }).join('') + tag('This time: ' + v.opts[W.truth]) + '<p>' + W.why + '</p>' + tag('It could be said like this') + said(W.say), true, ' data-ans="1"');
+      var O2 = [0, 1, 2].filter(function (i) { return i !== S.w; });
+      h += '<p class="q36">The same report, true in two other ways</p>' + picker('The other two', O2.map(function (i) { return v.opts[v.ways[i].truth]; }), O2.indexOf(S.oth), 'oth', true);
+      if (S.oth >= 0) { var P = v.ways[S.oth]; h += card(v.key.map(function (i) { return '<p class="part36"><span>' + E(v.asks[i]) + '</span>' + E(P.a[i]) + '</p>'; }).join('') + '<p>' + P.why + '</p>' + said(P.say), true, ' data-oth'); }
+      return h + '<p class="given36"><b>To keep:</b> ' + E(t.carry) + '</p>' + marks(t) + after(t) + tail(id, true);
+    }
+    function draw(f) {
+      var h;
+      if (S.t < 0) {
+        h = '<p>' + E(O.intro) + '</p><p class="q36" data-case>Six threads</p><ul class="cgo thr">' + T.map(function (t, i) { var r = st()[t.code], s = own() ? status(t) : ''; return '<li><button type="button" class="thrb" data-a="open" data-n="' + i + ':' + (r && own() ? Math.min(r.v, 2) : 0) + '"><b>' + E(t.code) + '</b><span>' + E(s || 'three short visits') + '</span></button></li>'; }).join('') + '</ul>';
+        h += '<details class="card36"><summary>I have a code</summary><p class="small muted">Use this on a shared device, or to go back to a visit.</p>' + T.map(function (t, i) { return '<p class="who37">' + E(t.code) + '</p><div class="list37" role="group" aria-label="' + E(t.code) + '">' + [0, 1, 2].map(function (v) { return btn(t.code + ' ' + (v + 1), 'open', i + ':' + v); }).join('') + '</div>'; }).join('') + '</details>';
+        h += '<label class="opt36"><input type="checkbox" data-teach' + (S.teach ? ' checked' : '') + '><span>I am doing this with a resident. Give me the teacher\'s version.</span></label>' + (own() ? '' : '<p class="small muted">On your own device this page would remember which visit comes next, and nothing else.</p>');
+      } else {
+        var t = T[S.t], v = t.v[S.v];
+        h = '<div class="row">' + btn('All six threads', 'list') + '</div>';
+        if (S.v > 0 && S.st === 0 && !S.ask.length && !S.teach) h += card('<p class="q36">' + E(O.clinic) + '</p>' + picker(O.clinic, O.clinicO, S.cl, 'cl', true) + (S.cl >= 0 ? '<p class="verdict" tabindex="-1">' + E(['Good. Did anything surprise you?', 'That counts. Next time, try to get there before the reminder.', O.after, 'Clinics do not hand out chances evenly. Ask your supervisor for a family that is back for review.'][S.cl]) + '</p>' : ''));
+        if (S.teach && S.st === 0 && !S.ask.length) h += card(tag('Before you begin') + '<p>' + E(O.teach[0]) + '</p>' + ul(t.marks));
+        var R = own() ? st()[t.code] : null;
+        if (R && !S.teach && !S.go && R.v === S.v && S.v > 0 && !due(R.d)) h += '<div class="todayc" data-case><p class="tdt">' + E(t.code + ' ' + (S.v + 1)) + ' is for ' + E(D.fmt(D.parseD(R.d))) + '</p><p>The wait is part of the exercise. An idea that you have to find again is one that stays.</p><div class="row">' + btn('Another thread', 'list', null, 'primary small') + btn('Open it now anyway', 'now') + '</div></div>';
+        else h += top(t, v) + (S.v < 2 ? early(t, v) : late(t, v));
+      }
+      box.innerHTML = h; if (f) focusTo(box, f);
+    }
+    wire(box, function (a, n) {
+      if (a === 'open') { var x = n.split(':'); fresh(+x[0], +x[1]); if (x[2]) S.go = 1; draw('[data-case]'); }
+      else if (a === 'list') { S.t = -1; draw('[data-case]'); }
+      else if (a === 'now') { S.go = 1; draw('[data-case]'); }
+      else if (a === 'nudge') { S.nud = 1; draw('[data-nudge]'); }
+      else if (a === 'go') { S.st++; if (S.st === 2) finish(); draw(S.st === 2 ? '[data-ans="1"]' : '[data-ans="0"]'); }
+      else if (a === 'ask') { var i = +n; if (S.ask.indexOf(i) >= 0 || S.ask.length >= 3) return; S.ask.push(i); draw(S.ask.length === 3 ? '[data-q2]' : null); if (S.ask.length < 3) { var b = box.querySelector('[data-a=ask][data-n="' + i + '"]'); if (b) b.focus(); } }
+      else if (a === 'op') { if (S.op >= 0) return; S.op = +n; finish(); draw('.verdict'); }
+      else if (a === 'oth') { S.oth = [0, 1, 2].filter(function (i) { return i !== S.w; })[+n]; draw('[data-oth]'); }
+      else if (a === 'cl') { S.cl = +n; draw('.verdict'); }
+      else if (a === 'pr') { S.pr = +n; draw(); var p = box.querySelector('[data-a=pr][data-n="' + n + '"]'); if (p) p.focus(); }
+      else if (/^mk\d$/.test(a)) { S.mk[+a.slice(2)] = +n; draw(); var m = box.querySelector('[data-a=' + a + '][data-n="' + n + '"]'); if (m) m.focus(); }
+      else if (a === 'slipp') printEl($('agT'));
+      else if (a === 'slip') {
+        var t = T[S.t], L = ['The second encounter: ' + t.code + ' ' + (S.v + 1), 'Date: ' + D.fmt(D.today()), ''];
+        t.marks.forEach(function (m, i) { L.push(m + ': ' + (S.tm['m' + i] == null ? '(not marked)' : O.seen[S.tm['m' + i]]) + (S.tm['w' + i] ? '. Heard: "' + S.tm['w' + i] + '"' : '')); });
+        L.push('', 'To do again, and when: ' + (S.tm.wn || '(not filled)'), '', 'A teaching note about an invented family. It certifies nothing.'); D.copy(L.join('\n'));
+      }
+    });
+    box.addEventListener('change', function (e) { var x = e.target; if (x.hasAttribute('data-teach')) { S.teach = x.checked ? 1 : 0; return; } var m = /^agm(\d)$/.exec(x.name || ''); if (m) S.tm['m' + m[1]] = +x.value; });
+    box.addEventListener('input', function (e) { var w = e.target.getAttribute && e.target.getAttribute('data-w'); if (w != null) S.tm['w' + w] = e.target.value; });
+    function fromHash() { var m = /^#again:([A-Za-z]+)([123])$/.exec(location.hash || ''), i; if (!m) return false; for (i = 0; i < T.length; i++) if (T[i].code === m[1].toUpperCase()) { fresh(i, +m[2] - 1); draw(); return true; } return false; }
+    window.addEventListener('hashchange', fromHash);
+    REDRAW.push(function () { draw(); }); if (!fromHash()) draw(); if (D.onDevice) D.onDevice(function () { if (S.t < 0) draw(); });
+  }
+  /* the home page: is a second visit waiting? */
+  function againHome(id, codes) {
+    var box = $(id); if (!box || !codes || D.heldC('againBox')) return;
+    function draw() {
+      var a = D.device() === 'own' ? (D.store.get('again', {}) || {}) : {}, r = codes.filter(function (c) { return a[c] && a[c].v < 3 && due(a[c].d); })[0], n = codes.filter(function (c) { return a[c] && a[c].v < 3 && !due(a[c].d); }).sort(function (x, y) { return a[x].d < a[y].d ? -1 : 1; })[0];
+      box.innerHTML = r ? '<b>A second encounter is ready.</b> <a href="reason.html#again:' + r + (a[r].v + 1) + '">Open ' + E(r + ' ' + (a[r].v + 1)) + '</a>' : n ? '<b>Next:</b> ' + E(n + ' ' + (a[n].v + 1)) + ', from ' + E(D.fmt(D.parseD(a[n].d))) + '.' : '<a href="reason.html#again">The second encounter</a>: one idea, three families, days apart.';
+    }
+    draw(); if (D.onDevice) D.onDevice(draw);
+  }
+
+  /* ================= 0.6: cases that branch. Three decisions; what follows depends on the last one; an unsafe choice has to be taken back ================= */
+  function sim(id, C, O) {
+    var box = boxOf(id); if (!box || !C) return;
+    var S = { c: 0, on: false, p: [], back: {}, w: false, tw: false };
+    function reset(c) { S = { c: c, on: false, p: [], back: {}, w: false, tw: false }; forget(id, c + '.'); }
+    function g(o) { return '<span class="gr g-' + o.g + '">' + E(O.names[o.g]) + '</span>'; }
+    function draw(f) {
+      var c = C[S.c], h = picker('Cases', C.map(function (x) { return x.t; }), S.c, 'pick', true), k = S.p.length, done = false;
+      h += card(tag(c.tag) + '<h3 class="ct">' + E(c.t) + '</h3><p class="small muted">' + E(O.open) + '</p>' + c.open.map(function (r) { return '<p class="part36"><span>' + E(r[0]) + '</span>' + E(r[1]) + '</p>'; }).join('') + (S.on ? '' : '<div class="row">' + btn('Begin', 'on', null, 'primary small') + '</div>'), false, ' data-case');
+      if (S.on) c.n.forEach(function (n, i) {
+        if (i > k) return;
+        var last = i > 0 ? S.p[i - 1] : -1, pre = n.pre && n.pre[last], pick = S.p[i], o = pick == null ? null : n.opts[pick];
+        if (i > 0 && n.opts && c.n[i - 1].opts[S.p[i - 1]].g === 'h') return;
+        h += '<div class="card36 node" data-node="' + i + '">' + tag('Decision ' + (i + 1) + ' of ' + c.n.length) + (pre ? '<p>' + E(pre) + '</p>' : '') + '<p class="q36">' + E(n.ask) + '</p>';
+        if (!o) h += '<div class="list37 col37" role="group" aria-label="What you could do">' + n.opts.map(function (x, j) { var b = S.back[i + ':' + j]; return '<button type="button" class="small" data-a="do" data-n="' + j + '"' + (b ? ' disabled' : '') + '>' + E(x.t) + (b ? ' <b>(taken back)</b>' : '') + '</button>'; }).join('') + '</div>';
+        else h += '<p class="chose"><span>You chose</span>' + E(o.t) + '</p>' + g(o) + '<p class="said plain" data-res="' + i + '">' + E(o.what) + '</p><p>' + E(o.why) + '</p>' + (o.src ? '<p class="small muted">Leans on: ' + E(o.src) + '.</p>' : '') + (o.g === 'h' ? '<div class="row">' + btn('Take it back, and choose again', 'undo', i, 'primary small') + '</div>' : '');
+        h += '</div>';
+      });
+      done = S.on && k === c.n.length && c.n[k - 1].opts[S.p[k - 1]].g !== 'h';
+      if (done) {
+        h += card(tag('The path you took') + '<ol class="pth">' + c.n.map(function (n, i) { var o = n.opts[S.p[i]], b = Object.keys(S.back).filter(function (x) { return x.split(':')[0] === String(i); }).length; return '<li>' + g(o) + ' ' + E(o.t) + (b ? ' <span class="small muted">After taking back ' + (b === 1 ? 'one choice' : b + ' choices') + '.</span>' : '') + '</li>'; }).join('') + '</ol><p class="small muted">Go back and take another path. The weaker ones are worth seeing: most real mistakes look like them.</p><div class="row">' + btn('Take another path', 'again') + '</div>', false, ' data-end');
+        h += card(tag(O.turned) + c.turned.map(function (r) { return '<p class="part36"><span>' + E(r[0]) + '</span>' + E(r[1]) + '</p>'; }).join(''), true);
+        h += '<p class="q36">Now write it up, in three lines.</p>' + (S.w ? card(yours(id, S.c + '.w') + tag(O.note) + ul(c.note), true, ' data-w') : gate(id, S.c + '.w', 'Compare', 'note', 'Your three lines, with no name'));
+        h += '<p class="q36">' + E(O.twist) + '. ' + E(c.twist[0]) + '</p>' + (S.tw ? card(yours(id, S.c + '.t') + '<p>' + E(c.twist[1]) + '</p>', true, ' data-tw') : gate(id, S.c + '.t', 'See one answer', 'tw').replace(/cm_/g, 'cmt_').replace(/cg_/g, 'cgt_'));
+        h += '<div class="row">' + (S.c < C.length - 1 ? btn('Next case', 'pick', S.c + 1, 'primary small') : '') + '</div>' + tail(id, true);
+      }
+      box.innerHTML = h; if (f) focusTo(box, f);
+    }
+    wire(box, function (a, n) {
+      if (a === 'pick') { reset(+n); draw('[data-case]'); }
+      else if (a === 'on') { S.on = true; draw('[data-node="0"]'); }
+      else if (a === 'do') { S.p.push(+n); draw('[data-res="' + (S.p.length - 1) + '"]'); }
+      else if (a === 'undo') { var i = +n; S.back[i + ':' + S.p[i]] = 1; S.p = S.p.slice(0, i); draw('[data-node="' + i + '"]'); }
+      else if (a === 'again') { var c = S.c; reset(c); S.on = true; draw('[data-node="0"]'); }
+      else if (a === 'note') { S.w = true; draw('[data-w]'); }
+      else if (a === 'tw') { S.tw = true; draw('[data-tw]'); }
+    });
+    REDRAW.push(function () { draw(); }); if (!byAddress('sim', C.length, function (n) { reset(n); draw(); })) draw();
+  }
+
+  /* ================= 0.6: three steps up. Quick ones, then a child with several problems, then a dilemma ================= */
+  function steps(id, T, O) {
+    var box = boxOf(id); if (!box || !T) return;
+    var S = { c: 0, s: 0, a: [], two: [], shown: false, th: -1 };
+    function reset(c) { S = { c: c, s: 0, a: [], two: [], shown: false, th: -1 }; }
+    function slip(t) { return '<p class="given36"><b>' + E(O.slip) + ':</b> ' + E(t) + '</p>'; }
+    function draw(f) {
+      var c = T[S.c], h = picker('Topics', T.map(function (x) { return x.t; }), S.c, 'pick', false) + '<ol class="steps36" aria-label="Steps">' + O.names.map(function (n, i) { return '<li' + (i === S.s ? ' aria-current="step"' : '') + '>' + (i + 1) + '</li>'; }).join('') + '</ol><h3 class="ct" data-case>' + E(c.t) + '. ' + E(O.names[S.s]) + '</h3>';
+      if (S.s === 0) {
+        c.one.forEach(function (q, i) { var p = S.a[i], ok = p === q.r; h += '<div class="card36' + (p != null ? ' b36' : '') + '" data-it="' + i + '"><p class="said plain">' + E(q.told) + '</p><div class="list37" role="group" aria-label="Which is it?">' + q.a.map(function (t, k) { return btn(t, 'one', i + ':' + k, 'small', p === k); }).join('') + '</div>' + (p != null ? '<p class="verdict" tabindex="-1"><b>' + (ok ? 'Yes. ' : 'Look again: ' + E(q.a[q.r].charAt(0).toLowerCase() + q.a[q.r].slice(1)) + '. ') + '</b>' + E(q.why) + '</p>' : '') + '</div>'; });
+        if (S.a.filter(function (x) { return x != null; }).length === c.one.length) h += slip(c.slip1) + '<div class="row">' + btn('Step two', 'step', 1, 'primary small') + '</div>';
+      } else if (S.s === 1) {
+        h += card(told(c.two.told), false) + '<p class="q36">' + E(O.two) + '</p><div class="list37 col37" role="group" aria-label="What could be done">' + c.two.o.map(function (t, i) { return btn(t, 'two', i, 'small', S.two.indexOf(i) >= 0); }).join('') + '</div>';
+        if (!S.shown) h += '<div class="row"><button type="button" class="primary small" data-a="cmp"' + (S.two.length === 2 ? '' : ' disabled') + '>Compare</button></div><p class="small muted" id="stN" role="status">' + (S.two.length === 2 ? 'Two chosen.' : S.two.length ? 'One more.' : 'None chosen yet.') + '</p>';
+        else { var hit = S.two.filter(function (i) { return c.two.best.indexOf(i) >= 0; }).length; h += card('<p class="verdict" tabindex="-1"><b>' + (hit === 2 ? 'The same two that this answer puts first.' : hit === 1 ? 'One of your two is on this list.' : 'This answer begins somewhere else.') + '</b></p>' + ul(c.two.best.map(function (i) { return c.two.o[i]; })) + '<p>' + E(c.two.why) + '</p>', true, ' data-ans') + (hit < 2 ? '<p class="small muted">If you would still begin with yours, say why to a teacher. You may be right.</p>' : '') + slip(c.slip2) + '<div class="row">' + btn('Step three', 'step', 2, 'primary small') + '</div>'; }
+      } else {
+        h += card(told(c.three.told), false) + '<p class="q36">' + E(O.three) + '</p>' + picker('What you could do', c.three.o.map(function (x) { return x[0]; }), S.th, 'th', true);
+        if (S.th >= 0) h += card('<p class="who37">What follows</p>' + '<p class="said plain">' + E(c.three.o[S.th][1]) + '</p>' + (S.th === c.three.best ? '<p>' + E(c.three.why) + '</p>' : ''), true, ' data-ans') + (S.th === c.three.best ? slip(c.slip3) + '<div class="row">' + (S.c < T.length - 1 ? btn('Next topic', 'pick', S.c + 1, 'primary small') : '') + '</div>' + tail(id, true) : '<p class="small muted">Try the others too. One of them holds up better than the rest.</p>');
+      }
+      if (S.s > 0) h += '<div class="row">' + btn('Back to step ' + (S.s === 1 ? 'one' : 'two'), 'step', S.s - 1) + '</div>';
+      box.innerHTML = h; if (f) focusTo(box, f);
+    }
+    wire(box, function (a, n) {
+      if (a === 'pick') { reset(+n); draw('[data-case]'); }
+      else if (a === 'one') { var x = n.split(':'); S.a[+x[0]] = +x[1]; draw('[data-it="' + x[0] + '"] .verdict'); }
+      else if (a === 'step') { S.s = +n; draw('[data-case]'); }
+      else if (a === 'two') { if (S.shown) return; var i = +n, k = S.two.indexOf(i); if (k >= 0) S.two.splice(k, 1); else { if (S.two.length === 2) S.two.shift(); S.two.push(i); } draw(); var b = box.querySelector('[data-a=two][data-n="' + n + '"]'); if (b) b.focus(); }
+      else if (a === 'cmp') { S.shown = true; draw('.verdict'); }
+      else if (a === 'th') { S.th = +n; draw('[data-ans]'); }
+    });
+    if (!byAddress('steps', T.length, function (n) { reset(n); draw(); })) draw();
+  }
+
+  /* ================= 0.6: five to go over. What was known comes back later, what was not comes back tomorrow. No streaks, and no count of days missed ================= */
+  function five(id, P, O) {
+    var box = boxOf(id); if (!box || !P) return;
+    P = P.filter(function (c) { return !c.b || !D.heldC(c.b); });
+    var GR = [['', 'Everything'], ['w', 'Words'], ['v', 'Viva questions'], ['s', 'Which is it?']].filter(function (g) { return !g[0] || P.some(function (c) { return c.g === g[0]; }); });
+    var S = { g: '', run: null, k: 0, open: false };
+    function own() { return D.device() === 'own'; }
+    function st() { return D.store.get('five', {}) || {}; }
+    function mix(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    function choose() {
+      var L = P.filter(function (c) { return !S.g || c.g === S.g; }), a = own() ? st() : {}, t = D.iso(D.today());
+      var back = mix(L.filter(function (c) { return a[c.i] && a[c.i][1] <= t; })).sort(function (x, y) { return a[x.i][1] < a[y.i][1] ? -1 : a[x.i][1] > a[y.i][1] ? 1 : 0; }), nw = mix(L.filter(function (c) { return !a[c.i]; }));
+      return back.concat(nw).slice(0, O.cap);
+    }
+    function draw(f) {
+      var h = '<p>' + E(O.note) + '</p>' + picker('What to go over', GR.map(function (g) { return g[1]; }), GR.map(function (g) { return g[0]; }).indexOf(S.g), 'g', false);
+      if (!S.run) h += '<div class="row">' + btn('Begin', 'go', null, 'primary small') + '</div>' + (own() ? '' : '<p class="small muted">On this device the five are chosen at random each time, and nothing is remembered.</p>');
+      else if (!S.run.length) h += '<p class="given36" data-case>Nothing is due today. That is how it should be. Come back another day, or choose another set.</p>';
+      else if (S.k >= S.run.length) h += '<div class="todayc" data-case><p class="tdt">That is ' + (S.run.length === 5 ? 'five' : S.run.length) + '. Stop here.</p><p>What you did not know will come back' + (own() ? ' tomorrow' : ' if you begin again') + '. Say one of them to somebody on the ward today.</p><div class="row">' + btn('Five more, if you must', 'go') + '</div></div>';
+      else {
+        var c = S.run[S.k];
+        h += card(tag((S.k + 1) + ' of ' + S.run.length + ': ' + { w: 'a word', v: 'a viva question', s: 'which is it?' }[c.g]) + '<p class="said plain fq">' + E(c.q) + '</p>' + (S.open ? '' : '<div class="row">' + btn('I have said it aloud. Look', 'look', null, 'primary small') + '</div>'), false, ' data-case');
+        if (S.open) h += card(c.a.length === 1 ? '<p>' + E(c.a[0]) + '</p>' : ul(c.a), true, ' data-ans') + '<div class="row">' + btn('I knew it', 'yes', null, 'primary small') + btn('Not yet', 'no') + '</div><p class="uses"><a href="' + c.l + '">Where this is from</a></p>';
+      }
+      box.innerHTML = h; if (f) focusTo(box, f);
+    }
+    function mark(ok) {
+      var c = S.run[S.k], a, b; if (own()) { a = st(); b = a[c.i] ? a[c.i][0] : -1; b = ok ? Math.min(b + 1, O.days.length - 1) : 0; a[c.i] = [ok ? b : 0, D.iso(D.addDays(D.today(), ok ? O.days[b] : 1))]; D.store.set('five', a); }
+      S.k++; S.open = false; draw('[data-case]');
+    }
+    wire(box, function (a, n) {
+      if (a === 'g') { S.g = GR[+n][0]; S.run = null; draw(); var b = box.querySelector('[data-a=g][data-n="' + n + '"]'); if (b) b.focus(); }
+      else if (a === 'go') { S.run = choose(); S.k = 0; S.open = false; draw('[data-case]'); }
+      else if (a === 'look') { S.open = true; draw('[data-ans]'); }
+      else if (a === 'yes') mark(true); else if (a === 'no') mark(false);
+    });
+    draw(); if (D.onDevice) D.onDevice(function () { if (!S.run) draw(); });
+  }
+
+  /* ================= 0.6: the first hundred. A list of chances, never a score ================= */
+  function hundred(id, L, O) {
+    var box = boxOf(id); if (!box || !L) return;
+    var St = D.store.get('hundred', {}) || {}, OP = ['Not yet', 'Seen or tried', 'Watched by a teacher', 'No chance here'], open = {}, n0 = 0, IDS = L.map(function (s) { return s[1].map(function () { return n0++; }); });
+    function cnt(s, v) { return IDS[s].filter(function (i) { return (+St[i] || 0) === v; }).length; }
+    function draw(fid) {
+      box.querySelectorAll('details[data-hs]').forEach(function (x) { open[x.getAttribute('data-hs')] = x.open; });   /* what is open now, read from the page: a quick hand can be ahead of the event */
+      var h = '<p class="small muted">' + E(O.note) + '</p>' + L.map(function (s, k) {
+        var d = cnt(k, 1) + cnt(k, 2), nc = cnt(k, 3);
+        return '<details class="card36 hset" data-hs="' + k + '"' + (open[k] ? ' open' : '') + '><summary>' + E(s[0]) + ' <span class="small muted">' + d + ' of ' + s[1].length + (nc ? ', no chance for ' + nc : '') + '</span></summary><ul class="lad37">' + s[1].map(function (t, j) { var i = IDS[k][j], v = +St[i] || 0; return '<li' + (v === 1 || v === 2 ? ' class="done"' : '') + '><label for="hu_' + i + '">' + E(t) + '</label><div class="row"><select id="hu_' + i + '" data-hu="' + i + '">' + OP.map(function (o, x) { return '<option value="' + x + '"' + (x === v ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></div></li>'; }).join('') + '</ul></details>';
+      }).join('');
+      h += '<div class="row noprint">' + btn('Copy what I have had no chance to do', 'gaps', null, 'primary small') + btn('Print all hundred', 'print') + btn('Clear my marks', 'clear') + '</div>';
+      h += '<div class="ponly" id="huSheet" aria-hidden="true"><h3 class="ct">The first hundred</h3><p class="small">' + E(O.note) + '</p>' + L.map(function (s) { return '<table class="t36 hut"><thead><tr><th>' + E(s[0]) + '</th>' + O.cols.map(function (c) { return '<th>' + E(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + s[1].map(function (t) { return '<tr><td>' + E(t) + '</td><td></td><td></td><td></td></tr>'; }).join('') + '</tbody></table>'; }).join('') + '</div>';
+      box.innerHTML = h; if (fid) { var e = $(fid); if (e) e.focus(); }
+    }
+    box.addEventListener('change', function (e) { var k = e.target.getAttribute && e.target.getAttribute('data-hu'); if (k == null) return; var v = +e.target.value; if (v) St[k] = v; else delete St[k]; D.store.set('hundred', St); var y = window.scrollY; draw('hu_' + k); window.scrollTo(0, y); });
+    wire(box, function (a) {
+      if (a === 'print') printEl($('huSheet'));
+      else if (a === 'gaps') { var g = []; L.forEach(function (s, k) { s[1].forEach(function (t, j) { if (+St[IDS[k][j]] === 3) g.push('- ' + t); }); }); D.copy(O.ask + '\n\n' + (g.length ? g.join('\n') : '(nothing marked yet)')); }
+      else if (a === 'clear') D.confirmBox('Clear your marks?', 'This removes every mark on this list from this device.', 'Clear them').then(function (y) { if (y) { St = {}; D.store.set('hundred', St); draw(); } });
+    });
+    draw();
+  }
+
+  /* ================= 0.6: the telephone numbers for tonight. Kept only on the reader's own device ================= */
+  function numbersBox(id) {
+    var box = boxOf(id, true); if (!box) return;
+    var W = ['My consultant, or the senior on duty', 'The next one, if there is no answer', 'A paediatrician', 'My hospital\'s emergency number', 'The social worker, or the person for child protection'];
+    function draw() {
+      var v = D.store.get('nums', {}) || {}, r = v.r || [];
+      box.innerHTML = '<div class="card36 b36">' + tag('Before the first night: five numbers') + '<div class="f37 fam">' + W.map(function (w, i) { return '<div><label for="nu' + i + '">' + E(w) + '</label><input type="tel" id="nu' + i + '" data-nu="' + i + '" inputmode="tel" autocomplete="off" maxlength="20" value="' + E((r[i] || [])[1] || '') + '"></div>'; }).join('') + '</div><p class="small muted">Numbers of colleagues at work only. Never a patient\'s or a family\'s. <span data-keepline></span> They then appear, ready to call, under "A child in danger now?"</p><div class="row noprint">' + btn('See how it will look', 'see') + btn('Clear them', 'clr') + '</div></div>';
+      var k = box.querySelector('[data-keepline]'); if (k && D.keepText) k.textContent = D.keepText(false);
+    }
+    box.addEventListener('input', function (e) { if (!e.target.hasAttribute('data-nu')) return; var r = W.map(function (w, i) { return [w, ($('nu' + i).value || '').trim()]; }); D.store.set('nums', { r: r }); });
+    wire(box, function (a) { if (a === 'see') D.openNow('now'); else if (a === 'clr') { D.store.set('nums', {}); draw(); $('nu0').focus(); } });
+    draw(); if (D.onDevice) D.onDevice(draw);
+  }
+
+  /* ================= 0.6: will you find enough children? Rough arithmetic for a first talk with a guide ================= */
+  function enough(id, C) {
+    var box = boxOf(id); if (!box || !C) return;
+    box.innerHTML = '<p>' + E(C.note) + '</p><div class="f37 fam">' + C.f.map(function (f) { return '<div><label for="' + f[0] + '">' + E(f[1]) + '</label><input type="number" id="' + f[0] + '" min="0" step="1" value="' + f[2] + '"></div>'; }).join('') + '</div><div class="card36 b36" id="enOut" aria-live="polite"></div>';
+    function calc() {
+      function v(k) { var x = parseFloat($(k).value); return isFinite(x) && x > 0 ? x : 0; }
+      var lo = Math.min(v('enA'), v('enB')), hi = Math.max(v('enA'), v('enB')), wk = Math.max(0, v('enW') - v('enL')), ag = Math.min(v('enG'), 10) / 10, fi = Math.min(v('enF'), 10) / 10, need = Math.round(v('enN')), a = Math.floor(lo * wk * ag * fi), b = Math.floor(hi * wk * ag * fi), h;
+      if (!wk) h = '<p><b>No weeks are left</b> in which to take in children. Look at the dates before you look at anything else.</p>';
+      else if (!hi) h = '<p><b>No children a week.</b> Count for two weeks in your clinic before you choose this question.</p>';
+      else {
+        h = '<p>In ' + wk + ' working weeks you might finish with <b>' + (a === b ? a : a + ' to ' + b) + ' children</b>.</p>';
+        if (need) h += a >= need ? '<p>Even poor weeks would reach ' + need + '. Leave some room all the same.</p>' : b < need ? '<p><b>Even good weeks would not reach ' + need + '.</b> Ask a smaller question, add a second place, or change what you count. Do not add weeks that you do not have.</p>' : '<p><b>It depends on luck.</b> Good weeks reach ' + need + ' and poor weeks do not. Count for two weeks before you commit yourself.</p>';
+        h += '<p class="small muted">Take the lower number to your guide. Families who say no are not a failure of yours, and nobody should be pressed.</p>';
+      }
+      $('enOut').innerHTML = h;
+    }
+    box.addEventListener('input', calc); calc();
+  }
+
+  /* ================= 0.6: a line of ages above the milestones, read from the table below it ================= */
+  function ageLine(id) {
+    var box = $(id), t = box && document.querySelector('#miSheet table'); if (!box || !t || D.heldC('milesSec')) return;
+    var R = [].map.call(t.querySelectorAll('tbody tr'), function (r) { return [].map.call(r.children, function (c) { return c.innerHTML; }); }), H = [].map.call(t.querySelectorAll('thead th'), function (c) { return c.textContent; }), S = { i: -1 };
+    box.classList.add('x36', 'x37', 'xc');
+    function draw(f) {
+      box.innerHTML = '<p class="q36">How old is the child?</p><div class="agel" role="group" aria-label="Age">' + R.map(function (r, i) { return '<button type="button" data-a="age" data-n="' + i + '" aria-pressed="' + (i === S.i ? 'true' : 'false') + '"><i aria-hidden="true"></i><span>' + r[0] + '</span></button>'; }).join('') + '</div>' + (S.i < 0 ? '<p class="small muted">Choose the last age that the child has passed. The whole table is below.</p>' : '<div class="card36 b36" data-case><h3 class="ct">By ' + R[S.i][0] + ', most children</h3>' + R[S.i].slice(1).map(function (c, k) { return tag(H[k + 1]) + '<p>' + c + '</p>'; }).join('') + '<p class="small muted">Something missing here is a reason to look properly, not a diagnosis.</p></div>');
+      var L = box.querySelector('.agel'), P = box.querySelector('.agel [aria-pressed=true]'); if (P) L.scrollLeft = P.offsetLeft - L.offsetLeft - (L.clientWidth - P.offsetWidth) / 2;   /* the chosen age stays in view on a phone */
+      if (f) focusTo(box, '[data-case]');
+    }
+    wire(box, function (a, n) { if (a === 'age') { S.i = +n; draw(1); } }); draw();
+  }
+
+  /* ================= 0.7: look before you decide. A graph, or an app: a few questions, a decision, and what was not asked.
+     A graph has three truths behind the same bars, and the reader is given one of them. Nothing is kept ================= */
+  function gbar(cap, rows, top) {
+    var m = top || Math.max.apply(null, rows.map(function (r) { return r[1]; })) || 1;
+    return '<table class="gbar"><caption>' + E(cap) + '</caption><tbody>' + rows.map(function (r) { return '<tr><th scope="row">' + E(r[0]) + '</th><td><span class="gb"><i aria-hidden="true" style="width:' + (r[1] / m * 100).toFixed(1) + '%"></i></span><b>' + r[1] + '</b></td></tr>'; }).join('') + '</tbody></table>';
+  }
+  function look(id, L, O) {
+    var box = boxOf(id); if (!box || !L) return;
+    var S;
+    function reset(c) { S = { c: c, v: Math.floor(Math.random() * L[c].v.length), a: [], d: -1, o: -1 }; }
+    function qa(it, v, list) { return list.map(function (i) { return '<p class="part36"><span>' + E(it.asks[i]) + '</span>' + E(v.a[i]) + '</p>'; }).join(''); }
+    function draw(f) {
+      var it = L[S.c], v = it.v[S.v], left = O.n - S.a.length, all = it.asks.map(function (_, i) { return i; }), rest = all.filter(function (i) { return S.a.indexOf(i) < 0; });
+      var h = picker(O.pick, L.map(function (x) { return x.title; }), S.c, 'pick', true) + card(tag(it.tag) + '<h3 class="ct">' + E(it.title) + '</h3>' + (it.shop ? '<ul class="shop37">' + it.shop.map(function (x) { return '<li>' + E(x) + '</li>'; }).join('') + '</ul>' : '') + ps(it.lines) + (it.bars ? gbar(it.bars.cap, it.bars.rows) : ''), false, ' data-case');
+      h += '<p class="q36">' + E(O.askhead) + '</p><div class="list37 col37" role="group" aria-label="What you could ask">' + it.asks.map(function (q, i) { return btn(q, 'ask', i, 'small', S.a.indexOf(i) >= 0); }).join('') + '</div>';
+      if (S.a.length) h += card(tag(O.gave) + qa(it, v, S.a), true, ' data-ans="0"');
+      if (left > 0) h += '<p class="small muted">' + left + ' left.</p>';
+      else {
+        h += '<p class="q36" data-q2>' + E(O.dec) + '</p>' + picker(O.dec, it.dec, S.d, 'dec', true);
+        if (S.d >= 0) {
+          var ok = S.d === v.r, had = !v.k || v.k.some(function (i) { return S.a.indexOf(i) >= 0; }), t;
+          if (v.w) t = '<p class="verdict" tabindex="-1">' + lead1(v.w[S.d]) + '</p>' + (ok ? '' : tag('What this answer would do') + '<p><b>' + E(it.dec[v.r]) + '.</b> ' + E(v.w[v.r]) + '</p>');
+          else t = '<p class="verdict" tabindex="-1"><b>' + E(ok ? (had ? 'Yes. And you asked something that could show it.' : 'You are right, and nothing that you asked could have told you so.') : had ? 'Look again. That is not what you were told.' : 'Not this time. Nothing that you asked could have told you.') + '</b></p>' + (had ? '' : '<p>This would have: ' + E(it.asks[v.k[0]]) + '</p>') + '<p><b>' + E(it.dec[v.r]) + '.</b> ' + E(v.why) + '</p>';
+          h += card(t + tag(O.say) + said(v.say), true, ' data-ans="1"') + card(tag(O.rest) + qa(it, v, rest));
+          if (it.v.length > 1) {
+            var P = it.v.map(function (_, i) { return i; }).filter(function (i) { return i !== S.v; });
+            h += '<p class="q36">' + E(O.other) + '</p><p class="small muted">' + E(O.othernote) + '</p>' + picker(O.other, P.map(function (i) { return it.v[i].n; }), P.indexOf(S.o), 'oth', true);
+            if (S.o >= 0) { var w = it.v[S.o]; h += card(tag(w.n) + qa(it, w, all) + '<p><b>' + E(it.dec[w.r]) + '.</b> ' + E(w.why) + '</p>' + said(w.say), true, ' data-oth'); }
+          }
+          h += '<div class="row">' + (S.c < L.length - 1 ? btn('Next', 'pick', S.c + 1, 'primary small') : '') + btn('Ask other things', 'again') + '</div>' + tail(id, true);
+        }
+      }
+      box.innerHTML = h; if (f) focusTo(box, f);
+    }
+    wire(box, function (a, n) {
+      if (a === 'pick') { reset(+n); draw('[data-case]'); }
+      else if (a === 'again') { var v = S.v; reset(S.c); S.v = v; draw('[data-case]'); }
+      else if (a === 'ask') { var i = +n; if (S.a.indexOf(i) >= 0 || S.a.length >= O.n) return; S.a.push(i); draw(S.a.length === O.n ? '[data-q2]' : null); if (S.a.length < O.n) { var b = box.querySelector('[data-a=ask][data-n="' + i + '"]'); if (b) b.focus(); } }
+      else if (a === 'dec') { S.d = +n; draw('.verdict'); }
+      else if (a === 'oth') { S.o = L[S.c].v.map(function (_, i) { return i; }).filter(function (i) { return i !== S.v; })[+n]; draw('[data-oth]'); }
+    });
+    reset(0); if (!byAddress(id.replace(/Box$/, ''), L.length, function (n) { reset(n); draw(); })) draw();
+  }
+
+  /* ================= 0.7: the same referral, decided twice. One more fact changes the plan, another changes nothing, and something stays the same. Which of the two versions comes first is left to chance ================= */
+  function pair(id, P, O) {
+    var box = boxOf(id); if (!box || !P) return;
+    var S;
+    function reset(c) { S = { c: c, v: Math.random() < .5 ? 'A' : 'B', st: 0, y: -1 }; forget(id, c + '.'); }
+    function sheet(p) {
+      return '<div class="ponly" id="pairT" aria-hidden="true"><h3 class="ct">' + E(p.t) + '</h3><p class="small">Same referral, different decision. The teacher\'s sheet. ' + E(p.d) + '.</p>' + tag('Read aloud') + '<p>' + E(p.ref) + '</p>' + tag('Ask') + '<p>' + E(p.q) + '</p>' + ul(p.f) +
+        '<table class="t36"><thead><tr><th scope="col">Version A, for one resident</th><th scope="col">Version B, for the other</th></tr></thead><tbody><tr><td>' + E(p.A) + '</td><td>' + E(p.B) + '</td></tr><tr><td>' + ul(p.ra) + '</td><td>' + ul(p.rb) + '</td></tr></tbody></table>' +
+        tag('Then tell them this') + '<p>' + E(p.x) + '</p><p><b>' + E(O.yn[p.xr]) + '.</b> ' + E(p.xa) + '</p>' + tag(O.safe) + '<p>' + E(p.safe) + '</p>' + tag(O.short) + '<p>' + E(p.short) + '</p>' + tag('A week later, ask') + '<p>' + E(p.later) + '</p>' + tag(O.adv) + '<p>' + E(p.adv) + '</p></div>';
+    }
+    function draw(f) {
+      var p = P[S.c], V = S.v, W = V === 'A' ? 'B' : 'A', k = S.c + '.', h = picker(O.pick, P.map(function (x) { return x.t; }), S.c, 'pick', true);
+      h += card(tag(p.d) + '<h3 class="ct">' + E(p.t) + '</h3>' + told(p.ref), false, ' data-case') + '<p class="q36"' + (S.st === 0 ? ' data-cur' : '') + '>' + E(p.q) + '</p>';
+      if (S.st === 0) h += gate(id, k + 'a', O.show, 'go', 'What you would ask or say');
+      else {
+        h += card(yours(id, k + 'a') + ul(p.f), true, ' data-ans="0"') + card(tag(O.now) + told(p[V]), false, ' data-ver="' + V + '"') + '<p class="q36"' + (S.st === 1 ? ' data-cur' : '') + '>' + E(O.q2) + '</p>';
+        if (S.st === 1) h += gate(id, k + 'b', O.show2, 'go', 'What you would do now');
+        else {
+          h += card(yours(id, k + 'b') + ul(p['r' + V.toLowerCase()]), true, ' data-ans="1"') + card(tag(O.extra) + told(p.x), false, ' data-extra') + '<p class="q36">' + E(O.q3) + '</p>' + picker(O.q3, O.yn, S.y, 'yn', false);
+          if (S.y >= 0) {
+            h += card('<p class="verdict" tabindex="-1"><b>' + E(S.y === p.xr ? 'That is right.' : 'Think again.') + '</b> ' + E(p.xa) + '</p>', true) + card(tag(O.other) + told(p[W]), false, ' data-ver="' + W + '"');
+            if (S.st === 2) h += '<p class="q36">' + E(O.q4) + '</p><div class="row">' + btn(O.show4, 'go', null, 'primary small') + '</div>';
+            else h += card(ul(p['r' + W.toLowerCase()]), true, ' data-ans="2"') + card(tag(O.safe) + '<p>' + E(p.safe) + '</p>' + tag(O.short) + '<p>' + E(p.short) + '</p>') + card(tag(O.later) + '<p>' + E(p.later) + '</p>' + tag(O.adv) + '<p>' + E(p.adv) + '</p>' + (p.l ? '<p class="uses"><b>Practise this:</b> <a href="' + p.l[0] + '">' + E(p.l[1]) + '</a></p>' : '')) + '<p class="given36"><b>To keep:</b> ' + E(O.keep) + '</p><div class="row">' + (S.c < P.length - 1 ? btn(O.nxt, 'pick', S.c + 1, 'primary small') : '') + btn('Start this one again', 'again') + '</div>' + tail(id, true);
+          }
+        }
+      }
+      h += '<details class="card36 noprint"><summary>With two residents, or on paper</summary><p>Give version A to one and version B to the other, before anyone explains. Read the referral aloud, and let each say what they would do next. <a href="super.html#seven">Seven minutes, twice</a> sets out the round.</p><p class="small muted">The sheet has both versions, and the notes for the teacher. Reading it first spoils the exercise.</p><div class="row">' + btn('Print the teacher\'s sheet', 'tp') + '</div></details>' + sheet(p);
+      box.innerHTML = h; if (f) focusTo(box, f);
+    }
+    wire(box, function (a, n) {
+      if (a === 'pick') { reset(+n); draw('[data-case]'); }
+      else if (a === 'again') { reset(S.c); draw('[data-case]'); }
+      else if (a === 'go') { S.st++; draw('[data-ans="' + (S.st - 1) + '"]'); }
+      else if (a === 'yn') { S.y = +n; draw('.verdict'); }
+      else if (a === 'tp') printEl($('pairT'));
+    });
+    reset(0); REDRAW.push(function () { draw(); }); if (!byAddress('pair', P.length, function (n) { reset(n); draw(); })) draw();
+  }
+
+  /* ================= 0.7: how many of how many? Four numbers, and one sentence that can be defended ================= */
+  function howmany(id, C) {
+    var box = boxOf(id); if (!box || !C) return;
+    box.innerHTML = '<p>' + E(C.note) + '</p><div class="f37 fam">' + C.f.map(function (f) { return '<div><label for="' + f[0] + '">' + E(f[1]) + '</label><input type="number" id="' + f[0] + '" min="0" step="1" inputmode="numeric" value="' + f[2] + '"></div>'; }).join('') + '</div><div class="card36 b36" id="hmOut" aria-live="polite"></div><div class="row noprint">' + btn('Copy the sentence', 'cp', null, 'primary small') + '</div>';
+    var line = '';
+    function calc() {
+      var x = C.f.map(function (f) { var n = Math.floor(parseFloat($(f[0]).value)); return isFinite(n) && n > 0 ? n : 0; }), o = x[0], s = x[1], a = x[2], b = x[3], m = s - a, h;
+      function pc(p, q) { return Math.round(p / q * 100) + '%'; }
+      function put(t) { return t.replace('{m}', m).replace('{a}', b).replace('{b}', b + m).split('{s}').join(s); }
+      line = '';
+      if (s > o || a > s || b > a || !o) h = '<p><b>' + E(C.bad) + '</b></p>';
+      else {
+        line = 'We offered it to ' + o + ' families. ' + s + ' began. ' + (a ? a + ' told us how it went, and ' + b + ' of those said that things were better.' : 'Nobody has told us how it went.');
+        h = gbar('What happened to them', [['Offered', o], ['Began', s], ['Answered', a], ['Better', b]], o) + tag('A sentence that you could defend') + told(line);
+        if (!a) h += '<p>' + E(C.none) + '</p>';
+        else h += '<p>The same ' + b + ', three ways: <b>' + pc(b, a) + '</b> of those who answered, <b>' + pc(b, s) + '</b> of those who began, and <b>' + pc(b, o) + '</b> of those who were offered it. Say which one you mean.</p>' + (m > 0 ? '<p>' + E(put(C.unk)) + ' ' + E(put(C.rng)) + '</p>' : '<p>' + E(C.all) + '</p>');
+        h += '<p class="small muted">' + E(C.no) + '</p>';
+      }
+      $('hmOut').innerHTML = h; var c = box.querySelector('[data-a=cp]'); if (c) c.disabled = !line;
+    }
+    wire(box, function (a) { if (a === 'cp' && line) D.copy(line + ' Nobody was compared with anybody.'); });
+    box.addEventListener('input', calc); calc();
   }
 
   /* ---------- a sheet with its own print button ---------- */
@@ -825,6 +1268,14 @@
   var MEET = { pick: 'The meeting, in four moments', q: 'What do you say?', next: 'The next moment', after: 'Try the others too. Then say your own version aloud.' };
   var FUT = { pick: 'Questions about the future', q: 'What do you say?', next: 'Next question', after: 'Try the others too. Then say your own version aloud, in the language you would use.' };
   paths('pathHome', X.paths, true); home('meBox'); timeBox('timeBox', X.time);
+  againHome('againHome', X.againCodes); numbersBox('numsBox');
+  /* 0.6 */
+  sim('simBox', X.sim, X.simOpt); again('againBox', X.again, X.againOpt); steps('stepsBox', X.steps, X.stepsOpt); five('fiveBox', X.fiveDeck, X.fiveOpt); hundred('hundredBox', X.hundred, X.hundredOpt); enough('enoughBox', X.enough); ageLine('agesLine');
+  folder('skillsBox', X.skills, { pick: 'Skills', note: X.skillsOpt && X.skillsOpt.note, print: X.skillsOpt && X.skillsOpt.print, next: X.skillsOpt && X.skillsOpt.next, col: true });
+  /* 0.7: between two visits, the same referral decided twice, apps and machines, two teachers, honest numbers */
+  sort('adultsBox', X.adults, { pick: 'Children', col: true }); words('takeBox', X.take, X.takeOpt); sort('waitBox', X.wait, { pick: 'Two families', col: true }); leap('lostBox', X.lost, X.lostOpt); matrix('housesBox', X.houses); look('graphBox', X.graph, X.graphOpt); sort('editBox', X.edit, { pick: 'Children' });
+  branch('nochildBox', X.nochild, X.nochildOpt); branch('nowordsBox', X.nowords, X.nowordsOpt); sort('flopBox', X.flop, { pick: 'Where the plans came from' }); pair('pairBox', X.pair, X.pairOpt);
+  look('appsBox', X.apps, X.appsOpt); sort('machineBox', X.machine, X.machineOpt); sort('phoneBox', X.phone, X.phoneOpt); sort('judgesBox', X.judges, X.judgesOpt); howmany('howmanyBox', X.howmany);
   /* clinical practice */
   companion('beforeBox', X.companion); consult('invisibleBox', X.invisible); words('wordsBox', X.reword); sort('todayBox', X.today, { pick: 'Visits' }); leap('handoverBox', X.handover); reveal('secondBox', X.second, 'Return visits'); debrief('debriefBox', X.debrief); reveal('repeatBox', X.repeat, 'Kinds of moment', { clinical: false, next: 'Another kind of moment' }); branch('roomwBox', X.roomw, { pick: 'Moments', moment: 'What is happening', q: 'What do you do?', reply: 'What you do', next: 'Next moment', after: 'Try the others too. Then act it out with a colleague, and change places.' });
   /* the developing child */

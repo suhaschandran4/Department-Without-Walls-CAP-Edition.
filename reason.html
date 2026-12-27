@@ -7,14 +7,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Clinical reasoning | DWW Child and Adolescent Psychiatry</title>
-<meta name="description" content="Weigh five accounts of one child, test the explanation you prefer, hold two formulations at once, say how sure you are, and review a diagnosis made by someone else.">
+<meta name="description" content="Cases that branch, the same referral decided twice, one idea met again days later in another family, and three steps up in eight topics. Then weigh five accounts of one child, test the explanation you prefer, say how sure you are, and review a diagnosis made by someone else.">
 <meta name="theme-color" content="#14524f">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="config.js?v=0.5"></script>
+<script src="config.js?v=0.7"></script>
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwc.device')?L:S,u=JSON.parse(s.getItem('dwwc.ui')||S.getItem('dwwc.ui')||'{}'),h=document.documentElement;var k=typeof u.skin==='string'?u.skin:((window.DWW_CONFIG||{}).skin||'');if(/^(terra|navy|plum)$/.test(k))h.setAttribute('data-skin',k);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.5">
+<link rel="stylesheet" href="styles.css?v=0.7">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -51,20 +51,59 @@ ul.plain li:first-child{border-top:0}
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls<span class="edition" title="Child and Adolescent Psychiatry Edition">CAP Edition</span></a>
-<nav class="nav" aria-label="Sections"><a href="practice.html">Practice</a><a href="develop.html">The child</a><a href="reason.html" aria-current="page">Reasoning</a><a href="treat.html">Therapeutics</a><a href="beyond.html">Beyond the clinic</a><a href="train.html">Training</a><a href="super.html">Supervision</a><a href="advanced.html">Advanced</a><a href="refer.html">Reference</a><a href="map.html">Map</a><a href="about.html">About</a></nav>
+<nav class="nav" aria-label="Sections"><a href="practice.html">Clinic</a><a href="reason.html" aria-current="page">Cases</a><a href="refer.html">Reference</a><a href="train.html">Training</a><a href="super.html">Teach</a><a href="index.html#all">More</a></nav>
 </div></header>
+<noscript><div class="wrap"><div class="note"><p><b>The exercises on this page need JavaScript, which is switched off.</b> The sheets below can still be read. If a real child may be in danger, do not look here: stay with the child, tell your consultant or the senior on duty now, and use your hospital's emergency number, or 112. The Child Helpline is 1098, day and night.</p></div></div><style>main section[hidden]{display:block!important}.tabs{flex-wrap:wrap}.homefab{display:none}</style></noscript>
 <main class="wrap">
 <div class="pagehead">
 <svg class="pfold" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M24 5l14 16-14 22L10 21z"/><path class="ac" d="M24 5v38"/><path d="M10 21h28" stroke-dasharray="1 3.2"/></svg>
 <div class="doorplate"><i></i>Clinical reasoning</div>
 <h1>Clinical reasoning</h1>
-<p class="lead">Holding more than one explanation, testing the one you prefer, and saying how sure you are.</p>
+<p class="lead">Cases. Decide, see what follows, hold more than one explanation, test the one you prefer, and say how sure you are.</p>
 </div>
-<div class="note safety" role="note"><p><b>If a real child may be at risk of harm, stop.</b> Follow your hospital's child protection and emergency procedures and tell your consultant now. Nothing on this site replaces them, and no exercise here should delay you.</p></div>
-<nav class="tabs" id="tabs" aria-label="Clinical reasoning sections"><a href="#voices">Five voices</a><a href="#detective">Developmental detective</a><a href="#quiet">Six quiet days</a><a href="#assume">The assumption audit</a><a href="#negative">The negative history</a><a href="#change">What would change your mind?</a><a href="#lenses">Competing formulations</a><a href="#two">Two formulations</a><a href="#fourps">The four Ps on a timeline</a><a href="#calib">How sure are you?</a><a href="#prevdx">The diagnosis that came with the child</a><a href="#question">What is the question?</a><a href="#testday">Is today the day to test?</a><a href="#score">A score is not an assessment</a><a href="#opinion">The second-opinion clinic</a><a href="#three">Three consultants, one child</a><a href="#wrongs">When we were wrong</a></nav>
+<div class="note safety" role="note"><p><b>If a real child may be at risk of harm, stop.</b> Nothing on this site replaces your hospital's procedure, and no exercise here should delay you. <button type="button" class="small" data-opennow="now">What to do, and whom to call</button></p></div>
+<nav class="tabs" id="tabs" aria-label="Clinical reasoning sections"><a href="#sim">Cases that branch</a><a href="#pair">Same referral, different decision</a><a href="#again">The second encounter</a><a href="#steps">Three steps up</a><a href="#voices">Five voices</a><a href="#detective">Developmental detective</a><a href="#quiet">Six quiet days</a><a href="#assume">The assumption audit</a><a href="#negative">The negative history</a><a href="#change">What would change your mind?</a><a href="#lenses">Competing formulations</a><a href="#two">Two formulations</a><a href="#fourps">The four Ps on a timeline</a><a href="#calib">How sure are you?</a><a href="#prevdx">The diagnosis that came with the child</a><a href="#question">What is the question?</a><a href="#testday">Is today the day to test?</a><a href="#score">A score is not an assessment</a><a href="#opinion">The second-opinion clinic</a><a href="#three">Three consultants, one child</a><a href="#wrongs">When we were wrong</a></nav>
 
-<section id="voices">
+<section id="sim">
+<h2>Cases that branch</h2>
+<p class="plain37">Clinical decisions and their consequences</p>
+<p class="lead2">Four young people, three decisions each. What you choose changes what happens next. An unsafe choice has to be taken back. At the end you see your path, and what the case turned on.</p>
+<p class="fict" data-label="simBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
+<div id="simBox" data-box></div>
+<p class="read37" data-read="sim"><b>One reading.</b> <a href="https://doi.org/10.4103/psychiatry.IndianJPsychiatry_563_18" target="_blank" rel="noopener">Grover and Avasthi. Clinical Practice Guidelines for the management of depression in children and adolescents. Indian J Psychiatry, 2019.</a> The Indian guideline on depression, which the first of these cases leans on. The other three are named beside the choices. <span class="muted">(The sections on assessment were read.)</span></p>
+</section>
+
+<section id="pair" hidden>
+<h2>Same referral, different decision</h2>
+<p class="plain37">What changes a decision, and what does not</p>
+<p class="lead2">Nine short referrals. Say what you would do, and then you learn one more thing. The other half of the class learns something else. What changes, what does not, and what stays the same either way?</p>
+<p class="fict" data-label="pairBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
+<div id="pairBox" data-box></div>
+<p class="small muted" data-with="pairBox">Three more of these are held back until a specialist has read them: a quiet child in intensive care, a girl who is eating less, and an autistic adolescent who has lost skills. <a href="about.html#later">Who is needed</a></p>
+<p class="read37" data-read="pair"><b>One reading.</b> <a href="https://doi.org/10.4103/IJPSYM.IJPSYM_430_18" target="_blank" rel="noopener">Ballal and colleagues. Children of Parents with Mental Illness: The Need for Family Focussed Interventions in India. Indian J Psychol Med, 2019.</a> On children whose parents have a mental illness, for the first of these referrals. <span class="muted">(Read in full as text, without its tables and boxes.)</span></p>
+</section>
+
+<section id="again" hidden>
+<h2>The second encounter</h2>
+<p class="plain37">Follow-up reasoning, practised over two weeks</p>
+<p class="lead2">One idea, met three times over about two weeks, in three different families. The second and third time, nobody reminds you of the first.</p>
+<p class="fict" data-label="againBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
+<div id="againBox" data-box></div>
+<p class="read37" data-read="again"><b>One reading.</b> <a href="https://doi.org/10.1007/s10459-023-10274-3" target="_blank" rel="noopener">Trumble and colleagues. Systematic review of distributed practice and retrieval practice in health professions education. Adv Health Sci Educ Theory Pract, 2024.</a> Spacing practice out, and having to recall it: 56 studies in the health professions. <span class="muted">(Only the abstract was read.)</span></p>
+</section>
+
+<section id="steps" hidden>
+<h2>Three steps up</h2>
+<p class="plain37">Differential diagnosis, priorities and dilemmas</p>
+<p class="lead2">Eight topics. For each: three quick ones, then a child with more than one problem, then a dilemma. After every step, where people slip.</p>
+<p class="fict" data-label="stepsBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
+<div id="stepsBox" data-box></div>
+<p class="read37" data-read="steps"><b>One reading.</b> <a href="https://doi.org/10.4103/psychiatry.IndianJPsychiatry_580_18" target="_blank" rel="noopener">Srinath and colleagues. Clinical Practice Guidelines for Assessment of Children and Adolescents. Indian J Psychiatry, 2019.</a> The Indian guideline on assessing children and adolescents. <span class="muted">(Read in full as text, without its tables and boxes.)</span></p>
+</section>
+
+<section id="voices" hidden>
 <h2>Five voices</h2>
+<p class="plain37">Several informants who disagree</p>
 <p class="lead2">The same child, described by five people. Decide what was seen and what was concluded, what is missing, and which question would change your mind. People who see a child in different places often describe a different child: in a 2015 analysis of 341 studies, their reports agreed only modestly (De Los Reyes and colleagues). <a href="about.html#read">How this was read</a></p>
 <p class="fict" data-label="voicesBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="voicesBox" data-box></div>
@@ -73,6 +112,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="detective" hidden>
 <h2>Developmental detective</h2>
+<p class="plain37">Missed and overlapping causes</p>
 <p class="lead2">Six referrals that look straightforward. Five hold a clue to something else, and in one the first idea is right. The clues come one at a time.</p>
 <p class="fict" data-label="detectiveBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="detectiveBox" data-box></div>
@@ -81,6 +121,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="quiet" hidden>
 <h2>Six quiet days</h2>
+<p class="plain37">Interpreting change at follow-up</p>
 <p class="lead2">A school reports six days without tears at lunch. Is the child better, or was the difficult thing simply not happening? Set from a prototype shared on 25 December 2026.</p>
 <p class="fict" data-label="quietBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="quietBox" data-box></div>
@@ -88,6 +129,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="assume" hidden>
 <h2>The assumption audit</h2>
+<p class="plain37">Bias in referral letters</p>
 <p class="lead2">A referral letter gives you a picture of a child before you meet them. Sort what the letter said from what you added.</p>
 <p class="fict" data-label="assumeBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="assumeBox" data-box></div>
@@ -96,6 +138,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="negative" hidden>
 <h2>The negative history</h2>
+<p class="plain37">The negative history</p>
 <p class="lead2">"No history of seizures. Hearing normal." Some negatives were asked about, some were assumed, and some nobody in the room could have known.</p>
 <p class="fict" data-label="negativeBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="negativeBox" data-box></div>
@@ -103,6 +146,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="change" hidden>
 <h2>What would change your mind?</h2>
+<p class="plain37">Testing a hypothesis</p>
 <p class="lead2">You have a working explanation. Choose the one finding that would weaken it. A finding that merely fits does not count.</p>
 <p class="fict" data-label="changeBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="changeBox" data-box></div>
@@ -111,6 +155,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="lenses" hidden>
 <h2>Competing formulations</h2>
+<p class="plain37">Formulation from five points of view</p>
 <p class="lead2">One presentation, looked at through five lenses: neurodevelopmental, relational, behavioural, psychological and medical. Then put them together.</p>
 <p class="fict" data-label="lensesBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="lensesBox" data-box></div>
@@ -119,6 +164,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="two" hidden>
 <h2>Two formulations</h2>
+<p class="plain37">Holding two formulations</p>
 <p class="lead2">Four children, and two explanations for each that both fit. Build them, say what each predicts, choose what to find out, and revise when you hear more.</p>
 <p class="fict" data-label="twoBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="twoBox" data-box></div>
@@ -127,6 +173,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="fourps" hidden>
 <h2>The four Ps on a timeline</h2>
+<p class="plain37">Predisposing, precipitating, perpetuating, protective</p>
 <p class="lead2">Four children, and nine facts from each history. Lay each fact along time: what was there before, what set things off, what keeps them going, and what helps.</p>
 <p class="fict" data-label="fourpsBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="fourpsBox" data-box></div>
@@ -135,6 +182,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="calib" hidden>
 <h2>How sure are you?</h2>
+<p class="plain37">Diagnostic confidence</p>
 <p class="lead2">Say how sure you are at each of three stages, before you read the next. At the end, see how your certainty moved beside what the text could support.</p>
 <p class="fict" data-label="calibBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="calibBox" data-box></div>
@@ -143,6 +191,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="prevdx" hidden>
 <h2>The diagnosis that came with the child</h2>
+<p class="plain37">Reviewing an old diagnosis</p>
 <p class="lead2">A child arrives with a label written years ago. Read what it rested on, what has happened since, and what it explains today.</p>
 <p class="fict" data-label="prevdxBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="prevdxBox" data-box></div>
@@ -151,6 +200,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="question" hidden>
 <h2>What is the question?</h2>
+<p class="plain37">Clarifying a referral</p>
 <p class="lead2">Five referrals that ask for something no assessment can give. Turn each into a question you could answer.</p>
 <p class="fict" data-label="questionBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="questionBox" data-box></div>
@@ -158,6 +208,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="testday" hidden>
 <h2>Is today the day to test?</h2>
+<p class="plain37">When to test, and when to wait</p>
 <p class="lead2">Nine children have come for testing. Some should go ahead, some need the test changed, and some should come another day. Then eight reasons people give for testing.</p>
 <p class="fict" data-label="testdayBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="testdayBox" data-box></div>
@@ -166,6 +217,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="score" hidden>
 <h2>A score is not an assessment</h2>
+<p class="plain37">Interpreting rating scales and intelligence tests</p>
 <p class="lead2">Four children who arrived with a number: too high, too low, "failed" and "normal". Work out what each score tells you, and what it cannot.</p>
 <p class="fict" data-label="scoreBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="scoreBox" data-box></div>
@@ -174,6 +226,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="opinion" hidden>
 <h2>The second-opinion clinic</h2>
+<p class="plain37">Independent opinions</p>
 <p class="lead2">For fellows and DM residents. Four files, each with several opinions in it. Prepare an independent one, in four sentences.</p>
 <p class="fict" data-label="opinionBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="opinionBox" data-box></div>
@@ -182,6 +235,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="three" hidden>
 <h2>Three consultants, one child</h2>
+<p class="plain37">Reasonable disagreement between clinicians</p>
 <p class="lead2">Decide first. Then read what three consultants would do, and why. All three are defensible. They are drafts written by the build, and three real consultants should replace them.</p>
 <p class="fict" data-label="threeBox" data-kind="draft">A draft written by the build, for a consultant to rewrite. Invented. Not yet checked by a teacher.</p>
 <div id="threeBox" data-box></div>
@@ -190,6 +244,7 @@ ul.plain li:first-child{border-top:0}
 
 <section id="wrongs" hidden>
 <h2>When we were wrong</h2>
+<p class="plain37">Error, apology and speaking up</p>
 <p class="lead2">A consultant who missed something, a plan that failed, and a sentence said in a corridor. What to do next, and what to say.</p>
 <p class="fict" data-label="wrongsBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="wrongsBox" data-box></div>
@@ -198,16 +253,17 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.5: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.7: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#check">What has been checked</a><br><a href="index.html">Home</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG Edition</a><br><a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/" target="_blank" rel="noopener">The Faculty Edition</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="core.js?v=0.5"></script>
-<script src="cindex.js?v=0.5"></script>
-<script src="shell.js?v=0.5"></script>
-<script src="cdata1.js?v=0.5"></script>
-<script src="cdata5.js?v=0.5"></script>
-<script src="cap.js?v=0.5"></script>
+<script src="core.js?v=0.7"></script>
+<script src="cindex.js?v=0.7"></script>
+<script src="shell.js?v=0.7"></script>
+<script src="cdata1.js?v=0.7"></script>
+<script src="cdata5.js?v=0.7"></script>
+<script src="cdata16.js?v=0.7"></script>
+<script src="cap.js?v=0.7"></script>
 </body>
 </html>

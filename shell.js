@@ -8,7 +8,7 @@
   var E = D.esc, REV = CFG.reviewed || {};
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
-  var HOLD = '<div class="note" data-heldc="1"><p><b>Held back.</b> This part has not yet been checked by a teacher, and this copy of the toolkit holds it back until one has. <a href="about.html#check">What that means</a></p></div>';
+  var HOLD = '<div class="note" data-heldc="1"><p><b>Held back.</b> This part has not yet been checked by a teacher, and this copy of the toolkit holds it back until one has. If you have an older printed copy of it, do not use it. <a href="about.html#check">What that means</a></p></div>';
   /* a part is held back when it is named under hold, when only the first list is being shown and it is not on it, or when withhold is on and nobody has checked it */
   var HOLDL = CFG.hold || [], ONLY = CFG.onlyFirst ? (CFG.first || []) : null;
   D.outC = function (id) { return HOLDL.indexOf(id) >= 0 || !!(ONLY && ONLY.indexOf(id) < 0); };
@@ -27,6 +27,42 @@
     $$('[data-keeppara]').forEach(function (e) { e.textContent = keepText(true); });
   }
   D.keepText = keepText;
+
+  /* ---------- dialogs. While one is open the page behind it cannot be reached; when it closes, the reader is put back where they were ---------- */
+  (function () {
+    var last = null, off = [], seen = null;
+    document.addEventListener('focusin', function (e) { if (!(e.target.closest && e.target.closest('.modal'))) last = e.target; });
+    document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('button, a[href], summary, input'); if (b && !b.closest('.modal')) last = b; }, true);   /* some phones do not move the focus to a button that is pressed */
+    function check() {
+      var m = $('.modal'); if (!m) return; var open = m.classList.contains('open');
+      if (open && !off.length) { off = [].filter.call(document.body.children, function (c) { return c !== m && !c.classList.contains('toast') && !/^(SCRIPT|STYLE|NOSCRIPT)$/.test(c.tagName) && !c.hasAttribute('inert'); }); off.forEach(function (c) { c.setAttribute('inert', ''); }); }
+      else if (!open && off.length) { off.forEach(function (c) { c.removeAttribute('inert'); }); off = []; if (last && last.isConnected && (document.activeElement === document.body || (document.activeElement && document.activeElement.closest && document.activeElement.closest('.modal')))) try { last.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    function attach() { var m = $('.modal'); if (!m || m === seen) return; seen = m; new MutationObserver(check).observe(m, { attributes: true, attributeFilter: ['class'] }); check(); }
+    try { new MutationObserver(attach).observe(document.body, { childList: true }); attach(); } catch (e) {}
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return; var m = $('.modal.open'); if (!m) return;
+      var f = [].filter.call(m.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea, select, summary, [tabindex="0"]'), function (x) { return x.getClientRects().length; }); if (!f.length) return;
+      var a = document.activeElement, i = f.indexOf(a);
+      if (i < 0) { e.preventDefault(); f[0].focus(); } else if (e.shiftKey && i === 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    });
+  })();
+
+  /* ---------- a link to something inside a closed fold opens the fold ---------- */
+  function unfold() {
+    var id = decodeURIComponent((location.hash || '').slice(1)), t = id && document.getElementById(id), d, any = false; if (!t) return;
+    for (d = t.closest('details'); d; d = d.parentNode && d.parentNode.closest ? d.parentNode.closest('details') : null) if (!d.open) { d.open = true; any = true; }
+    if (any) setTimeout(function () { try { t.scrollIntoView(); } catch (e) {} }, 0);
+  }
+  window.addEventListener('hashchange', unfold); setTimeout(unfold, 0);
+
+  /* ---------- the line at the foot of every printed sheet: which version, what day, and whether anyone has checked it ---------- */
+  D.printFoot = function (el) {
+    var sec = el.closest('section[id]'), lb = sec && sec.querySelector('[data-label]'), r = lb && REV[lb.getAttribute('data-label')];
+    var p = document.createElement('p'); p.className = 'pfoot37';
+    p.textContent = 'Department Without Walls, Child and Adolescent Psychiatry Edition, version ' + (CFG.version || '') + '. Printed on ' + D.fmt(D.today()) + '. ' + (r && r.by ? 'Checked by ' + r.by + (r.on ? ' on ' + r.on : '') + '.' : 'Not yet checked by a teacher.') + ' Look for a newer version before you use it again.';
+    return p;
+  };
 
   /* ---------- the foot of the page and the question about this device ---------- */
   var footCol = $('.foot .wrap > div:last-child');
@@ -79,24 +115,104 @@
     } catch (e) {}
   });
 
-  /* ---------- search ---------- */
-  function score(it, words) {
-    var t = it[0].toLowerCase(), k = (it[3] || '').toLowerCase(), s = 0, i, w;
-    for (i = 0; i < words.length; i++) { w = words[i]; if (t.indexOf(w) >= 0) s += t.indexOf(w) === 0 ? 6 : 4; else if (k.indexOf(w) >= 0) s += 2; else return 0; }
-    return s;
+  /* ---------- if a child may be in danger now. These words are looked for before the search list, so they work even if the list has not loaded.
+     The page does not judge anyone and does not send anything: it says whom to call. Set from an outside review of 0.5, in which "suicide" and "abuse" found nothing. ---------- */
+  var CONTACTS = CFG.contacts || [];
+  var DANGER = {
+    now: ['suicid*', 'self harm*', 'selfharm*', 'harming himself', 'harming herself', 'hurt himself', 'hurt herself', 'hurting himself', 'hurting herself', 'cutting', 'cut himself', 'cut herself', 'cuts himself', 'cuts herself', 'overdos*', 'poison*', 'pesticide*', 'hanging', 'kill*', 'die', 'dying', 'dead', 'wants to end', 'end his life', 'end her life', 'end my life', 'unsafe', 'not safe', 'danger*', 'emergency', 'emergencies', 'urgent*', 'not breathing', 'choking'],
+    protect: ['abus*', 'pocso', 'molest*', 'rape*', 'touched', 'touches', 'touching', 'beat', 'beats', 'beaten', 'beating', 'hit at home', 'hits him', 'hits her', 'hit him', 'hit her', 'hit by', 'slapped', 'neglect*', 'disclos*', 'child marriage', 'married off', 'traffick*', 'exploit*', 'bruis*', 'burns', 'injur*', 'child protection', 'safeguard*', 'violence at home', 'domestic violence', 'afraid of his', 'afraid of her', 'afraid of the'],
+    change: ['agitat*', 'aggressi*', 'violent', 'violence', 'confus*', 'unconscious', 'fainted', 'fainting', 'fit', 'fits', 'seizure*', 'convuls*', 'epilep*', 'regress*', 'sudden*', 'not eating', 'wont eat', 'stopped eating', 'not drinking', 'drows*', 'deliri*', 'cataton*', 'stiff', 'lost words', 'lost skills', 'lost speech', 'losing words', 'losing skills', 'stopped speaking', 'stopped talking', 'stopped walking', 'cannot walk', 'wont wake', 'fever']
+  };
+  function norm(t) { return String(t || '').toLowerCase().replace(/['\u2018\u2019`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function dangerIn(q) {
+    var n = ' ' + norm(q) + ' ', hit = '';
+    ['now', 'protect', 'change'].forEach(function (k) {
+      if (hit) return;
+      DANGER[k].forEach(function (w) { if (hit) return; var star = w.slice(-1) === '*', x = star ? w.slice(0, -1) : w; if (n.indexOf(' ' + x + (star ? '' : ' ')) >= 0) hit = k; });
+    });
+    return hit;
   }
-  function openSearch() {
-    D.modal('Search this edition', '<label for="csq" class="small muted">Type a word: a task, a behaviour, an age, a kind of visit</label><input type="search" id="csq" autocomplete="off" spellcheck="false"><ul class="factlist" id="csres" aria-live="polite"></ul>', [{ label: 'Close' }]);
-    var q = document.getElementById('csq'), res = document.getElementById('csres');
-    function show() {
-      var IDX = window.DWWC_INDEX || [];   /* read when needed: the list may load after this script */
-      var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), list;
-      list = words.length ? IDX.map(function (it) { return [score(it, words), it]; }).filter(function (x) { return x[0] > 0; }).sort(function (a, b) { return b[0] - a[0]; }).map(function (x) { return x[1]; }) : IDX.slice(0, 8);
-      res.innerHTML = list.length ? list.slice(0, 12).map(function (it) { return '<li><a href="' + E(it[1]) + '"><b>' + E(it[0]) + '</b></a> <span class="small muted">' + E(it[2]) + '</span></li>'; }).join('') : '<li>Nothing found for that. Try one plain word.</li>';
+  D.dangerIn = dangerIn;
+  function mine() { var v = D.store.get('nums', {}) || {}, out = []; CONTACTS.forEach(function (c) { if (c && c.tel) out.push([c.who || '', c.tel]); }); (v.r || []).forEach(function (r) { if (r && r[1]) out.push(r); }); return out; }
+  function tel(who, t) { return '<li><a class="telb" href="tel:' + E(String(t).replace(/[^\d+]/g, '')) + '"><b>' + E(t) + '</b><span>' + E(who) + '</span></a></li>'; }
+  function numbers(k) {
+    var m = mine();
+    return '<ul class="tels">' + m.map(function (r) { return tel(r[0], r[1]); }).join('') + tel('National emergency number', '112') + (k === 'change' ? '' : tel('Child Helpline, day and night', '1098')) + '</ul>' + (m.length ? '' : '<p class="small muted">Your consultant\'s number is not here. <a href="train.html#firstday">Put your own numbers in now</a>, before you need them.</p>');
+  }
+  var SAY = {
+    now: ['If this is about a real child, now', ['Stop here. Stay with the child, or see that somebody does.', '<b>Tell your consultant, or the senior on duty, now.</b> By telephone, not by message. If there is no answer, the next one.', 'Use your hospital\'s emergency number. Do not send the family home to come back tomorrow.'], 'Nobody reads what you type here, and nobody will call you. <b>If this is about you and not a patient,</b> tell someone near you now, or call Tele MANAS on <a href="tel:14416">14416</a>. It is free, day and night.'],
+    protect: ['If this is about a real child, now', ['Listen. Thank the child for telling you. Do not ask to hear it again, and do not promise to keep it secret.', '<b>Tell your consultant today, before the family leaves.</b> Write the child\'s own words, and the time.', 'If it may be a sexual offence, telling a senior is not yet the report that the law speaks of. Ask who will make it, and when. <a href="beyond.html#law">Where it is written</a>'], 'If the child is not safe to go home, treat it as an emergency.'],
+    change: ['If the change is sudden, or the child looks ill', ['It is a medical question first. A doctor examines the child now.', '<b>Drowsy, confused, a fit, cannot be woken, not drinking: the emergency department.</b>', 'Then tell your consultant, today.'], 'If someone in the room may be hurt: fewer people, more space, and call for help early.']
+  };
+  function panel(k) { var s = SAY[k]; return '<div class="nowp" data-now="' + k + '" role="group" aria-label="' + E(s[0]) + '"><p class="nowt">' + s[0] + '</p><ol>' + s[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' + numbers(k) + '<p class="small">' + s[2] + '</p></div>'; }
+  D.openNow = function (k) { D.modal('If a child is in danger now', panel(SAY[k] ? k : 'now') + '<p class="small"><a href="refer.html#flags">What to tell a consultant the same day, topic by topic</a></p>', [{ label: 'Close' }]); };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-opennow]'); if (b) { e.preventDefault(); D.openNow(b.getAttribute('data-opennow')); return; }
+    var s = e.target.closest && e.target.closest('[data-search]'); if (s) { e.preventDefault(); openSearch(s.getAttribute('data-search') || ''); return; }
+    var l = e.target.closest && e.target.closest('.modal a[href]'); if (l && l.getAttribute('href').indexOf('.html') > 0) D.closeModal();   /* a link inside a dialog that leads to a part of this same page closes the dialog */
+  });
+
+  /* ---------- search. What is typed is not kept and not sent ---------- */
+  var STOP = { a: 1, an: 1, the: 1, to: 1, of: 1, 'in': 1, 'for': 1, and: 1, is: 1, my: 1, i: 1, on: 1, with: 1, at: 1, it: 1, how: 1, 'do': 1, does: 1, what: 1, when: 1, who: 1, not: 1, child: 1, children: 1, kid: 1, boy: 1, girl: 1, he: 1, she: 1, his: 1, her: 1 };
+  var LIST = null, VOC = null;
+  function index() {
+    if (LIST) return LIST;
+    if (!window.DWWC_INDEX) return null;   /* the list may load after this script, or not at all */
+    VOC = {};
+    LIST = window.DWWC_INDEX.map(function (it) { var o = { it: it, t: norm(it[0]).split(' '), x: (norm(it[3]) + ' ' + norm(it[5])).trim().split(' '), p: norm(it[5]).split(' ') }; o.t.concat(o.x).forEach(function (w) { if (w.length > 3) VOC[w] = 1; }); return o; });
+    return LIST;
+  }
+  function best(words, w, eq, pre, mid) { var s = 0; for (var i = 0; i < words.length; i++) { var v = words[i]; if (v === w) return eq; if (v.indexOf(w) === 0) s = Math.max(s, pre); else if (w.length > 3 && v.length > 3 && w.indexOf(v) === 0) s = Math.max(s, mid); else if (w.length > 4 && v.indexOf(w) > 0) s = Math.max(s, mid); } return s; }
+  function look(ws) {
+    return index().map(function (o) { var s = 0, got = 0; ws.forEach(function (w) { var k = Math.max(best(o.t, w, 10, 7, 4), best(o.x, w, 6, 4, 2)); if (k) { got++; s += k + best(o.p, w, 2, 1, 0); } }); if (ws.length > 1 && norm(o.it[0]).indexOf(ws.join(' ')) >= 0) s += 6; return [s, got, o.it]; }).filter(function (r) { return r[1] > 0 && !(r[2][4] && D.heldC(r[2][4])); }).sort(function (a, b) { return b[1] - a[1] || b[0] - a[0]; });
+  }
+  function near(a, b) {   /* one slip of the finger apart: a letter changed, missing, added, or two that changed places */
+    var d = a.length - b.length, i = 0, j; if (d > 1 || d < -1) return false;
+    while (i < a.length && i < b.length && a[i] === b[i]) i++;
+    if (d === 0) { if (a.slice(i + 1) === b.slice(i + 1)) return true; return a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2); }
+    j = d > 0 ? [a, b] : [b, a]; return j[0].slice(i + 1) === j[1].slice(i);
+  }
+  function mend(ws) {
+    var done = false, out = ws.map(function (w) {
+      if (w.length < 4) return w; var k, c = [];
+      for (k in VOC) { if (k.indexOf(w) === 0) return w; }
+      for (k in VOC) if (near(w, k)) c.push(k);
+      if (!c.length) return w; done = true; return c.sort(function (x, y) { return (y[0] === w[0]) - (x[0] === w[0]) || y.length - x.length; })[0];
+    });
+    return done ? out : null;
+  }
+  function openSearch(q0) {
+    q0 = typeof q0 === 'string' ? q0 : '';
+    D.modal('Search this edition', '<p class="nowline"><button type="button" class="small" data-opennow="now">A child in danger now? What to do</button></p><label for="csq" class="small muted">A symptom, a task or an abbreviation</label><input type="search" id="csq" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"><div id="csnow"></div><p class="small muted" id="cscount" role="status"></p><ul class="factlist" id="csres"></ul><p class="small muted">What you type here is not kept and not sent. Never type a child\'s name.</p>', [{ label: 'Close' }]);
+    var q = document.getElementById('csq'), res = document.getElementById('csres'), cnt = document.getElementById('cscount'), nowEl = document.getElementById('csnow'), exact = false, lastK = null;
+    function row(it) {
+      var r = it[4] && REV[it[4]], st = it[4] ? (r && r.by ? 'checked by a teacher' : 'not yet checked by a teacher') : '';
+      return '<li><a href="' + E(it[1]) + '"><b>' + E(it[0]) + '</b></a>' + (it[5] ? '<span class="srp">' + E(it[5]) + '</span>' : '') + '<span class="small muted srk">' + E(it[2]) + (st ? ', ' + st : '') + '</span></li>';
     }
-    q.addEventListener('input', show); show();
-    res.addEventListener('click', function (e) { var a = e.target.closest('a'); if (!a) return; D.closeModal(); var h = a.getAttribute('href'); if (h.split('#')[0] === location.pathname.split('/').pop()) { e.preventDefault(); location.hash = h.split('#')[1] || ''; } });
-    q.focus();
+    function show() {
+      var raw = norm(q.value), k = dangerIn(q.value), h = '', all, ws, full, part, fixed = null;
+      if (k !== lastK) { var nl = document.querySelector('.modal .nowline'); if (nl) nl.hidden = !!k; nowEl.innerHTML = k ? panel(k) + '<p class="nowafter"><b>On this site, for learning later</b></p>' : ''; lastK = k; }
+      if (!index()) { cnt.textContent = ''; res.innerHTML = '<li>The search list did not load. <a href="index.html#all">See everything on one page</a></li>'; return; }
+      if (!raw) { cnt.textContent = 'Some places to begin'; res.innerHTML = ['reason.html#sim', 'refer.html#common', 'practice.html#before', 'refer.html#flags', 'train.html#paths', 'super.html#cardst'].map(function (a) { return LIST.filter(function (o) { return o.it[1] === a; })[0]; }).filter(Boolean).map(function (o) { return row(o.it); }).join(''); return; }
+      all = raw.split(' '); ws = all.filter(function (w) { return !STOP[w]; }); if (!ws.length) ws = all;
+      var L = look(ws); full = L.filter(function (r) { return r[1] === ws.length; });
+      if (!full.length && !exact) { var m = mend(ws); if (m) { var L2 = look(m), f2 = L2.filter(function (r) { return r[1] === m.length; }); if (f2.length || !L.length) { fixed = m.join(' '); L = L2; full = f2; } } }
+      part = full.length ? [] : L;
+      if (fixed) h += '<li class="fixd">Showing <b>' + E(fixed) + '</b>. <button type="button" class="small" data-exact>Search for "' + E(q.value.trim()) + '" instead</button></li>';
+      if (full.length) { cnt.textContent = full.length > 12 ? 'The 12 nearest of ' + full.length : full.length + (full.length === 1 ? ' result' : ' results'); h += full.slice(0, 12).map(function (r) { return row(r[2]); }).join(''); }
+      else if (part.length) { cnt.textContent = 'Nothing has all of those words. The nearest:'; h += part.slice(0, 6).map(function (r) { return row(r[2]); }).join(''); }
+      else { cnt.textContent = 'No exact match. Try a symptom, a task or an abbreviation.'; h += '<li><a href="index.html#all">See everything on one page</a></li><li><a href="about.html#later">What is not here yet</a></li>'; }
+      res.innerHTML = h;
+    }
+    q.addEventListener('input', function () { exact = false; show(); });
+    function links() { return [].slice.call(res.querySelectorAll('a')); }
+    q.addEventListener('keydown', function (e) { var a = links(); if (e.key === 'ArrowDown' && a[0]) { e.preventDefault(); a[0].focus(); } else if (e.key === 'Enter' && a[0] && norm(q.value) && !dangerIn(q.value)) { e.preventDefault(); a[0].click(); } });
+    res.addEventListener('keydown', function (e) { if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; var a = links(), i = a.indexOf(document.activeElement); if (i < 0) return; e.preventDefault(); if (e.key === 'ArrowUp' && i === 0) q.focus(); else (a[i + (e.key === 'ArrowDown' ? 1 : -1)] || a[i]).focus(); });
+    res.addEventListener('click', function (e) {
+      if (e.target.closest('[data-exact]')) { exact = true; show(); q.focus(); return; }
+      var a = e.target.closest('a'); if (!a) return; D.closeModal(); var h = a.getAttribute('href'), here = location.pathname.split('/').pop() || 'index.html'; if (h.split('#')[0] === here) { e.preventDefault(); location.hash = h.split('#')[1] || ''; }
+    });
+    q.value = q0; show(); q.focus();
   }
   D.openSearch = openSearch;
   var top = $('.top .wrap');
@@ -104,7 +220,7 @@
     var sb = document.createElement('button');
     sb.type = 'button'; sb.className = 'srch'; sb.setAttribute('aria-label', 'Search this edition');
     sb.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Search</span>';
-    sb.addEventListener('click', openSearch); top.appendChild(sb);
+    sb.addEventListener('click', function () { openSearch(); }); top.appendChild(sb);
     document.addEventListener('keydown', function (e) { if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || '')) && !e.ctrlKey && !e.metaKey) { e.preventDefault(); openSearch(); } });
   }
   /* the search button never sits on a row of its own: when the top row is full, the links take the second row */
@@ -180,6 +296,12 @@
   if (fb) fb.innerHTML = (CFG.facts || []).map(function (f) { return '<li><b>' + E(f.t) + '</b><br><span>' + E(f.src) + '</span><br><span class="small muted">Read ' + E(f.d) + '. ' + E(f.how) + '</span></li>'; }).join('') || '<li>Nothing yet.</li>';
   function on(id, fn) { var b = document.getElementById(id); if (b) b.addEventListener('click', fn); }
   on('bkSave', function () { D.saveFile('Department Without Walls CAP backup.json', D.backupText(), 'application/json'); });
+  var KEYN = { me: 'Where you are in training, and where you work', ui: 'Colours, and how answers open', last: 'The part you opened last', path: 'The path you chose, and the parts you ticked', plan: 'Your posting plan', ladder: 'My opportunities', casemix: 'My liaison work', twelve: 'Twelve advanced activities', audit: 'What your department cannot provide', journal: 'Your journal club sheet', grow: 'The age you reached with Ananya', posting: 'The week you reached with Mallika', again: 'The second encounter: which visit is next, and when', five: 'Five to go over: which cards, and when', hundred: 'The first hundred: your ticks', nums: 'Your telephone numbers for tonight' };
+  on('bkSee', function () {
+    var a = D.store.all(), ks = Object.keys(a);
+    D.modal('What a backup would hold', ks.length ? '<ul>' + ks.map(function (k) { return '<li>' + E(KEYN[k] || k) + '</li>'; }).join('') + '</ul><p>This is all of it, exactly as it would be written to the file. Nothing you wrote in an exercise is in it.</p><textarea readonly id="mText" aria-label="The contents of the backup file"></textarea>' : '<p>Nothing. This edition has kept nothing on this device.</p>', [{ label: 'Close' }]);
+    var t = document.getElementById('mText'); if (t) t.value = D.backupText();
+  });
   on('bkLoad', function () { var f = document.getElementById('bkFile'); if (f) f.click(); });
   var bf = document.getElementById('bkFile');
   if (bf) bf.addEventListener('change', function () {

@@ -1,24 +1,26 @@
 # Department Without Walls: Child and Adolescent Psychiatry Edition
 
-Version 0.5. Nothing in it has been checked by a teacher yet.
+Version 0.7. Nothing in it has been checked by a teacher yet.
 
-A static website. There is no server, no account and no tracking, and nothing a reader types leaves their device. No AI runs inside it.
+A static website. It has no accounts and no database, nothing in it counts or follows readers, and nothing a reader types, ticks or searches for leaves their device. No AI runs inside it. The company that serves the pages keeps its own record of the internet addresses that ask for them, as every website host does.
 
 ## Putting it online
 
 Upload every file and the `fonts` folder to the top level of a GitHub Pages repository, as with the other two editions. Nothing needs building on the server.
 
+Do not end the repository's name with a full stop. It becomes part of the address, and many mail and chat apps leave it out of a link.
+
 ## The files
 
 | File | What it is |
 |---|---|
-| index.html, practice.html, develop.html, reason.html, treat.html, beyond.html, train.html, super.html, advanced.html, refer.html, map.html, about.html | The home page, the nine spaces, the map of 300 challenges, and About |
-| config.js | The one file to edit between releases: version, the look the edition opens in (`skin`), where error reports go, `withhold`, `reviewed`, `hold`, `first`, `onlyFirst`, and the register of what was read. It is read in the head of every page |
+| index.html, practice.html, develop.html, reason.html, treat.html, between.html, beyond.html, train.html, super.html, advanced.html, refer.html, map.html, about.html | The home page, the ten spaces, the map of 300 challenges, and About |
+| config.js | The one file to edit between releases: version, the look the edition opens in (`skin`), where error reports go, `contacts`, `withhold`, `reviewed`, `hold`, `first`, `onlyFirst`, and the register of what was read. It is read in the head of every page |
 | styles.css | The stylesheet shared with the PG and Faculty Editions, with this edition's own rules at the end: its three looks, its type and its illustrations |
 | core.js | Storage, dates, dialogs and files: the Faculty Edition's file with this edition's own prefix (`dwwc.`), so no edition reads another's data |
-| shell.js | The page frame: the question about the device, the search, the tabs, the labels, the choice of look, backup |
+| shell.js | The page frame: what to do when a child is in danger, the search, the question about the device, dialogs, the tabs, the labels, the choice of look, backup |
 | cap.js | Every exercise and planning tool |
-| cdata1.js to cdata15.js | The content of the exercises: one file used on every page, one for the home page, one or two for each space, and one for the map. Every person in them is invented |
+| cdata1.js to cdata17.js | The content of the exercises: one file used on every page, one for the home page, one or two for each space, and one for the map. Every person in them is invented |
 | cindex.js | The search list |
 | sw.js, manifest.json, icon-192.png, icon-512.png | Offline use and the home-screen icon |
 | fonts/ | Fraunces and DM Sans for this edition's own looks; Inter, Barlow and Source Serif for the family look. Each has its licence beside it (SIL Open Font Licence 1.1) |
@@ -31,9 +33,17 @@ Each exercise, tool and sheet has an id. When a teacher has checked one, add it 
 
 The line under its heading then names the reviewer and the date. With `withhold: true`, only the parts listed there are shown.
 
-The 112 ids: beforeBox, histSec, talkSec, tenminSec, askingSec, invisibleBox, wordsBox, handoverBox, secondBox, todayBox, langsSec, phrasesSec, debriefBox, repeatBox, roomwBox, observeBox, describeBox, clockBox, earlyBox, contextBox, agesBox, turningBox, growBox, archiveBox, voicesBox, detectiveBox, quietBox, assumeBox, negativeBox, changeBox, lensesBox, twoBox, fourpsBox, calibBox, prevdxBox, questionBox, testdayBox, scoreBox, opinionBox, threeBox, wrongsBox, strengthsBox, agendaBox, burdenBox, weekBox, uncertainBox, understoodBox, disagreeBox, repairBox, meetingBox, carerBox, goalsBox, abcBox, differenceBox, openingsBox, mdtBox, schoolBox, missingBox, futureBox, writingSec, referralBox, bedsideBox, wardBox, cnoteSec, kitSec, serviceSec, pathsBox, firstdaySec, planBox, postingBox, nounitBox, elsewhereSec, ladderBox, casemixBox, presentBox, longcaseBox, vivaBox, aloneBox, journalBox, thesisSec, mindBox, hiddenBox, blindBox, becomingBox, boundsBox, feedbackBox, reviewBox, designSec, roomBox, cardstBox, classesBox, scenesBox, unitSec, formatsSec, auditBox, watchBox, keepsBox, firstBox, failedBox, blameBox, medmapBox, digitalSec, reviewsSec, twelveBox, mapBox, commonBox, examSec, mseSec, milesSec, testsSec, termsBox, diariesSec.
+The 140 ids: beforeBox, histSec, talkSec, tenminSec, askingSec, invisibleBox, wordsBox, handoverBox, secondBox, todayBox, langsSec, phrasesSec, debriefBox, repeatBox, roomwBox, observeBox, describeBox, clockBox, earlyBox, contextBox, agesBox, turningBox, growBox, archiveBox, simBox, pairBox, againBox, stepsBox, voicesBox, detectiveBox, quietBox, assumeBox, negativeBox, changeBox, lensesBox, twoBox, fourpsBox, calibBox, prevdxBox, questionBox, testdayBox, scoreBox, opinionBox, threeBox, wrongsBox, strengthsBox, agendaBox, burdenBox, weekBox, uncertainBox, understoodBox, disagreeBox, repairBox, meetingBox, carerBox, goalsBox, abcBox, differenceBox, openingsBox, mdtBox, leaveSec, adultsBox, takeBox, waitBox, lostBox, housesBox, graphBox, editBox, nochildBox, nowordsBox, flopBox, schoolBox, missingBox, futureBox, writingSec, referralBox, bedsideBox, wardBox, cnoteSec, kitSec, serviceSec, lawSec, pathsBox, firstdaySec, planBox, postingBox, nounitBox, elsewhereSec, ladderBox, hundredBox, casemixBox, presentBox, longcaseBox, vivaBox, fiveBox, aloneBox, journalBox, howmanyBox, thesisSec, enoughBox, mindBox, hiddenBox, blindBox, becomingBox, boundsBox, feedbackBox, reviewBox, designSec, roomBox, cardstBox, classesBox, scenesBox, sevenSec, judgesBox, unitSec, walkSec, formatsSec, auditBox, watchBox, skillsBox, keepsBox, firstBox, failedBox, blameBox, medmapBox, digitalSec, appsBox, machineBox, phoneBox, reviewsSec, twelveBox, mapBox, commonBox, flagsSec, examSec, mseSec, milesSec, testsSec, termsBox, diariesSec.
 
 Three of them, mindBox, hiddenBox and threeBox, hold reasoning drafted by the build. Their line says so until a reviewer is recorded.
+
+## Your hospital's own numbers
+
+"A child in danger now?" is on every page about children, in the search window and on the home page. It gives 112 and the Child Helpline. Put your own duty and emergency numbers there for everyone who opens your copy, under `contacts` in config.js:
+
+    contacts: [{ who: 'Child psychiatry consultant on duty', tel: '080 0000 0000' }],
+
+They are then public, so use work numbers only. A reader can also add numbers for themselves, on Academic training, The first day. Those stay on their own device.
 
 ## Showing less
 
@@ -55,4 +65,4 @@ Change `version` in config.js, `V` at the top of sw.js, and the `?v=` on every p
 
 ## What it is not
 
-It is not a document of the NMC, the NBEMS or any university. It does not state the law, give doses or assess risk. Nothing done in it counts as supervised clinical work.
+It is not a document of the NMC, the NBEMS or any university. It gives no doses and does not assess risk. It says where the law is written, and not what it means. No lawyer has checked that page. Nothing done in it counts as supervised clinical work.
