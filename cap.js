@@ -15,12 +15,33 @@
   function told(t) { return '<p class="said plain">' + E(t) + '</p>'; }   /* a description, not somebody's words */
   function card(h, b, extra) { return '<div class="card36' + (b ? ' b36' : '') + '"' + (extra || '') + '>' + h + '</div>'; }
   function tag(t) { return '<p class="tag36">' + E(t) + '</p>'; }
-  function wire(box, fn) { box.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (b && box.contains(b)) fn(b.getAttribute('data-a'), b.getAttribute('data-n'), b, e); }); }
+  function wire(box, fn) { box.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (!b || !box.contains(b) || stopped(b)) return; fn(b.getAttribute('data-a'), b.getAttribute('data-n'), b, e); }); }
   function picker(label, items, cur, a, col) { return '<div class="list37' + (col ? ' col37' : '') + '" role="group" aria-label="' + E(label) + '">' + items.map(function (t, i) { return btn(t, a, i, 'small', i === cur); }).join('') + '</div>'; }
   function focusTo(box, sel) { var e = box.querySelector(sel); if (!e) return; if (!e.hasAttribute('tabindex')) e.setAttribute('tabindex', '-1'); try { e.focus(); } catch (x) {} }
   function printEl(el) { if (!el) return; el.classList.add('pk-on'); document.body.classList.add('pk'); function done() { el.classList.remove('pk-on'); document.body.classList.remove('pk'); window.removeEventListener('afterprint', done); } window.addEventListener('afterprint', done); D.printPage(); setTimeout(done, 1500); }
   function me() { var m = D.store.get('me', {}) || {}; return m.role || ''; }
   function mySet() { var m = D.store.get('me', {}) || {}; return m.set || ''; }
+
+  /* ---------- answer first: an answer opens only after the reader has written a few words, or says that they have said it aloud.
+     What is typed is held in memory, shown once beside the answer, and gone when the page closes. A teacher running a room can turn this off (About, or Run it with a room). ---------- */
+  var SAID = {}, REDRAW = [];
+  function direct() { var u = D.store.get('ui', {}) || {}; return !!u.direct; }
+  function gate(id, key, show, a, words) {
+    a = a || 'show';
+    if (direct()) return '<p class="small muted">Answer aloud or on paper first.</p><div class="row">' + btn(show, a, null, 'primary small') + '</div>';
+    return '<div class="commit" data-gk="' + id + ':' + key + '"><label for="cm_' + id + '">' + E(words || 'Your answer, in a few words') + '</label><textarea id="cm_' + id + '" rows="2" aria-describedby="cg_' + id + '"></textarea><p class="small muted" id="cg_' + id + '" aria-live="polite">It stays on this page and is not kept. No names, no hospital numbers.</p><div class="row">' + btn(show, a, null, 'primary small') + btn('I have said it aloud', a, 'aloud') + '</div></div>';
+  }
+  function stopped(b) {
+    var g = b.closest('.commit'); if (!g) return false;
+    var t = g.querySelector('textarea'), v = (t.value || '').trim(), k = g.getAttribute('data-gk'), m = g.querySelector('[aria-live]');
+    if (b.getAttribute('data-n') === 'aloud') { SAID[k] = ''; return false; }
+    if (D.idCheck && D.idCheck(v)) { m.textContent = 'Take out what looks like a hospital number first.'; t.focus(); return true; }
+    if (v.split(/\s+/).filter(Boolean).length < 2 && v.length < 8) { m.textContent = 'Write a few words first, or say it aloud and press the other button. It is the trying that teaches.'; g.classList.add('nudge'); t.focus(); return true; }
+    SAID[k] = v; return false;
+  }
+  function yours(id, key) { var v = SAID[id + ':' + key]; return v ? '<p class="yours"><span>You wrote</span>' + E(v) + '</p>' : ''; }
+  function forget(id, pre) { Object.keys(SAID).forEach(function (k) { if (k.indexOf(id + ':' + (pre || '')) === 0) delete SAID[k]; }); }
+  D.redrawAll = function () { REDRAW.forEach(function (f) { f(); }); };
 
   /* ---------- one task for each level of training, and the question that closes every clinical exercise ---------- */
   var LV = '';
@@ -50,6 +71,7 @@
     opt = opt || {};
     var box = boxOf(id); if (!box || !cases) return;
     var S = { c: 0, s: 0 };
+    if (opt.keep) S.s = Math.min(+((D.store.get(opt.keep, {}) || {}).s) || 0, cases[0].steps.length);
     function draw(focus) {
       var c = cases[S.c], h = cases.length > 1 ? picker(label, cases.map(function (x) { return x.title; }), S.c, 'pick', true) : '';
       var top = tag(c.tag || '') + '<h3 class="ct">' + E(c.title) + '</h3>' + (c.setup ? ps(c.setup) : '');
@@ -60,7 +82,7 @@
         if (i > S.s) return;
         if (st.told) h += card((st.h ? tag(st.h) : '') + ps(st.told), false, ' data-told');
         h += '<p class="q36"' + (i === S.s ? ' data-cur' : '') + '>' + (i + 1) + '. ' + E(st.q) + '</p>';
-        h += i < S.s ? card(ul(st.a), true) : '<p class="small muted">Answer aloud or on paper first.</p><div class="row">' + btn('I have answered. Show what to notice', 'show', null, 'primary small') + '</div>';
+        h += i < S.s ? card(yours(id, S.c + '.' + i) + ul(st.a) + (st.l ? '<p class="uses"><b>Practise this:</b> <a href="' + st.l[0] + '">' + E(st.l[1]) + '</a></p>' : ''), true, ' data-ans="' + i + '"') : gate(id, S.c + '.' + i, 'Show what to notice');
       });
       if (S.s >= c.steps.length) h += '<p class="given36" data-take><b>To keep:</b> ' + E(c.take) + '</p><div class="row">' + (S.c < cases.length - 1 ? btn(opt.next || 'Next case', 'pick', S.c + 1) : '') + btn('Start this one again', 'again') + '</div>' + tail(id, opt.clinical !== false);
       box.innerHTML = h;
@@ -68,10 +90,10 @@
     }
     wire(box, function (a, n) {
       if (a === 'pick') { S.c = +n; S.s = 0; draw('case'); }
-      else if (a === 'show') { S.s++; draw('step'); }
-      else if (a === 'again') { S.s = 0; draw('case'); }
+      else if (a === 'show') { S.s++; if (opt.keep) D.store.set(opt.keep, { s: S.s }); draw('step'); }
+      else if (a === 'again') { forget(id, S.c + '.'); S.s = 0; if (opt.keep) D.store.set(opt.keep, { s: 0 }); draw('case'); }
     });
-    draw();
+    REDRAW.push(function () { draw(); }); draw();
   }
 
   /* ================= what did you actually observe? ================= */
@@ -106,12 +128,12 @@
     var S = { c: 0, open: false };
     function draw(f) {
       var it = items[S.c];
-      var h = picker(opt.pick || 'Phrases', items.map(function (x) { return x[0]; }), S.c, 'pick', false) + card(tag(opt.tag || 'In the notes') + said(it[0]) + '<p class="q36">' + E(opt.ask || 'What would you need to write instead? Say it, then look.') + '</p>' + (S.open ? '' : '<div class="row">' + btn(opt.show || 'Show what to pin down', 'show', null, 'primary small') + '</div>'), false, ' data-case');
-      if (S.open) h += card(tag(opt.pin || 'Pin down') + ul(it[1]) + tag(opt.out || 'One way it could read') + said(it[2]), true, ' data-ans') + (opt.keep ? '<p class="given36"><b>To keep:</b> ' + E(opt.keep) + '</p>' : '') + '<div class="row">' + (S.c < items.length - 1 ? btn(opt.next || 'Next phrase', 'pick', S.c + 1) : '') + '</div>' + tail(id, false);
+      var h = picker(opt.pick || 'Phrases', items.map(function (x) { return x[0]; }), S.c, 'pick', false) + card(tag(opt.tag || 'In the notes') + said(it[0]) + '<p class="q36">' + E(opt.ask || 'What would you need to write instead? Say it, then look.') + '</p>' + (S.open ? '' : gate(id, S.c, opt.show || 'Show what to pin down', 'show', opt.mine || 'What you would write')), false, ' data-case');
+      if (S.open) h += card(yours(id, S.c) + tag(opt.pin || 'Pin down') + ul(it[1]) + tag(opt.out || 'One way it could read') + said(it[2]), true, ' data-ans') + (opt.keep ? '<p class="given36"><b>To keep:</b> ' + E(opt.keep) + '</p>' : '') + '<div class="row">' + (S.c < items.length - 1 ? btn(opt.next || 'Next phrase', 'pick', S.c + 1) : '') + '</div>' + tail(id, false);
       box.innerHTML = h; if (f) focusTo(box, f);
     }
     wire(box, function (a, n) { if (a === 'pick') { S.c = +n; S.open = false; draw('[data-case]'); } else if (a === 'show') { S.open = true; draw('[data-ans]'); } });
-    draw();
+    REDRAW.push(function () { draw(); }); draw();
   }
 
   /* ================= the child who grows with you ================= */
@@ -124,9 +146,9 @@
       h += card(((X.folds || [])[S.c] || '') + '<h3 class="ct">' + E(G.name) + ' at ' + E(st.age) + '. ' + E(st.title) + '</h3>' + ps(st.told), false, ' data-case');
       h += '<details class="card36"><summary>Seven questions to ask at every age</summary><ol>' + G.standing.map(function (q) { return '<li>' + E(q) + '</li>'; }).join('') + '</ol></details>';
       h += '<p class="q36">Before you look</p>' + ul(st.ask);
-      if (!S.open) h += '<div class="row">' + btn('I have answered. Show what to notice', 'show', null, 'primary small') + '</div>';
+      if (!S.open) h += gate(id, S.c, 'Show what to notice');
       else {
-        h += card(tag('Worth noticing') + ul(st.notice), true, ' data-ans');
+        h += card(yours(id, S.c) + tag('Worth noticing') + ul(st.notice), true, ' data-ans');
         if (st.paths) {
           h += '<p class="q36">It could have gone another way</p><p class="small muted">Nothing at this age fixed what came next. Open either.</p>' + picker('Other courses', st.paths.map(function (p) { return p.label; }), S.path, 'path', true);
           if (S.path >= 0) h += card(said(st.paths[S.path].text), true, ' data-path');
@@ -142,7 +164,7 @@
       else if (a === 'show') { S.open = true; draw('[data-ans]'); }
       else if (a === 'path') { S.path = +n; draw('[data-path]'); }
     });
-    draw();
+    REDRAW.push(function () { draw(); }); draw();
   }
 
   /* ================= the same symptom at different ages ================= */
@@ -466,10 +488,10 @@
     function lvDefault() { var r = LV || me(); return r === 'pdf' ? 1 : (r === 'dm' || r === 'teach') ? 2 : 0; }
     function draw(f) {
       var c = cases[S.c], sc = c.scenes[S.s], lv = S.lv < 0 ? lvDefault() : S.lv, ML = X.mindLv;
-      var h = '<p>' + E(c.who) + '</p>' + picker('Moments in the consultation', c.scenes.map(function (x, i) { return (i + 1) + '. ' + x.t; }), S.s, 'scene', false);
-      h += card(tag('What happens') + '<h3 class="ct">' + E(sc.t) + '</h3>' + told(sc.see) + (S.open ? '' : '<p class="small muted">Decide what you would note before you look.</p><div class="row">' + btn('What might the consultant be noticing?', 'open', null, 'primary small') + '</div>'), false, ' data-case');
+      var h = (cases.length > 1 ? picker('Consultations', cases.map(function (x) { return x.title; }), S.c, 'pick', true) : '') + '<p>' + E(c.who) + '</p>' + picker('Moments in the consultation', c.scenes.map(function (x, i) { return (i + 1) + '. ' + x.t; }), S.s, 'scene', false);
+      h += card(tag('What happens') + '<h3 class="ct">' + E(sc.t) + '</h3>' + told(sc.see) + (S.open ? '' : gate(id, S.c + '.' + S.s, 'What might the consultant be noticing?', 'open', 'What you would note')), false, ' data-case');
       if (S.open) {
-        h += card(tag('What the consultant may be noticing') + ul(sc.notice), true, ' data-ans');
+        h += card(yours(id, S.c + '.' + S.s) + tag('What the consultant may be noticing') + ul(sc.notice), true, ' data-ans');
         h += '<div class="card36">' + tag('The same moment, at three levels') + '<div class="list37" role="group" aria-label="Level of commentary">' + ML.map(function (m, k) { return btn(m[1], 'lv', k, 'small', k === lv); }).join('') + '</div><p class="who37">' + E(ML[lv][2]) + '</p><p class="mlv" tabindex="-1">' + E(sc.lv[lv]) + '</p></div>';
         h += '<div class="row">' + (S.s > 0 ? btn('The moment before', 'scene', S.s - 1) : '') + (S.s < c.scenes.length - 1 ? btn('The next moment', 'scene', S.s + 1, 'primary small') : '') + '</div>';
         if (sc.differ) h += '<details class="card36"><summary>Where two consultants might reasonably differ</summary>' + ul(sc.differ) + '</details>';
@@ -478,11 +500,12 @@
       box.innerHTML = h; if (f) focusTo(box, f);
     }
     wire(box, function (a, n) {
-      if (a === 'scene') { S.s = +n; S.open = false; draw('[data-case]'); }
+      if (a === 'pick') { S.c = +n; S.s = 0; S.open = false; draw('[data-case]'); }
+      else if (a === 'scene') { S.s = +n; S.open = false; draw('[data-case]'); }
       else if (a === 'open') { S.open = true; draw('[data-ans]'); }
       else if (a === 'lv') { S.lv = +n; draw('.mlv'); }
     });
-    draw();
+    REDRAW.push(function () { draw(); }); draw();
   }
 
   /* ================= the home page: how long do you have? ================= */
@@ -566,7 +589,7 @@
       var used = {}, list = W.recs.filter(function (r) { return on[r[0]]; });
       list.forEach(function (r) { r[2].forEach(function (c) { var k = c[0] + '-' + c[1]; (used[k] = used[k] || []).push(r[1].split(',')[0]); }); });
       var free = 0; for (var d = 0; d < 7; d++) for (var sl = 2; sl < 4; sl++) if (!used[d + '-' + sl]) free++;
-      var h = '<div class="wrap36"><table class="t36 wk37"><caption>Aditya\'s week' + (list.length ? ', with ' + list.length + ' of ' + W.recs.length + ' recommendations laid on it' : ', before anything is added') + '</caption><thead><tr><th scope="col">Day</th>' + W.slots.map(function (x) { return '<th scope="col">' + E(x) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      var h = '<div class="wrap36"><table class="t36 wk37"><caption>Chetan\'s week' + (list.length ? ', with ' + list.length + ' of ' + W.recs.length + ' recommendations laid on it' : ', before anything is added') + '</caption><thead><tr><th scope="col">Day</th>' + W.slots.map(function (x) { return '<th scope="col">' + E(x) + '</th>'; }).join('') + '</tr></thead><tbody>' +
         W.days.map(function (dn, d) { return '<tr><th scope="row">' + E(dn) + '</th>' + W.slots.map(function (_, sl) { var u = used[d + '-' + sl]; return '<td' + (u ? ' class="hit"' : '') + '>' + (u ? '<b>' + u.map(E).join(' + ') + '</b><s>' + E(W.base[d][sl]) + '</s>' : E(W.base[d][sl])) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
       h += '<div class="card36 b36"><p><b>Afternoons and evenings with nothing added: ' + free + ' of 14.</b></p>' + (list.length ? list.map(function (r) { return '<p class="part36"><span>' + E(r[1]) + '</span>' + E(r[3]) + ' <i>Gives way:</i> ' + E(r[4]) + '</p>'; }).join('') : '<p class="small muted">Turn on a recommendation to see where it lands and what gives way.</p>') + '</div>';
       $('wkOut').innerHTML = h;
@@ -610,6 +633,113 @@
     draw();
   }
 
+  /* ================= "I would answer differently": the reader's better answer, sent by email. Nothing is sent by the site ================= */
+  function differ(id) {
+    var box = $(id), sec = box.closest('section'), h2 = sec && sec.querySelector('h2'), on = box.querySelector('[data-a=pick][aria-pressed=true]') || box.querySelector('[data-case] h3'), qs = box.querySelectorAll('.q36'), q = qs.length ? qs[qs.length - 1].textContent : '';
+    var mail = (D.CFG.feedback || {}).email || '', head = 'Department Without Walls, Child and Adolescent Psychiatry Edition, version ' + (D.CFG.version || '') + '\nPart: ' + (h2 ? h2.textContent : id) + (on ? '\nCase: ' + on.textContent : '') + (q ? '\nAt: ' + q : '') + '\n\n';
+    var acts = [];
+    function text() { return head + 'What I would say instead, and why:\n' + $('dfT').value + '\n\nMy name and post, if I may be named:\n' + $('dfN').value + '\n'; }
+    if (mail) acts.push({ label: 'Open in email', primary: true, fn: function () { if (D.idStop && D.idStop('sent')) return true; location.href = 'mailto:' + mail + '?subject=' + encodeURIComponent('DWW CAP Edition: I would answer differently') + '&body=' + encodeURIComponent(text()); } });
+    acts.push({ label: 'Copy the text', primary: !mail, fn: function () { D.copy(text()); return true; } }, { label: 'Close' });
+    D.modal('I would answer differently', '<p>Good clinicians differ. If yours is the better answer, it should be the one here.' + (mail ? ' This opens an email to <b>' + E(mail) + '</b>. The site itself sends nothing.' : '') + '</p><p class="small muted">' + E((h2 ? h2.textContent : '') + (on ? ': ' + on.textContent : '')) + '</p><label for="dfT">What would you say instead, and why? Nothing about a real child.</label><textarea id="dfT" rows="6"></textarea><label for="dfN">Your name and post, if you are willing to be named</label><input type="text" id="dfN" autocomplete="off">', acts);
+  }
+
+  /* ================= cards to look something up: common presentations, teaching cards, classes, scenes ================= */
+  function folder(id, list, opt) {
+    opt = opt || {};
+    var box = boxOf(id); if (!box || !list) return;
+    var S = { c: opt.closed ? -1 : 0 }, SH = id.replace(/Box$/, '') + 'Sheet';
+    function body(x) { return typeof x === 'string' ? '<p>' + E(x) + '</p>' : (x.length && typeof x[0] !== 'string') ? x.map(function (r) { return '<p class="part36"><span>' + E(r[0]) + '</span>' + E(r[1]) + '</p>'; }).join('') : (x.length === 1 ? '<p>' + E(x[0]) + '</p>' : ul(x)); }
+    function draw(f) {
+      var h = (opt.note ? '<p>' + E(opt.note) + '</p>' : '') + picker(opt.pick || 'Cards', list.map(function (x) { return x.t; }), S.c, 'pick', !!opt.col);
+      if (S.c >= 0) {
+        var c = list[S.c];
+        h += '<div id="' + SH + '" data-case>' + '<h3 class="ct">' + E(c.t) + '</h3>' + (c.says ? said(c.says) : '') + (c.sub ? '<p class="small muted">' + E(c.sub) + '</p>' : '') + (c.fact ? '<p class="factl">' + E(c.fact) + '</p>' : '');
+        h += '<div class="' + (opt.grid ? 'g36' : opt.cols ? 'twoc' : '') + '">' + c.parts.map(function (p) { return card(tag(p[0]) + body(p[1]), false); }).join('') + '</div>';
+        if (c.call) h += card(tag('Tell your consultant today') + ul(c.call), true, ' data-call');
+        if (c.srcs) h += '<p class="read37"><b>Written from.</b> ' + c.srcs.map(function (r) { return '<a href="' + r[1] + '" target="_blank" rel="noopener">' + E(r[0]) + '</a> <span class="muted">(' + E(r[2]) + ')</span>'; }).join(' ') + '</p>';
+        h += '</div>';
+        if (c.l && c.l.length) h += '<p class="uses"><b>' + E(opt.uses || 'On this site:') + '</b> ' + c.l.map(function (l) { return '<a href="' + l[0] + '">' + E(l[1]) + '</a>'; }).join(' \u00b7 ') + '</p>';
+        h += '<div class="row noprint">' + btn(opt.print || 'Print this card', 'print') + (S.c < list.length - 1 ? btn(opt.next || 'Next card', 'pick', S.c + 1) : '') + '</div>';
+      } else if (opt.start) h += '<p class="given36">' + E(opt.start) + '</p>';
+      if (opt.gone) h += '<p class="small muted">' + E(opt.gone) + '</p>';
+      box.innerHTML = h; if (f) focusTo(box, '[data-case]');
+    }
+    wire(box, function (a, n) { if (a === 'pick') { S.c = +n; draw(1); } else if (a === 'print') printEl($(SH)); });
+    draw();
+  }
+
+  /* ================= words that are easily confused ================= */
+  function terms(id, T) {
+    var box = boxOf(id); if (!box || !T) return;
+    box.innerHTML = '<div class="f37"><div><label for="tmQ">Find a word</label><input type="search" id="tmQ" autocomplete="off"></div></div><p class="small muted" id="tmN" aria-live="polite"></p><dl class="terms" id="tmOut"></dl>';
+    function list(q) {
+      var w = q.toLowerCase().split(/\s+/).filter(Boolean), r = T.filter(function (t) { var hay = t.join(' ').toLowerCase(); return w.every(function (x) { return hay.indexOf(x) >= 0; }); });
+      $('tmN').textContent = r.length === T.length ? T.length + ' words.' : 'Showing ' + r.length + ' of ' + T.length + '.';
+      $('tmOut').innerHTML = r.map(function (t) { return '<div><dt>' + E(t[0]) + '</dt><dd>' + E(t[1]) + '</dd><dd class="nt"><b>Not:</b> ' + E(t[2]) + '</dd></div>'; }).join('') || '<div><dd>Nothing found. Try a shorter word.</dd></div>';
+    }
+    $('tmQ').addEventListener('input', function () { list(this.value); }); list('');
+  }
+
+  /* ================= viva questions ================= */
+  function viva(id, V) {
+    var box = boxOf(id); if (!box || !V) return;
+    var S = { g: 0, q: 0, open: false };
+    function draw(f) {
+      var g = V[S.g], q = g[1][S.q], last = S.q >= g[1].length - 1;
+      var h = picker('Areas', V.map(function (x) { return x[0] + ' (' + x[1].length + ')'; }), S.g, 'area', false) + card(tag(g[0] + ': question ' + (S.q + 1) + ' of ' + g[1].length) + '<p class="said" id="vvQ">' + E(q[0]) + '</p>' + (S.open ? '' : gate(id, S.g + '.' + S.q, 'Compare')), false, ' data-case');
+      if (S.open) h += card(yours(id, S.g + '.' + S.q) + tag('Points an examiner might listen for') + ul(q[1]), true, ' data-ans') + '<p class="small muted">You need not have said all of these. You need to have said one that they would not let you leave out, and to have said it first.</p><div class="row">' + (last ? (S.g < V.length - 1 ? btn('The next area', 'area', S.g + 1, 'primary small') : '') : btn('Next question', 'next', null, 'primary small')) + '</div>';
+      box.innerHTML = h; if (f) focusTo(box, f);
+    }
+    wire(box, function (a, n) { if (a === 'area') { S.g = +n; S.q = 0; S.open = false; draw('[data-case]'); } else if (a === 'next') { S.q++; S.open = false; draw('[data-case]'); } else if (a === 'show') { S.open = true; draw('[data-ans]'); } });
+    REDRAW.push(function () { draw(); }); draw();
+  }
+
+  /* ================= three consultants, one child ================= */
+  function three(id, T) {
+    var box = boxOf(id); if (!box || !T) return;
+    var S = { c: 0, o: -1 };
+    function draw(f) {
+      var c = T[S.c], h = picker('Children', T.map(function (x) { return x.title; }), S.c, 'pick', true) + card(tag('The child') + '<h3 class="ct">' + E(c.title) + '</h3>' + ps(c.story) + '<p class="q36">' + E(c.ask) + '</p>' + picker('What you would do first', c.opts, S.o, 'say', true) + (S.o < 0 ? '<p class="small muted">Choose before you read on. There is no wrong one here.</p>' : ''), false, ' data-case');
+      if (S.o >= 0) {
+        h += '<div class="g36" data-ans>' + c.views.map(function (v) { return card('<h3 class="ct">' + E(v[0]) + (v[1] === S.o ? ' <span class="mtag s-here">with you</span>' : '') + '</h3><p class="tag36">' + E(c.opts[v[1]]) + '</p>' + said(v[2]) + '<p class="small"><b>Would think again:</b> ' + E(v[3]) + '</p>'); }).join('') + '</div>';
+        h += card(tag('Where all three agree') + ul(c.agree) + tag('What would settle it') + '<p>' + E(c.settle) + '</p>', true) + '<p class="given36"><b>To keep:</b> when two seniors disagree in front of you, find out whether they saw something different, or would only do something different. Then ask each what would make them change their mind.</p><div class="row">' + (S.c < T.length - 1 ? btn('Next child', 'pick', S.c + 1) : '') + '</div>' + tail(id, true);
+      }
+      box.innerHTML = h; if (f) focusTo(box, f);
+    }
+    wire(box, function (a, n) { if (a === 'pick') { S.c = +n; S.o = -1; draw('[data-case]'); } else if (a === 'say') { S.o = +n; draw('[data-ans]'); } });
+    draw();
+  }
+
+  /* ================= ten minutes a day: a fixed path, one part at a time. It notes what has been opened, never how well ================= */
+  function paths(id, P, mini) {
+    var box = boxOf(id, mini); if (!box || !P) return;
+    if (mini && D.heldC('pathsBox')) { box.innerHTML = ''; return; }
+    P = P.map(function (p) { return { k: p.k, t: p.t, how: p.how, items: p.items.filter(function (i) { return !i[3] || !D.heldC(i[3]); }) }; }).filter(function (p) { return p.items.length; });
+    function get() { var v = D.store.get('path', {}) || {}; return { k: v.k || '', done: v.done || {} }; }
+    function cur(v) { return P.filter(function (p) { return p.k === v.k; })[0]; }
+    function draw(f) {
+      var v = get(), p = cur(v), h = '';
+      if (!p || !mini) h += (mini ? '<p class="small">How long do you have for child psychiatry?</p>' : '<p class="q36">How long do you have?</p>') + picker('Path', P.map(function (x) { return x.t; }), p ? P.indexOf(p) : -1, 'path', false);
+      if (p) {
+        var left = p.items.filter(function (i) { return !v.done[i[4]]; }), n = p.items.length - left.length, nx = left[0];
+        if (nx) h += '<div class="todayc" data-case><p class="tag36">' + E(p.t) + ': part ' + (n + 1) + ' of ' + p.items.length + '</p><p class="tdt"><a href="' + nx[0] + '">' + E(nx[1]) + '</a></p><p>' + E(nx[2]) + '</p><div class="row"><a class="btnl" href="' + nx[0] + '">Open it</a>' + btn('Done. Show the next one', 'done', nx[4]) + '</div></div>';
+        else h += '<div class="todayc" data-case><p class="tdt">You have been through all ' + p.items.length + ' parts.</p><p>That means that you have opened them. It says nothing about how well. Take the one that was hardest to a teacher.</p></div>';
+        if (mini) h += '<p class="small"><a href="train.html#paths">See the whole path, or choose another</a></p>';
+        else h += '<p class="small muted">' + E(p.how) + ' Go at your own pace: nothing here counts days.</p><ol class="plist">' + p.items.map(function (i) { var d = !!v.done[i[4]]; return '<li' + (d ? ' class="dn"' : '') + '><label><input type="checkbox" data-pd="' + i[4] + '"' + (d ? ' checked' : '') + '><span class="vh">Done: ' + E(i[1]) + '</span></label><span><a href="' + i[0] + '">' + E(i[1]) + '</a><span class="pw">' + E(i[2]) + '</span></span></li>'; }).join('') + '</ol><div class="row noprint">' + btn('Clear the ticks', 'clear') + '</div>';
+      } else if (!mini) h += '<p class="given36">Choose a length. You will get one part at a time, each about ten minutes.</p>';
+      box.innerHTML = h; if (f) focusTo(box, '[data-case]');
+    }
+    wire(box, function (a, n) {
+      var v = get();
+      if (a === 'path') { v.k = P[+n].k; D.store.set('path', v); draw(1); }
+      else if (a === 'done') { v.done[n] = 1; D.store.set('path', v); draw(1); }
+      else if (a === 'clear') { var p = cur(v); p.items.forEach(function (i) { delete v.done[i[4]]; }); D.store.set('path', v); draw(1); }
+    });
+    box.addEventListener('change', function (e) { var k = e.target.getAttribute && e.target.getAttribute('data-pd'); if (!k) return; var v = get(); if (e.target.checked) v.done[k] = 1; else delete v.done[k]; D.store.set('path', v); draw(); var a = box.querySelector('[data-pd="' + k + '"]'); if (a) a.focus(); });
+    draw();
+  }
+
   /* ================= "I am stuck": help in five steps, beside every exercise ================= */
   function stuckAll() {
     var T = X.stuck || {}, L = X.stuckSteps || [];
@@ -617,18 +747,18 @@
       var box = $(id); if (!box || D.heldC(id)) return;
       var t = T[id], n = 0, d = document.createElement('div'); d.className = 'x36 x37 xc stuck37 noprint'; d.setAttribute('data-stuck', id);
       function draw(move) {
-        var h = '<div class="row"><button type="button" class="small" data-sk="more" aria-expanded="' + (n > 0 ? 'true' : 'false') + '"' + (n >= 5 ? ' disabled' : '') + '>' + (n === 0 ? 'I am stuck' : n >= 5 ? 'That is all the help here' : 'More help: ' + L[n].toLowerCase()) + '</button>' + (n > 0 ? '<button type="button" class="small" data-sk="hide">Hide the help</button>' : '') + '</div><div class="skout" aria-live="polite">';
+        var h = '<div class="row"><button type="button" class="small" data-sk="more" aria-expanded="' + (n > 0 ? 'true' : 'false') + '"' + (n >= 5 ? ' disabled' : '') + '>' + (n === 0 ? 'I am stuck' : n >= 5 ? 'That is all the help here' : 'More help: ' + L[n].toLowerCase()) + '</button>' + (n > 0 ? '<button type="button" class="small" data-sk="hide">Hide the help</button>' : '') + '<button type="button" class="small quietb" data-sk="differ">I would answer differently</button></div><div class="skout" aria-live="polite">';
         for (var i = 0; i < n; i++) h += '<p class="part36"' + (i === n - 1 ? ' data-new tabindex="-1"' : '') + '><span>' + E(L[i]) + '</span>' + (i < 4 ? E(t[i]) : '<a href="' + t[4][0] + '">' + E(t[4][1]) + '</a>') + '</p>';
         d.innerHTML = h + '</div>';
         if (move) { var e = d.querySelector(n > 0 ? '[data-new]' : '[data-sk="more"]'); if (e) e.focus(); }
       }
-      d.addEventListener('click', function (e) { var b = e.target.closest('[data-sk]'); if (!b) return; if (b.getAttribute('data-sk') === 'more') n = Math.min(n + 1, 5); else n = 0; draw(true); });
+      d.addEventListener('click', function (e) { var b = e.target.closest('[data-sk]'); if (!b) return; var k = b.getAttribute('data-sk'); if (k === 'differ') { differ(id); return; } if (k === 'more') n = Math.min(n + 1, 5); else n = 0; draw(true); });
       draw(false); box.parentNode.insertBefore(d, box.nextSibling);
     });
   }
 
   /* ================= "What have I missed?": eleven areas to look back over, after a case ================= */
-  var MISSED_ON = ['firstBox', 'medmapBox', 'scoreBox', 'abcBox', 'differenceBox', 'voicesBox', 'secondBox', 'detectiveBox', 'invisibleBox', 'growBox', 'archiveBox', 'quietBox', 'twoBox', 'lensesBox', 'opinionBox', 'prevdxBox', 'calibBox', 'mindBox', 'turningBox', 'clockBox', 'strengthsBox', 'agendaBox', 'mdtBox'];
+  var MISSED_ON = ['earlyBox', 'missingBox', 'longcaseBox', 'firstBox', 'medmapBox', 'scoreBox', 'abcBox', 'differenceBox', 'voicesBox', 'secondBox', 'detectiveBox', 'invisibleBox', 'growBox', 'archiveBox', 'quietBox', 'twoBox', 'lensesBox', 'opinionBox', 'prevdxBox', 'calibBox', 'mindBox', 'turningBox', 'clockBox', 'strengthsBox', 'agendaBox', 'mdtBox'];
   function missedAll() {
     var M = X.missed; if (!M) return;
     MISSED_ON.forEach(function (id) {
@@ -694,26 +824,30 @@
   var REP = { pick: 'Moments', q: 'What do you say?', next: 'Next moment', after: 'Try the others too. Then say your own version aloud, as you would to a child of that age.' };
   var MEET = { pick: 'The meeting, in four moments', q: 'What do you say?', next: 'The next moment', after: 'Try the others too. Then say your own version aloud.' };
   var FUT = { pick: 'Questions about the future', q: 'What do you say?', next: 'Next question', after: 'Try the others too. Then say your own version aloud, in the language you would use.' };
-  home('meBox'); timeBox('timeBox', X.time);
+  paths('pathHome', X.paths, true); home('meBox'); timeBox('timeBox', X.time);
   /* clinical practice */
-  companion('beforeBox', X.companion); consult('invisibleBox', X.invisible); words('wordsBox', X.reword); sort('todayBox', X.today, { pick: 'Visits' }); leap('handoverBox', X.handover); reveal('secondBox', X.second, 'Return visits'); debrief('debriefBox', X.debrief); reveal('repeatBox', X.repeat, 'Kinds of moment', { clinical: false, next: 'Another kind of moment' });
+  companion('beforeBox', X.companion); consult('invisibleBox', X.invisible); words('wordsBox', X.reword); sort('todayBox', X.today, { pick: 'Visits' }); leap('handoverBox', X.handover); reveal('secondBox', X.second, 'Return visits'); debrief('debriefBox', X.debrief); reveal('repeatBox', X.repeat, 'Kinds of moment', { clinical: false, next: 'Another kind of moment' }); branch('roomwBox', X.roomw, { pick: 'Moments', moment: 'What is happening', q: 'What do you do?', reply: 'What you do', next: 'Next moment', after: 'Try the others too. Then act it out with a colleague, and change places.' });
   /* the developing child */
-  sort('observeBox', X.observe); describe('describeBox', X.describe); reveal('clockBox', X.clock, 'Children', { next: 'Next child' }); sort('contextBox', X.context, { pick: 'Children' }); matrix('agesBox', X.matrix); reveal('turningBox', X.turning, 'Children', { next: 'Next child' }); timeline('growBox', X.grow); reveal('archiveBox', X.archive, 'Children', { next: 'Next child' });
+  sort('observeBox', X.observe); describe('describeBox', X.describe); reveal('clockBox', X.clock, 'Children', { next: 'Next child' }); sort('contextBox', X.context, { pick: 'Children' }); matrix('agesBox', X.matrix); reveal('turningBox', X.turning, 'Children', { next: 'Next child' }); timeline('growBox', X.grow); reveal('earlyBox', X.early, 'Small children', { next: 'Next child' }); reveal('archiveBox', X.archive, 'Children', { next: 'Next child' });
   /* clinical reasoning */
   reveal('voicesBox', X.voices, 'Children'); reveal('detectiveBox', X.detective, 'Referrals'); quiet('quietBox', X.quiet); sort('assumeBox', X.assume, { pick: 'Referrals' }); sort('negativeBox', X.negative, { pick: 'Notes' }); sort('fourpsBox', X.fourps, { pick: 'Children' }); words('questionBox', X.question, X.questionOpt); reveal('scoreBox', X.score, 'Children'); branch('changeBox', X.change, CHG);
-  reveal('lensesBox', X.lenses, 'Presentations'); reveal('twoBox', X.two, 'Cases'); calib('calibBox', X.calib); reveal('prevdxBox', X.prevdx, 'Children', { next: 'Next child' }); reveal('opinionBox', X.opinion, 'Files');
+  reveal('lensesBox', X.lenses, 'Presentations'); reveal('twoBox', X.two, 'Cases'); calib('calibBox', X.calib); reveal('prevdxBox', X.prevdx, 'Children', { next: 'Next child' }); reveal('opinionBox', X.opinion, 'Files'); sort('testdayBox', X.testday, X.testdayOpt); three('threeBox', X.three); reveal('wrongsBox', X.wrongs, 'What went wrong', { clinical: false });
   /* therapeutics */
   reveal('strengthsBox', X.strengths, 'Children', { next: 'Next child' }); reveal('agendaBox', X.agenda, 'Children', { next: 'Next child' }); burden('burdenBox', X.burden); week('weekBox', X.week); words('goalsBox', X.goals, X.goalsOpt); reveal('abcBox', X.abc, 'Children'); reveal('differenceBox', X.difference, 'Children'); branch('openingsBox', X.openings, { pick: 'Openings', q: 'What do you say?', next: 'Next opening', after: 'Try the others too. Then say your own version aloud, in the language you would use.' }); reveal('uncertainBox', X.uncertain, 'Situations', { clinical: false, next: 'Next situation' }); reveal('understoodBox', X.understood, 'Explanations', { clinical: false, next: 'Next explanation' });
   branch('disagreeBox', X.disagree); branch('repairBox', X.repair, REP); branch('meetingBox', X.meeting, MEET); reveal('carerBox', X.carer, 'Caregivers', { clinical: false, next: 'Next caregiver' }); reveal('mdtBox', X.mdt, 'Meetings');
   /* beyond the clinic */
-  school('schoolBox', X.school); branch('futureBox', X.future, FUT);
+  school('schoolBox', X.school); branch('futureBox', X.future, FUT); reveal('missingBox', X.missing, 'Children', { next: 'Next child' });
   words('referralBox', X.referral, X.referralOpt); branch('bedsideBox', X.bedside, { pick: 'Moments on the ward', q: 'What do you say or do?', next: 'Next moment', after: 'Try the others too. Then say your own version aloud, as you would on your own ward.' }); sort('wardBox', X.ward, { pick: 'Rounds' });
   /* academic training */
   sort('keepsBox', X.keeps, { pick: 'Sets' }); reveal('firstBox', X.first, 'Cases'); words('failedBox', X.failed, X.failedOpt); words('blameBox', X.blame, X.blameOpt); reveal('medmapBox', X.medmap, 'Cases'); ladder('twelveBox', X.twelve, 'twelve', X.twelveOpt);
+  paths('pathsBox', X.paths); reveal('postingBox', X.posting, '', { keep: 'posting' }); words('presentBox', X.present, X.presentOpt); reveal('longcaseBox', X.longcase, 'Practice cases'); viva('vivaBox', X.viva); sort('aloneBox', X.alone, X.aloneOpt);
   planner('planBox'); nounit('nounitBox'); ladder('ladderBox'); ladder('casemixBox', X.casemix, 'casemix', X.casemixOpt); journal('journalBox', X.journal);
   /* supervision and professional development */
   mind('mindBox', X.mind); reveal('hiddenBox', X.hidden, 'Moments', { clinical: false, next: 'Next moment' }); reveal('blindBox', X.blind, 'Residents', { clinical: false, next: 'The other resident' }); deck('becomingBox', X.becoming); words('feedbackBox', X.feedback, X.feedbackOpt); branch('boundsBox', X.bounds, { pick: 'Moments', q: 'What do you do?', reply: 'What you do', happens: 'What follows', next: 'Next moment', after: 'Try the others too. Then find out what your own hospital\'s rule is.' }); reveal('reviewBox', X.review, 'Reviews', { clinical: false });
+  folder('cardstBox', X.cardst, { pick: 'Teaching cards', grid: true, next: 'Next card', uses: 'To go further:' }); folder('classesBox', X.classes, { pick: 'Classes', print: 'Print this class', next: 'Next class', uses: 'Uses:' }); folder('scenesBox', X.scenes, { pick: 'Scenes', print: 'Print this scene', next: 'Next scene', uses: 'Goes with:' });
   room('roomBox'); audit('auditBox'); watch('watchBox');
+  /* reference */
+  folder('commonBox', X.common, X.commonOpt); terms('termsBox', X.terms);
   cmap('mapBox', X.mapd);
   stuckAll(); missedAll();
 })();

@@ -12,9 +12,9 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="config.js?v=0.4"></script>
+<script src="config.js?v=0.5"></script>
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwc.device')?L:S,u=JSON.parse(s.getItem('dwwc.ui')||S.getItem('dwwc.ui')||'{}'),h=document.documentElement;var k=typeof u.skin==='string'?u.skin:((window.DWW_CONFIG||{}).skin||'');if(/^(terra|navy|plum)$/.test(k))h.setAttribute('data-skin',k);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.4">
+<link rel="stylesheet" href="styles.css?v=0.5">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -51,7 +51,7 @@ ul.plain li:first-child{border-top:0}
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls<span class="edition" title="Child and Adolescent Psychiatry Edition">CAP Edition</span></a>
-<nav class="nav" aria-label="Sections"><a href="practice.html">Practice</a><a href="develop.html">The child</a><a href="reason.html">Reasoning</a><a href="treat.html">Therapeutics</a><a href="beyond.html" aria-current="page">Beyond the clinic</a><a href="train.html">Training</a><a href="super.html">Supervision</a><a href="advanced.html">Advanced</a><a href="map.html">Map</a><a href="about.html">About</a></nav>
+<nav class="nav" aria-label="Sections"><a href="practice.html">Practice</a><a href="develop.html">The child</a><a href="reason.html">Reasoning</a><a href="treat.html">Therapeutics</a><a href="beyond.html" aria-current="page">Beyond the clinic</a><a href="train.html">Training</a><a href="super.html">Supervision</a><a href="advanced.html">Advanced</a><a href="refer.html">Reference</a><a href="map.html">Map</a><a href="about.html">About</a></nav>
 </div></header>
 <main class="wrap">
 <div class="pagehead">
@@ -61,13 +61,22 @@ ul.plain li:first-child{border-top:0}
 <p class="lead">Schools, the paediatric ward, services near the family, and the years after childhood. Law, disability certification, safeguarding, and emergencies on a medical ward are not here yet.</p>
 </div>
 <div class="note safety" role="note"><p><b>If a real child may be at risk of harm, stop.</b> Follow your hospital's child protection and emergency procedures and tell your consultant now. Nothing on this site replaces them, and no exercise here should delay you.</p></div>
-<nav class="tabs" id="tabs" aria-label="Beyond the clinic sections"><a href="#school">The school in the consultation room</a><a href="#future">The future conversation</a><a href="#writing">Three short documents</a><a href="#referral">The ward referral</a><a href="#bedside">At the bedside</a><a href="#ward">Ill, and in hospital</a><a href="#cnote">A note the ward can act on</a><a href="#kit">A box for any clinic</a><a href="#service">Design a service</a><a href="#law">Law and safeguarding</a></nav>
+<nav class="tabs" id="tabs" aria-label="Beyond the clinic sections"><a href="#school">The school in the consultation room</a><a href="#missing">Children who are rarely in the book</a><a href="#future">The future conversation</a><a href="#writing">Three short documents</a><a href="#referral">The ward referral</a><a href="#bedside">At the bedside</a><a href="#ward">Ill, and in hospital</a><a href="#cnote">A note the ward can act on</a><a href="#kit">A box for any clinic</a><a href="#service">Design a service</a><a href="#law">Law and safeguarding</a></nav>
 
 <section id="school">
 <h2>The school in the consultation room</h2>
 <p class="lead2">Write your recommendations for one child. Then hear from the teacher who has to carry them out, in eight different schools.</p>
 <p class="fict" data-label="schoolBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="schoolBox" data-box></div>
+<p class="read37" data-read="school"><b>One reading.</b> <a href="https://doi.org/10.3310/hta19450" target="_blank" rel="noopener">Richardson and colleagues. Non-pharmacological interventions for attention-deficit/hyperactivity disorder (ADHD) delivered in school settings: systematic reviews of quantitative and qualitative research. Health Technol Assess, 2015.</a> What has been tried in schools for ADHD. <span class="muted">(Only the abstract was read.)</span></p>
+</section>
+
+<section id="missing" hidden>
+<h2>Children who are rarely in the book</h2>
+<p class="lead2">In an institution, on the move, hit at school, looking after everyone, and far from home. Five children, and what each needs before a diagnosis.</p>
+<p class="fict" data-label="missingBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
+<div id="missingBox" data-box></div>
+<p class="read37" data-read="missing"><b>One reading.</b> <a href="https://doi.org/10.4103/indianjpsychiatry.indianjpsychiatry_153_23" target="_blank" rel="noopener">Srinivasan and colleagues. Do past and present adverse experiences impact the mental health of children? A study among children in the Juvenile Justice System in India. Indian J Psychiatry, 2023.</a> 278 children in seven Indian child care institutions. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
 <section id="future" hidden>
@@ -75,6 +84,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">Four questions about adulthood that parents and adolescents ask. Three ways to answer each, and what follows.</p>
 <p class="fict" data-label="futureBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="futureBox" data-box></div>
+<p class="read37" data-read="future"><b>One reading.</b> <a href="https://doi.org/10.1192/bjp.bp.109.075135" target="_blank" rel="noopener">Singh and colleagues. Process, outcome and experience of transition from child to adult mental healthcare: multiperspective study. Br J Psychiatry, 2010.</a> What happened to young people who moved to adult services. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
 <section id="writing" hidden>
@@ -84,6 +94,7 @@ ul.plain li:first-child{border-top:0}
 <div data-hold="writingSec">
 <div class="x36"><div class="g36"><div class="card36"><h3>Asking a school what it sees</h3><p>Five questions that get a useful answer:</p><ul><li>What does he do in the first ten minutes of a written task?</li><li>Which period is hardest for him, and which is easiest?</li><li>What happens just before the difficult moments?</li><li>What have you tried that helped, even a little?</li><li>How is he with other children at break?</li></ul><p class="small muted">Ask with the family's permission, and through them where you can. Thank the teacher: she has forty others.</p></div><div class="card36"><h3>A reply the referrer can use</h3><p>Five lines:</p><ul><li>The question you were asked, in their words.</li><li>What you found, in two sentences.</li><li>What you think, and how sure you are.</li><li>What you will do, and by when.</li><li>What you would like them to do, and when to send the child back sooner.</li></ul><p class="small muted">No abbreviation they would have to look up. Then check that it reached them.</p></div><div class="card36"><h3>A note the next doctor can use</h3><p>At the end of every note:</p><ul><li>Where things stand, in one line.</li><li>The plan, and the reason for it.</li><li>What the family has been told.</li><li>What you were unsure about.</li><li>When they are due, and what to check first.</li></ul><p class="small muted">Written so that the family does not have to begin their story again.</p></div></div></div><p class="given36">A letter that certifies anything is your consultant's to sign. What may be shared, and with whose permission, follows your hospital's rules.</p>
 </div>
+<p class="read37" data-read="writing"><b>One reading.</b> <a href="https://doi.org/10.1046/j.1525-1497.2000.91119.x" target="_blank" rel="noopener">Gandhi and colleagues. Communication breakdown in the outpatient referral process. J Gen Intern Med, 2000.</a> Where letters between doctors fail. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
 <section id="referral" hidden>
@@ -91,6 +102,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">Six referrals from a paediatric ward. Each names the ward's difficulty. Decide what to find out before you go, and turn each into a question you could answer.</p>
 <p class="fict" data-label="referralBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="referralBox" data-box></div>
+<p class="read37" data-read="referral"><b>One reading.</b> <a href="https://pubmed.ncbi.nlm.nih.gov/6615097/" target="_blank" rel="noopener">Goldman and colleagues. Ten commandments for effective consultations. Arch Intern Med, 1983.</a> Ten commandments for a consultation. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
 <section id="bedside" hidden>
@@ -105,6 +117,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">One line about each of nine children on a paediatric ward. Decide which are expected and worth helping, which need a proper assessment, and which someone must hear about today.</p>
 <p class="fict" data-label="wardBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="wardBox" data-box></div>
+<p class="read37" data-read="ward"><b>One reading.</b> <a href="https://doi.org/10.1093/jpepsy/jsr042" target="_blank" rel="noopener">Pinquart and Shen. Behavior problems in children and adolescents with chronic physical illness: a meta-analysis. J Pediatr Psychol, 2011.</a> Emotional and behavioural difficulty in children with a long illness. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
 <section id="cnote" hidden>
@@ -114,6 +127,7 @@ ul.plain li:first-child{border-top:0}
 <div data-hold="cnoteSec">
 <div class="x36 x37 xc" id="cnSheet"><div class="card36 b36"><p class="tag36">Six lines, in this order</p><ol><li><b>The question.</b> As it was asked, and as you now understand it.</li><li><b>What you saw and heard yourself,</b> and from whom: the child, a parent, the nurse on duty.</li><li><b>What you think is going on,</b> in words the ward uses. None of our abbreviations.</li><li><b>What to do today, and who does it:</b> the nurses, the paediatric resident, the family, you.</li><li><b>What to watch for,</b> and whom to call if it happens, with a number.</li><li><b>When you will come back,</b> and who will come.</li></ol></div><div class="x36"><div class="g36"><div class="card36"><h3>Before you write</h3><ul><li>Speak to the resident or the nurse in charge first. A note that nobody was told about is read late.</li><li>Ask what the ward can actually do tonight. Advice that needs staff who are not there will not happen.</li></ul></div><div class="card36"><h3>Not on your own word</h3><ul><li>Any medicine, its dose and its monitoring.</li><li>Whether a child is safe to go home.</li><li>Any transfer between departments.</li></ul><p class="small muted">These are your consultant's to decide and to sign.</p></div><div class="card36"><h3>When you come back</h3><ul><li>Was the advice possible? Was it done? Did it help?</li><li>If it was not done, ask why before you repeat it: disagreement, workload, or advice that did not fit the ward.</li></ul></div></div></div></div><div class="row noprint"><button type="button" class="small" data-print="cnSheet">Print the sheet</button></div>
 </div>
+<p class="read37" data-read="cnote"><b>One reading.</b> <a href="https://doi.org/10.1001/archinte.167.3.271" target="_blank" rel="noopener">Salerno and colleagues. Principles of effective consultation: an update for the 21st-century consultant. Arch Intern Med, 2007.</a> What referring doctors want from a consultant. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
 <section id="kit" hidden>
@@ -132,6 +146,7 @@ ul.plain li:first-child{border-top:0}
 <div data-hold="serviceSec">
 <div class="x36 x37 xc" id="svSheet"><div class="card36 b36"><p class="tag36">The assignment</p><p>You have been appointed to start a child psychiatry service in a district hospital. You have one psychiatrist (you), a psychologist two days a week, a staff nurse, and a paediatric department next door. There is no occupational therapist, speech therapist or special educator on the staff. The district has 1,400 schools.</p><p class="small muted">Write a plan of two pages under these eight headings. Bring it to your teacher. There is no model answer here, because there is not one.</p></div><div class="card36"><h3 class="ct">1. Who will come, and how</h3><ul><li>Who refers to you: paediatricians, schools, anganwadi workers, the district early intervention centre, families themselves?</li><li>What will you ask referrers to send with the child?</li><li>Whom will you see first when the list is long, and who decides?</li></ul><p class="given36"><b>A trap:</b> A clinic that takes every referral fills in a month with children who could have been helped nearer home.</p></div><div class="card36"><h3 class="ct">2. The clinic</h3><ul><li>How long is a first visit? A review?</li><li>Where does the child wait, and is there anything in that room for a child?</li><li>Is there a place to see an adolescent alone?</li></ul><p class="given36"><b>A trap:</b> Copying the adult outpatient timetable.</p></div><div class="card36"><h3 class="ct">3. Working with others</h3><ul><li>Which skills can you borrow from paediatrics, the district early intervention centre, special schools and non-governmental organisations?</li><li>What will the psychologist do in two days that nobody else can?</li></ul><p class="given36"><b>A trap:</b> Writing referrals to services that do not exist within fifty kilometres.</p></div><div class="card36"><h3 class="ct">4. Training</h3><ul><li>Who needs to learn what: nurses, paediatric residents, school teachers, health workers?</li><li>What is the one thing each group should be able to do after a morning with you?</li></ul><p class="given36"><b>A trap:</b> Lectures on diagnosis to people who needed to know when to refer.</p></div><div class="card36"><h3 class="ct">5. Supervision</h3><ul><li>Who supervises you? Name a person and how often.</li><li>Who do you call about a child you are worried about at 4 pm on a Friday?</li></ul><p class="given36"><b>A trap:</b> Working alone and calling it independence.</p></div><div class="card36"><h3 class="ct">6. What you will count</h3><ul><li>Three things that would tell you the service is helping children, not only seeing them.</li><li>Who cannot reach you? How would you find out?</li></ul><p class="given36"><b>A trap:</b> Counting attendances. The children who never came are not in the register.</p></div><div class="card36"><h3 class="ct">7. Safeguarding</h3><ul><li>Write down your hospital's and your state's actual procedure, with names and telephone numbers, before the first clinic.</li><li>Who in the hospital is responsible? Have you met them?</li></ul><p class="given36"><b>A trap:</b> Assuming you will work it out when it happens. This sheet does not supply the procedure: it must come from the proper source.</p></div><div class="card36"><h3 class="ct">8. Money and people</h3><ul><li>If you could add one post, which, and why that one?</li><li>What will you stop doing in order to make room?</li></ul><p class="given36"><b>A trap:</b> A proposal that lists everything and ranks nothing.</p></div></div><div class="row noprint"><button type="button" class="small" data-print="svSheet">Print the assignment</button></div>
 </div>
+<p class="read37" data-read="service"><b>One reading.</b> <a href="https://doi.org/10.4103/psychiatry.IndianJPsychiatry_217_18" target="_blank" rel="noopener">Hossain and Purohit. Improving child and adolescent mental health in India: Status, services, policies, and way forward. Indian J Psychiatry, 2019.</a> Child mental health services in India. <span class="muted">(Only the PubMed record was seen; it has no abstract.)</span></p>
 </section>
 
 <section id="law" hidden>
@@ -142,16 +157,16 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.4: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.5: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#check">What has been checked</a><br><a href="index.html">Home</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG Edition</a><br><a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/" target="_blank" rel="noopener">The Faculty Edition</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="core.js?v=0.4"></script>
-<script src="cindex.js?v=0.4"></script>
-<script src="shell.js?v=0.4"></script>
-<script src="cdata1.js?v=0.4"></script>
-<script src="cdata7.js?v=0.4"></script>
-<script src="cap.js?v=0.4"></script>
+<script src="core.js?v=0.5"></script>
+<script src="cindex.js?v=0.5"></script>
+<script src="shell.js?v=0.5"></script>
+<script src="cdata1.js?v=0.5"></script>
+<script src="cdata7.js?v=0.5"></script>
+<script src="cap.js?v=0.5"></script>
 </body>
 </html>

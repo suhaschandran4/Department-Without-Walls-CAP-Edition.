@@ -9,7 +9,10 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
   var HOLD = '<div class="note" data-heldc="1"><p><b>Held back.</b> This part has not yet been checked by a teacher, and this copy of the toolkit holds it back until one has. <a href="about.html#check">What that means</a></p></div>';
-  D.heldC = function (id) { return !!CFG.withhold && !REV[id]; };
+  /* a part is held back when it is named under hold, when only the first list is being shown and it is not on it, or when withhold is on and nobody has checked it */
+  var HOLDL = CFG.hold || [], ONLY = CFG.onlyFirst ? (CFG.first || []) : null;
+  D.outC = function (id) { return HOLDL.indexOf(id) >= 0 || !!(ONLY && ONLY.indexOf(id) < 0); };
+  D.heldC = function (id) { return D.outC(id) || (!!CFG.withhold && !REV[id]); };
   D.holdNote = HOLD;
 
   /* ---------- what a page says about keeping your work follows this device ---------- */
@@ -62,8 +65,12 @@
   $$('[data-with]').forEach(function (d) { if (D.heldC(d.getAttribute('data-with'))) d.hidden = true; });
   (function () { var nav = document.querySelector('.top .nav'), cur = nav && nav.querySelector('a[aria-current]'); if (cur && nav.scrollWidth > nav.clientWidth + 2) nav.scrollLeft = Math.max(0, cur.offsetLeft - nav.offsetLeft - 16); })();   /* on a phone the menu scrolls too: keep this page's link in view */
 
-  /* ---------- tabs ---------- */
+  /* ---------- tabs. A part that is held back by name, or left out of the first release, loses its tab ---------- */
   var tabsNav = document.getElementById('tabs');
+  if (tabsNav) {
+    $$('[data-label]').forEach(function (p) { if (!D.outC(p.getAttribute('data-label'))) return; var sec = p.closest('section[id]'), a = sec && $('#tabs a[href="#' + sec.id + '"]'); if (a) a.hidden = true; });
+    if (!location.hash) { var t0 = $('#tabs a'), t1 = $('#tabs a:not([hidden])'); if (t0 && t0.hidden && t1) try { history.replaceState(null, '', t1.getAttribute('href')); } catch (e) {} }
+  }
   if (tabsNav) D.tabs(tabsNav, function (h) {
     try {
       var a = $('#tabs a[href="#' + h + '"]'), t = a ? a.textContent : '';
@@ -132,6 +139,15 @@
     var again = host.querySelector('[data-skin-set="' + v + '"]'); if (again) again.focus();
   });
   if (D.onDevice) D.onDevice(paintSkin);
+
+  /* ---------- how answers open: after the reader has answered, or at once for a teacher with a room ---------- */
+  function paintDirect() { var u = D.store.get('ui', {}) || {}; $$('[data-direct]').forEach(function (el) { el.innerHTML = '<label class="opt36"><input type="checkbox" data-direct-set' + (u.direct ? ' checked' : '') + '><span>Open answers at once, without asking for mine first. For a teacher running an exercise with a room.</span></label>'; }); }
+  paintDirect(); if (D.onDevice) D.onDevice(paintDirect);
+  document.addEventListener('change', function (e) {
+    if (!e.target.hasAttribute || !e.target.hasAttribute('data-direct-set')) return;
+    var u = D.store.get('ui', {}) || {}, h = e.target.closest('[data-direct]'); if (e.target.checked) u.direct = 1; else delete u.direct;
+    D.store.set('ui', u); paintDirect(); if (D.redrawAll) D.redrawAll(); var c = h && h.querySelector('input'); if (c) c.focus();
+  });
 
   /* ---------- a table too wide for its place scrolls inside its frame. The frame must then be reachable from the keyboard ---------- */
   var wideT = null;

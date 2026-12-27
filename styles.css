@@ -1457,3 +1457,58 @@ table.wk37 td s{color:var(--muted)}
 table.t36 caption{caption-side:top;text-align:left;font-weight:650;padding:0 0 6px}
 .wrap36[data-wide]:focus{outline:none}
 .wrap36[data-wide]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* ---- 0.5: answer first, then compare ---- */
+.commit{margin:6px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);max-width:70ch}
+.commit label{display:block;font-weight:650;margin:0 0 4px}
+.commit textarea{width:100%;box-sizing:border-box;min-height:58px;background:var(--panel)}
+.commit p{margin:6px 0 8px}
+.commit.nudge p{color:var(--ink);font-weight:600}
+.yours{margin:0 0 10px;padding:0 0 10px;border-bottom:1px dashed var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+.yours span{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.uses{margin:12px 0 0;font-size:15px}
+.uses a{display:inline-block;padding:5px 0}
+.factl{border-left:4px solid var(--gold);padding:2px 0 2px 12px;margin:8px 0 12px;max-width:70ch}
+.read37{font-size:14.5px;margin:22px 0 0;padding:12px 0 0;border-top:1px solid var(--line);max-width:78ch}
+.x36 .read37{border-top:0;padding-top:4px;margin-top:10px}
+.read37 a{overflow-wrap:anywhere}
+.fict b{font-weight:700}
+.stuck37 .quietb{margin-left:auto}
+@media(max-width:520px){.stuck37 .quietb{margin-left:0}}
+/* ---- words that are easily confused ---- */
+dl.terms{margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:0 28px}
+dl.terms>div{border-top:1px solid var(--line);padding:10px 0}
+dl.terms dt{font-weight:700}
+dl.terms dd{margin:2px 0 0}
+dl.terms dd.nt{color:var(--muted);font-size:15px}
+/* ---- ten minutes a day ---- */
+.todayc{border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:14px;background:var(--panel);color:var(--ink);padding:14px 16px;margin:10px 0 8px}
+.todayc:focus{outline:none}.todayc:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.todayc .tdt{font-size:22px;font-weight:600;line-height:1.2;margin:2px 0 4px}
+html[data-skin] .todayc .tdt{font-family:Fraunces,Georgia,"Times New Roman",serif}
+.todayc p{margin:0 0 8px}
+a.btnl{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:9px;background:var(--accent);color:var(--accentInk);font-weight:650;text-decoration:none}
+ol.plist{list-style:none;padding:0;margin:8px 0 12px}
+ol.plist li{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;border-top:1px solid var(--line);padding:4px 0}
+ol.plist label{display:flex;align-items:center;justify-content:center;min-height:44px;margin:0}
+ol.plist input{width:24px;height:24px}
+ol.plist .pw{display:block;color:var(--muted);font-size:14.5px}
+ol.plist li.dn a{color:var(--muted)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.now .homepath{background:var(--panel);color:var(--ink);border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.now .homepath .todayc{margin:0 0 6px;border:0;border-left:6px solid var(--gold);border-radius:0;padding:2px 0 2px 14px}
+.now .homepath>p:first-child{margin-top:0}
+.now .homepath .list37{margin-bottom:2px}
+.now .homepath .tdt a{color:var(--ink);text-underline-offset:4px}
+.now .homepath a.btnl{color:var(--accentInk)}
+.now .homepath .row{margin-bottom:2px}
+@media(max-width:760px){html[data-skin] .brand .edition{margin-right:10px}}
+/* the cards on the Reference page: two columns where there is room */
+.twoc{columns:2 400px;column-gap:14px}
+.twoc>.card36{break-inside:avoid;margin:0 0 12px}
+.now .homepath p.small a{color:var(--plan2)}
+.now .orstart{color:#fff;font-size:15px;font-weight:650;margin:16px 0 6px}
+[data-hold]>h3.ct,main section>h3.ct{margin:26px 0 8px}
+[data-hold]>.row+.x36,[data-hold]>.x36+.x36{margin-top:16px}
+#miSheet th[scope=row]{white-space:nowrap}
+#dyBeh td,#dyFit td{height:34px}
+@media print{.commit,.stuck37{display:none!important}.read37{border:0}#dySleep tbody tr{height:15mm}#dyBeh tbody tr{height:21mm}#dyFit tbody tr{height:26mm}#phSheet tbody tr{height:14mm}#dySleep .wrap36,#dyBeh .wrap36,#dyFit .wrap36,#phSheet .wrap36{overflow:visible}}

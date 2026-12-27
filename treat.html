@@ -12,9 +12,9 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="config.js?v=0.4"></script>
+<script src="config.js?v=0.5"></script>
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwc.device')?L:S,u=JSON.parse(s.getItem('dwwc.ui')||S.getItem('dwwc.ui')||'{}'),h=document.documentElement;var k=typeof u.skin==='string'?u.skin:((window.DWW_CONFIG||{}).skin||'');if(/^(terra|navy|plum)$/.test(k))h.setAttribute('data-skin',k);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.4">
+<link rel="stylesheet" href="styles.css?v=0.5">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -51,7 +51,7 @@ ul.plain li:first-child{border-top:0}
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls<span class="edition" title="Child and Adolescent Psychiatry Edition">CAP Edition</span></a>
-<nav class="nav" aria-label="Sections"><a href="practice.html">Practice</a><a href="develop.html">The child</a><a href="reason.html">Reasoning</a><a href="treat.html" aria-current="page">Therapeutics</a><a href="beyond.html">Beyond the clinic</a><a href="train.html">Training</a><a href="super.html">Supervision</a><a href="advanced.html">Advanced</a><a href="map.html">Map</a><a href="about.html">About</a></nav>
+<nav class="nav" aria-label="Sections"><a href="practice.html">Practice</a><a href="develop.html">The child</a><a href="reason.html">Reasoning</a><a href="treat.html" aria-current="page">Therapeutics</a><a href="beyond.html">Beyond the clinic</a><a href="train.html">Training</a><a href="super.html">Supervision</a><a href="advanced.html">Advanced</a><a href="refer.html">Reference</a><a href="map.html">Map</a><a href="about.html">About</a></nav>
 </div></header>
 <main class="wrap">
 <div class="pagehead">
@@ -68,6 +68,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">A referral written entirely in deficits. Find what the child can do, what the child loves and who is on the child's side, and build the plan from that.</p>
 <p class="fict" data-label="strengthsBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="strengthsBox" data-box></div>
+<p class="read37" data-read="strengths"><b>One reading.</b> <a href="https://doi.org/10.1037/a0028983" target="_blank" rel="noopener">Bird and colleagues. Assessing the strengths of mental health consumers: a systematic review. Psychol Assess, 2012.</a> What "strengths" are, and how they have been measured. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
 <section id="agenda" hidden>
@@ -75,6 +76,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">Everyone has a goal for treatment. Put the child's beside the adults' and see where they meet.</p>
 <p class="fict" data-label="agendaBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="agendaBox" data-box></div>
+<p class="read37" data-read="agenda"><b>One reading.</b> <a href="https://doi.org/10.1037//0022-006x.71.1.62" target="_blank" rel="noopener">Hawley and Weisz. Child, parent, and therapist (dis)agreement on target problems in outpatient therapy: the therapist's dilemma and its implications. J Consult Clin Psychol, 2003.</a> Child, parent and therapist often start with different problems in mind. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
 <section id="burden" hidden>
@@ -82,6 +84,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">Add up what a complete plan asks of one family in a month: journeys, hours and rupees, beside what they have.</p>
 <p class="fict" data-label="burdenBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="burdenBox" data-box></div>
+<p class="read37" data-read="burden"><b>One reading.</b> <a href="https://doi.org/10.1136/bmj.b2803" target="_blank" rel="noopener">May and colleagues. We need minimally disruptive medicine. BMJ, 2009.</a> On medicine that asks less of patients. <span class="muted">(Only the PubMed record was seen; it has no abstract.)</span></p>
 </section>
 
 <section id="week" hidden>
@@ -96,6 +99,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">Three sentences to say aloud when you do not yet know: what is established, what is not, and what happens by when.</p>
 <p class="fict" data-label="uncertainBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="uncertainBox" data-box></div>
+<p class="read37" data-read="uncertain"><b>One reading.</b> <a href="https://doi.org/10.1056/NEJMp1606402" target="_blank" rel="noopener">Simpkin and Schwartzstein. Tolerating Uncertainty - The Next Medical Revolution? N Engl J Med, 2016.</a> On tolerating uncertainty. <span class="muted">(Only the PubMed record was seen; it has no abstract.)</span></p>
 </section>
 
 <section id="understood" hidden>
@@ -103,6 +107,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">What the resident said, and what the parent told her sister that evening. Find where the gap opened, say it again, and check.</p>
 <p class="fict" data-label="understoodBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="understoodBox" data-box></div>
+<p class="read37" data-read="understood"><b>One reading.</b> <a href="https://doi.org/10.1371/journal.pone.0231350" target="_blank" rel="noopener">Talevski and colleagues. Teach-back: A systematic review of implementation and impacts. PLoS One, 2020.</a> Asking people to tell it back. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
 <section id="disagree" hidden>
@@ -110,6 +115,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">Eight sentences parents say. For each, three ways to answer, and what the parent says back. Then say your own version aloud.</p>
 <p class="fict" data-label="disagreeBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="disagreeBox" data-box></div>
+<p class="read37" data-read="disagree"><b>One reading.</b> <a href="https://doi.org/10.1002/cpp.2106" target="_blank" rel="noopener">Cheng and colleagues. What approaches for promoting shared decision-making are used in child mental health? A scoping review. Clin Psychol Psychother, 2017.</a> Ways of deciding together in child mental health. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
 <section id="repair" hidden>
@@ -117,6 +123,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">Four moments when a child felt talked over, laughed at, exposed or shut out. Three ways to respond, and what the child does next.</p>
 <p class="fict" data-label="repairBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="repairBox" data-box></div>
+<p class="read37" data-read="repair"><b>One reading.</b> <a href="https://doi.org/10.1037/pst0000185" target="_blank" rel="noopener">Eubanks and colleagues. Alliance rupture repair: A meta-analysis. Psychotherapy (Chic), 2018.</a> What helps when trust breaks. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
 <section id="meeting" hidden>
@@ -124,6 +131,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">One meeting in four moments: a grandfather, two parents who disagree, an adolescent who wants to leave, and a school that wants a letter.</p>
 <p class="fict" data-label="meetingBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="meetingBox" data-box></div>
+<p class="read37" data-read="meeting"><b>One reading.</b> <a href="https://doi.org/10.1016/j.cpr.2011.02.001" target="_blank" rel="noopener">McLeod. Relation of the alliance with outcomes in youth psychotherapy: a meta-analysis. Clin Psychol Rev, 2011.</a> The bond with the family, and outcome. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
 <section id="carer" hidden>
@@ -131,6 +139,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">How to notice that the person who brings the child is worn out, what you may ask, and where your part ends. It is not a screening tool and nothing is recorded.</p>
 <p class="fict" data-label="carerBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="carerBox" data-box></div>
+<p class="read37" data-read="carer"><b>One reading.</b> <a href="https://doi.org/10.1007/s10803-012-1604-y" target="_blank" rel="noopener">Hayes and Watson. The impact of parenting stress: a meta-analysis of studies comparing the experience of parenting stress in parents of children with and without autism spectrum disorder. J Autism Dev Disord, 2013.</a> Stress in parents of autistic children. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
 <section id="goals" hidden>
@@ -138,20 +147,23 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">Six aims that appear in plans and cannot be checked. Turn each into something a family could see.</p>
 <p class="fict" data-label="goalsBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="goalsBox" data-box></div>
+<p class="read37" data-read="goals"><b>One reading.</b> <a href="https://doi.org/10.1177/1359104515615642" target="_blank" rel="noopener">Jacob and colleagues. Measuring what matters to patients: Using goal content to inform measure choice and development. Clin Child Psychol Psychiatry, 2017.</a> What young people choose as goals, and what questionnaires miss. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
 <section id="abc" hidden>
 <h2>Before, during, after</h2>
-<p class="lead2">A mother's diary of one week. Read what came before each incident and what followed, and see what is left of "for no reason".</p>
+<p class="lead2">Four diaries of one week. Read what came before each incident and what followed, and see what is left of "for no reason".</p>
 <p class="fict" data-label="abcBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="abcBox" data-box></div>
+<p class="read37" data-read="abc"><b>One reading.</b> <a href="https://doi.org/10.1901/jaba.2003.36-147" target="_blank" rel="noopener">Hanley and colleagues. Functional analysis of problem behavior: a review. J Appl Behav Anal, 2003.</a> A review of functional analysis. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
 <section id="difference" hidden>
 <h2>What made the difference?</h2>
-<p class="lead2">A child is much better, and three things changed in the same fortnight. Work out what you can and cannot say.</p>
+<p class="lead2">Three children who are better and one who is worse, each after several things changed at once. Work out what you can and cannot say.</p>
 <p class="fict" data-label="differenceBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="differenceBox" data-box></div>
+<p class="read37" data-read="difference"><b>One reading.</b> <a href="https://doi.org/10.1093/ije/dyh299" target="_blank" rel="noopener">Barnett and colleagues. Regression to the mean: what it is and how to deal with it. Int J Epidemiol, 2005.</a> Why people seen at their worst tend to look better next time. <span class="muted">(Only the abstract was read. A correction to it has been published.)</span></p>
 </section>
 
 <section id="openings" hidden>
@@ -159,27 +171,29 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">Three ways a consultation can begin badly: a four-hour wait, a healer, and an answer from a chatbot. Three ways to reply to each.</p>
 <p class="fict" data-label="openingsBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="openingsBox" data-box></div>
+<p class="read37" data-read="openings"><b>One reading.</b> <a href="https://doi.org/10.1016/j.psychres.2016.04.042" target="_blank" rel="noopener">Kaushik and colleagues. The stigma of mental illness in children and adolescents: A systematic review. Psychiatry Res, 2016.</a> Stigma, and children with a mental illness. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
 <section id="mdt" hidden>
 <h2>When the team disagrees</h2>
-<p class="lead2">For fellows and DM residents. Five people, five priorities, and then four constraints. Chair it into one plan that a family can carry.</p>
+<p class="lead2">For fellows and DM residents. Four meetings, five people in each, and then something gets in the way. Chair it into one plan that a family can carry.</p>
 <p class="fict" data-label="mdtBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="mdtBox" data-box></div>
+<p class="read37" data-read="mdt"><b>One reading.</b> <a href="https://doi.org/10.1186/1478-4491-11-19" target="_blank" rel="noopener">Nancarrow and colleagues. Ten principles of good interdisciplinary team work. Hum Resour Health, 2013.</a> Ten principles of good teamwork. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.4: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.5: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#check">What has been checked</a><br><a href="index.html">Home</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG Edition</a><br><a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/" target="_blank" rel="noopener">The Faculty Edition</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="core.js?v=0.4"></script>
-<script src="cindex.js?v=0.4"></script>
-<script src="shell.js?v=0.4"></script>
-<script src="cdata1.js?v=0.4"></script>
-<script src="cdata6.js?v=0.4"></script>
-<script src="cap.js?v=0.4"></script>
+<script src="core.js?v=0.5"></script>
+<script src="cindex.js?v=0.5"></script>
+<script src="shell.js?v=0.5"></script>
+<script src="cdata1.js?v=0.5"></script>
+<script src="cdata6.js?v=0.5"></script>
+<script src="cap.js?v=0.5"></script>
 </body>
 </html>

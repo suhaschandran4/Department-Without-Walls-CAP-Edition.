@@ -12,9 +12,9 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="config.js?v=0.4"></script>
+<script src="config.js?v=0.5"></script>
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwc.device')?L:S,u=JSON.parse(s.getItem('dwwc.ui')||S.getItem('dwwc.ui')||'{}'),h=document.documentElement;var k=typeof u.skin==='string'?u.skin:((window.DWW_CONFIG||{}).skin||'');if(/^(terra|navy|plum)$/.test(k))h.setAttribute('data-skin',k);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.4">
+<link rel="stylesheet" href="styles.css?v=0.5">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -51,7 +51,7 @@ ul.plain li:first-child{border-top:0}
 
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls<span class="edition" title="Child and Adolescent Psychiatry Edition">CAP Edition</span></a>
-<nav class="nav" aria-label="Sections"><a href="practice.html">Practice</a><a href="develop.html">The child</a><a href="reason.html">Reasoning</a><a href="treat.html">Therapeutics</a><a href="beyond.html">Beyond the clinic</a><a href="train.html">Training</a><a href="super.html" aria-current="page">Supervision</a><a href="advanced.html">Advanced</a><a href="map.html">Map</a><a href="about.html">About</a></nav>
+<nav class="nav" aria-label="Sections"><a href="practice.html">Practice</a><a href="develop.html">The child</a><a href="reason.html">Reasoning</a><a href="treat.html">Therapeutics</a><a href="beyond.html">Beyond the clinic</a><a href="train.html">Training</a><a href="super.html" aria-current="page">Supervision</a><a href="advanced.html">Advanced</a><a href="refer.html">Reference</a><a href="map.html">Map</a><a href="about.html">About</a></nav>
 </div></header>
 <main class="wrap">
 <div class="pagehead">
@@ -61,11 +61,11 @@ ul.plain li:first-child{border-top:0}
 <p class="lead">How experienced clinicians think, how habits form, and tools for those who teach.</p>
 </div>
 <div class="note safety" role="note"><p><b>If a real child may be at risk of harm, stop.</b> Follow your hospital's child protection and emergency procedures and tell your consultant now. Nothing on this site replaces them, and no exercise here should delay you.</p></div>
-<nav class="tabs" id="tabs" aria-label="Supervision and professional development sections"><a href="#mind">The consultant's mind</a><a href="#hidden">Why did the consultant do that?</a><a href="#blind">The blind spot review</a><a href="#becoming">The consultant I am becoming</a><a href="#bounds">Boundaries</a><a href="#feedback">Feedback a resident can use</a><a href="#review">A review without blame</a><a href="#design">Design a posting</a><a href="#room">Run it with a room</a><a href="#unit">A teaching unit in six parts</a><a href="#formats">Three formats for a department</a><a href="#audit">What we cannot provide</a><a href="#watch">Watch a child interview</a></nav>
+<nav class="tabs" id="tabs" aria-label="Supervision and professional development sections"><a href="#mind">The consultant's mind</a><a href="#hidden">Why did the consultant do that?</a><a href="#blind">The blind spot review</a><a href="#becoming">The consultant I am becoming</a><a href="#bounds">Boundaries</a><a href="#feedback">Feedback a resident can use</a><a href="#review">A review without blame</a><a href="#design">Design a posting</a><a href="#room">Run it with a room</a><a href="#cardst">Teach in five minutes</a><a href="#classes">Twelve ready classes</a><a href="#scenes">Scenes to act or film</a><a href="#unit">A teaching unit in six parts</a><a href="#formats">Three formats for a department</a><a href="#audit">What we cannot provide</a><a href="#watch">Watch a child interview</a></nav>
 
 <section id="mind">
 <h2>The consultant's mind</h2>
-<p class="lead2">A consultation shown in four moments. At each, decide what you would note, then open what an experienced clinician might be noticing, at three levels. The reasoning is a draft: it should be a consultant's own.</p>
+<p class="lead2">Three consultations, each shown in four moments: a small child, an adolescent sent in alone, and an infant with her mother. At each, decide what you would note, then open what an experienced clinician might be noticing, at three levels. The reasoning is a draft: it should be a consultant's own.</p>
 <p class="fict" data-label="mindBox" data-kind="draft">A draft written by the build, for a consultant to rewrite. Invented. Not yet checked by a teacher.</p>
 <div id="mindBox" data-box></div>
 </section>
@@ -75,6 +75,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">Five small things a consultant did that a resident might not have understood. Work out why, then decide what you would ask her. The reasons given are drafts.</p>
 <p class="fict" data-label="hiddenBox" data-kind="draft">A draft written by the build, for a consultant to rewrite. Invented. Not yet checked by a teacher.</p>
 <div id="hiddenBox" data-box></div>
+<p class="read37" data-read="hidden"><b>One reading.</b> <a href="https://doi.org/10.1136/bmj.329.7469.770" target="_blank" rel="noopener">Lempp and Seale. The hidden curriculum in undergraduate medical education: qualitative study of medical students' perceptions of teaching. BMJ, 2004.</a> What is taught without being said. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
 <section id="blind" hidden>
@@ -82,6 +83,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">Five notes written in one week by an invented resident. Read them as a set and find the habit. Then ask what in the clinic made it likely.</p>
 <p class="fict" data-label="blindBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="blindBox" data-box></div>
+<p class="read37" data-read="blind"><b>One reading.</b> <a href="https://doi.org/10.1097/00001888-200308000-00003" target="_blank" rel="noopener">Croskerry. The importance of cognitive errors in diagnosis and strategies to minimize them. Acad Med, 2003.</a> Errors of thinking in diagnosis, and ways to catch them. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
 <section id="becoming" hidden>
@@ -89,6 +91,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">Twenty questions about the doctor you are turning into. Think about one, or talk it over with a mentor. Nothing is typed and nothing is kept.</p>
 <p class="fict" data-label="becomingBox" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="becomingBox" data-box></div>
+<p class="read37" data-read="becoming"><b>One reading.</b> <a href="https://doi.org/10.1097/ACM.0000000000000427" target="_blank" rel="noopener">Cruess and colleagues. Reframing medical education to support professional identity formation. Acad Med, 2014.</a> On becoming a doctor, and not only knowing what one knows. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
 <section id="bounds" hidden>
@@ -96,6 +99,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">Five moments nobody teaches: a message at night, a gift, a follow request, a photograph, and a case about to be pasted into a chatbot.</p>
 <p class="fict" data-label="boundsBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="boundsBox" data-box></div>
+<p class="read37" data-read="bounds"><b>One reading.</b> <a href="https://pubmed.ncbi.nlm.nih.gov/7723159/" target="_blank" rel="noopener">Gabbard and Nadelson. Professional boundaries in the physician-patient relationship. JAMA, 1995.</a> On boundaries. <span class="muted">(Only the PubMed record was seen; it has no abstract. A correction to it has been published.)</span></p>
 </section>
 
 <section id="feedback" hidden>
@@ -103,13 +107,15 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">Six things supervisors say that cannot be acted on. Turn each into something a resident could do tomorrow.</p>
 <p class="fict" data-label="feedbackBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="feedbackBox" data-box></div>
+<p class="read37" data-read="feedback"><b>One reading.</b> <a href="https://pubmed.ncbi.nlm.nih.gov/6876333/" target="_blank" rel="noopener">Ende. Feedback in clinical medical education. JAMA, 1983.</a> The paper that most later writing on feedback goes back to. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
 <section id="review" hidden>
 <h2>A review without blame</h2>
-<p class="lead2">A boy was not seen for four months. Lead the review so that it finds what made the mistake easy, and not whom to blame.</p>
+<p class="lead2">Four things that went wrong in a clinic. Lead each review so that it finds what made the mistake easy, and not whom to blame.</p>
 <p class="fict" data-label="reviewBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="reviewBox" data-box></div>
+<p class="read37" data-read="review"><b>One reading.</b> <a href="https://doi.org/10.1136/bmj.320.7237.768" target="_blank" rel="noopener">Reason. Human error: models and management. BMJ, 2000.</a> Why blaming a person does not stop the next error. <span class="muted">(Only the PubMed record was seen; it has no abstract.)</span></p>
 </section>
 
 <section id="design" hidden>
@@ -126,6 +132,31 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">Four of the exercises on this site, set out for a group, with timings and one thing to listen for.</p>
 <p class="fict" data-label="roomBox" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="roomBox" data-box></div>
+<div class="x36 x37 xc" data-direct></div><p class="read37" data-read="room"><b>One reading.</b> <a href="https://doi.org/10.1136/bmj.39456.727199.AD" target="_blank" rel="noopener">Irby and Wilkerson. Teaching when time is limited. BMJ, 2008.</a> Teaching when there is no time. <span class="muted">(Only the abstract was read.)</span></p>
+</section>
+
+<section id="cardst" hidden>
+<h2>Teach in five minutes</h2>
+<p class="lead2">Twelve cards for the end of a consultation: one question to ask, three things to teach, and one thing to do together.</p>
+<p class="fict" data-label="cardstBox" data-kind="new">New. Not yet checked by a teacher.</p>
+<div id="cardstBox" data-box></div>
+<p class="read37" data-read="cardst"><b>One reading.</b> <a href="https://pubmed.ncbi.nlm.nih.gov/1496899/" target="_blank" rel="noopener">Neher and colleagues. A five-step "microskills" model of clinical teaching. J Am Board Fam Pract, 1992.</a> The "one-minute preceptor": five small steps. <span class="muted">(Only the abstract was read.)</span></p>
+</section>
+
+<section id="classes" hidden>
+<h2>Twelve ready classes</h2>
+<p class="lead2">For colleges with no child psychiatrist. Fifty minutes each, set out minute by minute, using the exercises here. A general psychiatrist can run them.</p>
+<p class="fict" data-label="classesBox" data-kind="new">New. Not yet checked by a teacher.</p>
+<div id="classesBox" data-box></div>
+<p class="read37" data-read="classes"><b>One reading.</b> <a href="https://doi.org/10.3109/0142159X.2012.680939" target="_blank" rel="noopener">Thistlethwaite and colleagues. The effectiveness of case-based learning in health professional education. A BEME systematic review: BEME Guide No. 23. Med Teach, 2012.</a> What is known about learning from cases. <span class="muted">(Only the abstract was read.)</span></p>
+</section>
+
+<section id="scenes" hidden>
+<h2>Scenes to act or film</h2>
+<p class="lead2">Six short scripts. Act them in a class, or film them with actors. No real child, parent or patient ever takes a part.</p>
+<p class="fict" data-label="scenesBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
+<div id="scenesBox" data-box></div>
+<p class="read37" data-read="scenes"><b>One reading.</b> <a href="https://doi.org/10.3389/fpsyt.2020.593101" target="_blank" rel="noopener">Drozdowicz and colleagues. Sexual Health in Child and Adolescent Psychiatry: Multi-Site Implementation Through Synchronized Videoconferencing of an Educational Resource Using Standardized Patients. Front Psychiatry, 2020.</a> Teaching child psychiatry trainees with filmed scenes played by actors. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
 <section id="unit" hidden>
@@ -133,7 +164,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">One complete session on the developmental history, set out in six parts. It is a pattern: every topic could be taught this way.</p>
 <p class="fict" data-label="unitSec" data-kind="new">New. Not yet checked by a teacher.</p>
 <div data-hold="unitSec">
-<div class="x36 x37 xc" id="unitSheet"><p class="given36"><b>Forty-five minutes, for a teacher and up to twelve residents.</b> A unit in six parts: something to react to, a short talk, questions for the room, reading, things to watch for in practice, and questions to check understanding.</p><div class="card36"><h3 class="ct">1. To react to (2 minutes, read aloud)</h3><p>A resident takes a history from the mother of a five-year-old. "Milestones normal?" "Yes." "Birth normal?" "Yes." "Any problem at school?" "No." The note reads: "Birth and development normal." The boy, who has been spinning the wheel of a toy car for ten minutes, has not been spoken to.</p><p class="q36">What does this note establish?</p></div><div class="card36"><h3 class="ct">2. A short talk (10 minutes)</h3><ul><li>A developmental history is a story in time, not a list of ticks.</li><li>Language is three things: what the child says, what the child understands, and how the child shows you things.</li><li>Ask for an example and a rough date. Note who is telling you, and whether they were there.</li><li>Always ask, in so many words, whether any skill has been lost. Always ask whether hearing and vision have been tested.</li><li>Write what was reported, by whom, and what is still unknown.</li></ul></div><div class="card36"><h3 class="ct">3. Questions for the room (15 minutes)</h3><ul><li>What did the resident in the scene find out? What did the mother think she was being asked?</li><li>How would you ask about "milestones" without using the word?</li><li>Who, in the families you see, knows the child's day best? How often is that person in the room?</li><li>What would you have learnt from the toy car?</li><li>What do you write when you could not find something out?</li></ul></div><div class="card36"><h3 class="ct">4. Reading</h3><ul><li><a href="practice.html#history">A developmental history</a>, on this site, with "Why am I asking this?" under each part.</li><li>Srinath S, Jacob P, Sharma E, Gautam A. Clinical Practice Guidelines for Assessment of Children and Adolescents. Indian J Psychiatry. 2019;61(Suppl 2):158-175. Named as the Indian guideline to read. It was not read for this edition.</li><li>JM Rey's IACAPAP e-Textbook of Child and Adolescent Mental Health (Rey JM, Martin A, editors; 2019), which its publisher offers as open access. It was not read for this edition.</li><li>The textbook and the milestone chart your own department uses.</li></ul><p class="small muted"><a href="about.html#read">How these were checked</a></p></div><div class="card36"><h3 class="ct">5. To watch for in practice</h3><ul><li>Greeted the child by name.</li><li>Asked for an example at least twice.</li><li>Asked about speaking, understanding and showing as three separate things.</li><li>Asked whether any skill had been lost.</li><li>Asked whether hearing and vision had been tested, not whether they were "fine".</li><li>Asked who is with the child through the day.</li><li>Asked what the child is good at.</li><li>Wrote who gave the history, and what is not yet known.</li></ul><p class="small muted">A list of things to look for when you watch a resident, or yourself. It gives no score and certifies nothing.</p></div><div class="card36"><h3 class="ct">6. Five questions, with answers (10 minutes)</h3><ol><li><b>A grandmother says, "She hears the television." What do you write under hearing?</b><br>"Not tested. Grandmother reports that she responds to the television." An impression is not a test.</li><li><b>A mother says her son "spoke late". What three things do you ask next?</b><br>What he says now. What he understands. How he shows and shares: pointing, bringing, looking to her face.</li><li><b>A father says: "He used to say ten words. Now he says none." What do you do?</b><br>Treat it as a loss of skills, which is never normal variation. He needs prompt medical assessment, and your consultant needs to know today.</li><li><b>A note says "milestones normal". What is missing?</b><br>Which milestones, reported by whom, and compared with what. Write what was reported.</li><li><b>Why ask what the child is good at?</b><br>Because the plan is built from it, and because it is something true and good that you can say to the child.</li></ol></div></div><div class="row noprint"><button type="button" class="small" data-print="unitSheet">Print the unit</button></div>
+<div class="x36 x37 xc" id="unitSheet"><p class="given36"><b>Forty-five minutes, for a teacher and up to twelve residents.</b> A unit in six parts: something to react to, a short talk, questions for the room, reading, things to watch for in practice, and questions to check understanding.</p><div class="card36"><h3 class="ct">1. To react to (2 minutes, read aloud)</h3><p>A resident takes a history from the mother of a five-year-old. "Milestones normal?" "Yes." "Birth normal?" "Yes." "Any problem at school?" "No." The note reads: "Birth and development normal." The boy, who has been spinning the wheel of a toy car for ten minutes, has not been spoken to.</p><p class="q36">What does this note establish?</p></div><div class="card36"><h3 class="ct">2. A short talk (10 minutes)</h3><ul><li>A developmental history is a story in time, not a list of ticks.</li><li>Language is three things: what the child says, what the child understands, and how the child shows you things.</li><li>Ask for an example and a rough date. Note who is telling you, and whether they were there.</li><li>Always ask, in so many words, whether any skill has been lost. Always ask whether hearing and vision have been tested.</li><li>Write what was reported, by whom, and what is still unknown.</li></ul></div><div class="card36"><h3 class="ct">3. Questions for the room (15 minutes)</h3><ul><li>What did the resident in the scene find out? What did the mother think she was being asked?</li><li>How would you ask about "milestones" without using the word?</li><li>Who, in the families you see, knows the child's day best? How often is that person in the room?</li><li>What would you have learnt from the toy car?</li><li>What do you write when you could not find something out?</li></ul></div><div class="card36"><h3 class="ct">4. Reading</h3><ul><li><a href="practice.html#history">A developmental history</a>, on this site, with "Why am I asking this?" under each part.</li><li>Srinath S, Jacob P, Sharma E, Gautam A. Clinical Practice Guidelines for Assessment of Children and Adolescents. Indian J Psychiatry. 2019;61(Suppl 2):158-175. Named as the Indian guideline to read. It was not read for this edition.</li><li>JM Rey's IACAPAP e-Textbook of Child and Adolescent Mental Health (Rey JM, Martin A, editors; 2019), which its publisher offers as open access. It was not read for this edition.</li><li>The textbook and the milestone chart your own department uses.</li></ul><p class="small muted"><a href="about.html#read">How these were checked</a></p></div><div class="card36"><h3 class="ct">5. To watch for in practice</h3><ul><li>Greeted the child by name.</li><li>Asked for an example at least twice.</li><li>Asked about speaking, understanding and showing as three separate things.</li><li>Asked whether any skill had been lost.</li><li>Asked whether hearing and vision had been tested, not whether they were "fine".</li><li>Asked who is with the child through the day.</li><li>Asked what the child is good at.</li><li>Wrote who gave the history, and what is not yet known.</li></ul><p class="small muted">A list of things to look for when you watch a resident, or yourself. It gives no score and certifies nothing.</p></div><div class="card36"><h3 class="ct">6. Five questions, with answers (10 minutes)</h3><ol><li><b>A grandmother says, "She hears the television." What do you write under hearing?</b><br>"Not tested. Grandmother reports that she responds to the television." An impression is not a test.</li><li><b>A mother says her son "spoke late". What three things do you ask next?</b><br>What he says now. What he understands. How he shows and shares: pointing, bringing, looking to her face.</li><li><b>A father says: "He used to say ten words. Now he says none." What do you do?</b><br>Treat it as lost words, which are never watched and waited on. He needs prompt medical assessment, and your consultant needs to know today.</li><li><b>A note says "milestones normal". What is missing?</b><br>Which milestones, reported by whom, and compared with what. Write what was reported.</li><li><b>Why ask what the child is good at?</b><br>Because the plan is built from it, and because it is something true and good that you can say to the child.</li></ol></div></div><div class="row noprint"><button type="button" class="small" data-print="unitSheet">Print the unit</button></div>
 </div>
 </section>
 
@@ -158,21 +189,23 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">A blank note for watching a resident interview a child. Initials or a code only, and nothing about the child. It is a teaching note. It certifies nothing, and it is not kept on this device.</p>
 <p class="fict" data-label="watchBox" data-kind="new">New. Not yet checked by a teacher.</p>
 <div id="watchBox" data-box></div>
+<p class="read37" data-read="watch"><b>One reading.</b> <a href="https://doi.org/10.1001/jama.2009.1365" target="_blank" rel="noopener">Kogan and colleagues. Tools for direct observation and assessment of clinical skills of medical trainees: a systematic review. JAMA, 2009.</a> Tools for watching a trainee with a patient. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.4: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.5: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#check">What has been checked</a><br><a href="index.html">Home</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG Edition</a><br><a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/" target="_blank" rel="noopener">The Faculty Edition</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="core.js?v=0.4"></script>
-<script src="cindex.js?v=0.4"></script>
-<script src="shell.js?v=0.4"></script>
-<script src="cdata1.js?v=0.4"></script>
-<script src="cdata8.js?v=0.4"></script>
-<script src="cdata9.js?v=0.4"></script>
-<script src="cap.js?v=0.4"></script>
+<script src="core.js?v=0.5"></script>
+<script src="cindex.js?v=0.5"></script>
+<script src="shell.js?v=0.5"></script>
+<script src="cdata1.js?v=0.5"></script>
+<script src="cdata8.js?v=0.5"></script>
+<script src="cdata9.js?v=0.5"></script>
+<script src="cdata15.js?v=0.5"></script>
+<script src="cap.js?v=0.5"></script>
 </body>
 </html>
