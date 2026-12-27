@@ -111,6 +111,7 @@
     p.setAttribute('data-checked', '1');
   });
   $$('[data-hold]').forEach(function (d) { if (D.heldC(d.getAttribute('data-hold'))) d.innerHTML = HOLD; });
+  setTimeout(function () { $$('section [data-box]').forEach(function (d) { if (!d.firstChild) d.innerHTML = '<p class="small">This exercise did not open. Reload the page. If it still does not open, <a href="index.html#all">every part is listed here</a>, and the sheets can be printed without it.</p>'; }); }, 8000);   /* 0.9 */
   $$('[data-with]').forEach(function (d) { if (D.heldC(d.getAttribute('data-with'))) d.hidden = true; });
   (function () { var nav = document.querySelector('.top .nav'), cur = nav && nav.querySelector('a[aria-current]'); if (cur && nav.scrollWidth > nav.clientWidth + 2) nav.scrollLeft = Math.max(0, cur.offsetLeft - nav.offsetLeft - 16); })();   /* on a phone the menu scrolls too: keep this page's link in view */
 
@@ -155,7 +156,7 @@
   }
   var SAY = {
     now: ['If this is about a real child, now', ['Stop here. Stay with the child, or see that somebody does.', '<b>Tell your consultant, or the senior on duty, now.</b> By telephone, not by message. If there is no answer, the next one.', 'Use your hospital\'s emergency number. Do not send the family home to come back tomorrow.'], 'Nobody reads what you type here, and nobody will call you. <b>If this is about you and not a patient,</b> tell someone near you now, or call Tele MANAS on <a href="tel:14416">14416</a>. It is free, day and night.'],
-    protect: ['If this is about a real child, now', ['<b>Safety and the body come first.</b> If the child is hurt, or is not safe to go home, treat it as an emergency.', 'Listen. Thank the child for telling you. Do not ask to hear it twice, and do not promise to keep it secret.', '<b>Tell your consultant, or the senior on duty, now.</b> By telephone, not by message. If there is no answer, the next senior, and the duty doctor.', 'If it may be a sexual offence, <b>a report goes to the Special Juvenile Police Unit or the local police</b> (POCSO Act, section 19). Telling a senior is not that report. It is made without waiting: not at the end of the day, and not tomorrow. The Act puts the duty on any person who knows of it, and names no one whose leave is needed.', 'Your hospital\'s written procedure says who sends it. Follow it, and do not let it wait. Write the child\'s own words and the time in the hospital\'s record. Never write them on this website.'], 'This website cannot receive a report, and nobody reads what you type here. If somebody tells you that it can wait until tomorrow, say that it cannot, and tell your consultant. <a href="beyond.html#law">Where it is written</a>'],
+    protect: ['If this is about a real child, now', ['<b>Safety and the body come first.</b> If the child is hurt, or is not safe to go home, treat it as an emergency.', 'Listen. Thank the child for telling you. Do not ask to hear it twice, and do not promise to keep it secret.', '<b>Tell your consultant, or the senior on duty, now.</b> By telephone, not by message. If there is no answer, the next senior, and the duty doctor.', 'If it may be a sexual offence, <b>a report goes to the Special Juvenile Police Unit or the local police</b> (POCSO Act, section 19). Telling a senior is not that report. It is made without waiting: not at the end of the day, and not tomorrow. The Act puts the duty on any person who knows that such an offence has happened, or who fears that one is likely to. It names no one whose leave is needed.', 'Your hospital\'s written procedure says who sends it. Follow it, and do not let it wait. Write the child\'s own words and the time in the hospital\'s record. Never write them on this website.'], 'This website cannot receive a report, and nobody reads what you type here. If somebody tells you that it can wait until tomorrow, say that it cannot, and tell your consultant. <a href="beyond.html#law">Where it is written</a>'],
     change: ['If the change is sudden, or the child looks ill', ['It is a medical question first. A doctor examines the child now.', '<b>Drowsy, confused, a fit, cannot be woken, not drinking: the emergency department.</b>', 'Then tell your consultant, today.'], 'If someone in the room may be hurt: fewer people, more space, and call for help early.']
   };
   function panel(k) { var s = SAY[k]; return '<div class="nowp" data-now="' + k + '" role="group" aria-label="' + E(s[0]) + '"><p class="nowt">' + s[0] + '</p><ol>' + s[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' + numbers(k) + '<p class="small">' + s[2] + '</p></div>'; }
@@ -168,7 +169,7 @@
   });
 
   /* ---------- search. What is typed is not kept and not sent ---------- */
-  var STOP = { a: 1, an: 1, the: 1, to: 1, of: 1, 'in': 1, 'for': 1, and: 1, is: 1, my: 1, i: 1, on: 1, with: 1, at: 1, it: 1, how: 1, 'do': 1, does: 1, what: 1, when: 1, who: 1, not: 1, child: 1, children: 1, kid: 1, boy: 1, girl: 1, he: 1, she: 1, his: 1, her: 1 };
+  var STOP = { am: 1, are: 1, me: 1, a: 1, an: 1, the: 1, to: 1, of: 1, 'in': 1, 'for': 1, and: 1, is: 1, my: 1, i: 1, on: 1, with: 1, at: 1, it: 1, how: 1, 'do': 1, does: 1, what: 1, when: 1, who: 1, not: 1, child: 1, children: 1, kid: 1, boy: 1, girl: 1, he: 1, she: 1, his: 1, her: 1 };
   var LIST = null, VOC = null;
   function index() {
     if (LIST) return LIST;
@@ -196,10 +197,18 @@
     });
     return done ? out : null;
   }
+  /* 0.9: what this site does not hold is said before anything near it is offered, and a word with two meanings leads with the one a resident more often wants.
+     Set from two outside reviews of 0.8, in which "medication monitoring" led to a medication history and "exam" to the physical examination. */
+  var SAYS = window.DWWC_SAYS || { first: {}, nothere: [] };
+  function notHere(q) {
+    var n = ' ' + norm(q) + ' ', out = '';
+    SAYS.nothere.forEach(function (r) { if (out) return; r[0].forEach(function (w) { if (out) return; var star = w.slice(-1) === '*', x = star ? w.slice(0, -1) : w; if (n.indexOf(' ' + x + (star ? '' : ' ')) >= 0) out = r[1]; }); });
+    return out;
+  }
   function openSearch(q0) {
     q0 = typeof q0 === 'string' ? q0 : '';
-    D.modal('Search this edition', '<p class="nowline"><button type="button" class="small" data-opennow="now">A child in danger now? What to do</button></p><label for="csq" class="small muted">A symptom, a task or an abbreviation</label><input type="search" id="csq" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"><div id="csnow"></div><p class="small muted" id="cscount" role="status"></p><ul class="factlist" id="csres"></ul><p class="small muted">What you type here is not kept and not sent. Never type a child\'s name.</p>', [{ label: 'Close' }]);
-    var q = document.getElementById('csq'), res = document.getElementById('csres'), cnt = document.getElementById('cscount'), nowEl = document.getElementById('csnow'), exact = false, lastK = null;
+    D.modal('Search this edition', '<p class="nowline"><button type="button" class="small" data-opennow="now">A child in danger now? What to do</button></p><label for="csq" class="small muted">A symptom, a task or an abbreviation</label><input type="search" id="csq" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"><div id="csnow"></div><div id="csnote" class="nothere38" role="note" hidden></div><p class="small muted" id="cscount" role="status"></p><ul class="factlist" id="csres"></ul><p class="small muted">What you type here is not kept and not sent. Never type a child\'s name.</p>', [{ label: 'Close' }]);
+    var q = document.getElementById('csq'), res = document.getElementById('csres'), cnt = document.getElementById('cscount'), nowEl = document.getElementById('csnow'), noteEl = document.getElementById('csnote'), exact = false, lastK = null, lastN = null;
     function row(it) {
       var r = it[4] && REV[it[4]], st = it[4] ? (r && r.by ? 'checked by a teacher' : 'not yet checked by a teacher') : '';
       return '<li><a href="' + E(it[1]) + '"><b>' + E(it[0]) + '</b></a>' + (it[5] ? '<span class="srp">' + E(it[5]) + '</span>' : '') + '<span class="small muted srk">' + E(it[2]) + (st ? ', ' + st : '') + '</span></li>';
@@ -207,19 +216,24 @@
     function show() {
       var raw = norm(q.value), k = dangerIn(q.value), h = '', all, ws, full, part, fixed = null;
       if (k !== lastK) { var nl = document.querySelector('.modal .nowline'); if (nl) nl.hidden = !!k; nowEl.innerHTML = k ? panel(k) + '<p class="nowafter"><b>On this site, for learning later</b></p>' : ''; lastK = k; }
+      var nh = k ? '' : notHere(q.value), sk = /stuck|hint|clue/.test(raw) && document.querySelector('section[id]:not([hidden]) [data-sk="more"]');
+      if (nh !== lastN) { noteEl.hidden = !nh; noteEl.innerHTML = nh ? '<p>' + E(nh) + '</p>' + (sk ? '<button type="button" class="small" data-tostuck>Go to the help on this page</button>' : '') : ''; lastN = nh; }
       if (!index()) { cnt.textContent = ''; res.innerHTML = '<li>The search list did not load. <a href="index.html#all">See everything on one page</a></li>'; return; }
       if (!raw) { cnt.textContent = 'Some places to begin'; res.innerHTML = ['reason.html#sim', 'refer.html#common', 'practice.html#before', 'refer.html#flags', 'train.html#paths', 'super.html#cardst'].map(function (a) { return LIST.filter(function (o) { return o.it[1] === a; })[0]; }).filter(Boolean).map(function (o) { return row(o.it); }).join(''); return; }
       all = raw.split(' '); ws = all.filter(function (w) { return !STOP[w]; }); if (!ws.length) ws = all;
-      var L = look(ws); full = L.filter(function (r) { return r[1] === ws.length; });
+      var L = look(ws), lead = ws.length === 1 && SAYS.first[ws[0]];
+      if (lead) L = L.slice().sort(function (a, b) { var i = lead.indexOf(a[2][1]), j = lead.indexOf(b[2][1]); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); });   /* the sort keeps the order of the rest */
+      full = L.filter(function (r) { return r[1] === ws.length; });
       if (!full.length && !exact) { var m = mend(ws); if (m) { var L2 = look(m), f2 = L2.filter(function (r) { return r[1] === m.length; }); if (f2.length || !L.length) { fixed = m.join(' '); L = L2; full = f2; } } }
-      part = full.length ? [] : L;
+      part = full.length || nh ? [] : L;   /* 0.9: beside a note that the thing is not here, parts that only share a word are not offered: "monitoring" is not "history" */
       if (fixed) h += '<li class="fixd">Showing <b>' + E(fixed) + '</b>. <button type="button" class="small" data-exact>Search for "' + E(q.value.trim()) + '" instead</button></li>';
       if (full.length) { cnt.textContent = full.length > 12 ? 'The 12 nearest of ' + full.length : full.length + (full.length === 1 ? ' result' : ' results'); h += full.slice(0, 12).map(function (r) { return row(r[2]); }).join(''); }
-      else if (part.length) { cnt.textContent = 'Nothing has all of those words. The nearest:'; h += part.slice(0, 6).map(function (r) { return row(r[2]); }).join(''); }
-      else { cnt.textContent = k ? 'There is no exercise on this here yet. What to do now is above.' : 'No exact match. Try a symptom, a task or an abbreviation.'; h += '<li><a href="index.html#all">See everything on one page</a></li><li><a href="about.html#later">What is not here yet</a></li>'; }
+      else if (part.length) { cnt.textContent = nh ? 'Nothing has all of those words. Near them, for learning:' : 'Nothing has all of those words. The nearest:'; h += part.slice(0, 6).map(function (r) { return row(r[2]); }).join(''); }
+      else { cnt.textContent = k ? 'There is no exercise on this here yet. What to do now is above.' : nh ? 'Nothing on this site matches those words.' : 'No exact match. Try a symptom, a task or an abbreviation.'; h += '<li><a href="index.html#all">See everything on one page</a></li><li><a href="about.html#later">What is not here yet</a></li>'; }
       res.innerHTML = h;
     }
     q.addEventListener('input', function () { exact = false; show(); });
+    noteEl.addEventListener('click', function (e) { if (!e.target.closest('[data-tostuck]')) return; var b = document.querySelector('section[id]:not([hidden]) [data-sk="more"]'); D.closeModal(); if (b) setTimeout(function () { try { b.scrollIntoView({ block: 'center' }); b.focus(); } catch (x) {} }, 60); });
     function links() { return [].slice.call(res.querySelectorAll('a')); }
     q.addEventListener('keydown', function (e) { var a = links(); if (e.key === 'ArrowDown' && a[0]) { e.preventDefault(); a[0].focus(); } else if (e.key === 'Enter' && a[0] && norm(q.value) && !dangerIn(q.value)) { e.preventDefault(); a[0].click(); } });
     res.addEventListener('keydown', function (e) { if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; var a = links(), i = a.indexOf(document.activeElement); if (i < 0) return; e.preventDefault(); if (e.key === 'ArrowUp' && i === 0) q.focus(); else (a[i + (e.key === 'ArrowDown' ? 1 : -1)] || a[i]).focus(); });
@@ -230,6 +244,16 @@
     q.value = q0; show(); q.focus();
   }
   D.openSearch = openSearch;
+  /* 0.9: the A to Z on the home page can be narrowed. Nothing typed here is kept */
+  (function () {
+    var qz = document.getElementById('azq'), bx = document.getElementById('az'), n = document.getElementById('azn'); if (!qz || !bx) return;
+    qz.addEventListener('input', function () {
+      var w = norm(qz.value), shown = 0;
+      [].forEach.call(bx.querySelectorAll('li[data-az]'), function (li) { var ok = !w || (' ' + norm(li.textContent)).indexOf(' ' + w) >= 0; li.hidden = !ok; if (ok) shown++; });
+      [].forEach.call(bx.querySelectorAll('[data-azg]'), function (g) { g.hidden = !g.querySelector('li[data-az]:not([hidden])'); });
+      n.textContent = w ? (shown ? shown + (shown === 1 ? ' part' : ' parts') : 'Nothing by that name. Try the search at the top of the page.') : '';
+    });
+  })();
   var top = $('.top .wrap');
   if (top) {
     var sb = document.createElement('button');

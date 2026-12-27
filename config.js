@@ -1,7 +1,7 @@
 /* Department Without Walls: Child and Adolescent Psychiatry Edition. The one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.8',
+  version: '0.9',
   updated: '2026-12-27',
 
   /* The look the edition opens in: 'terra', 'navy', 'plum', or '' for the look of the PG and Faculty Editions. A reader's own choice, made on the About page, is kept on their device and wins. */
@@ -26,7 +26,7 @@ window.DWW_CONFIG = {
   hold: [],
 
   /* The first parts proposed for teachers to read. With onlyFirst: true, these are the only parts the edition shows, and everything else is hidden.
-     A second group to read next, because residents will look things up in them: commonBox, flagsSec, lawSec, examSec, mseSec, milesSec, testsSec, earlyBox, simBox, againBox, stepsBox, pairBox, nowordsBox, waitBox, takeBox, machineBox, appsBox, heardBox, thinkBox. */
+     A second group to read next, because residents will look things up in them: commonBox, flagsSec, lawSec, examSec, mseSec, milesSec, testsSec, earlyBox, simBox, againBox, stepsBox, pairBox, nowordsBox, waitBox, takeBox, machineBox, appsBox, heardBox, thinkBox, alliedBox. */
   first: ['firstdaySec', 'beforeBox', 'histSec', 'talkSec', 'wordsBox', 'roomwBox', 'debriefBox', 'observeBox', 'clockBox', 'voicesBox', 'detectiveBox', 'quietBox', 'twoBox', 'calibBox', 'testdayBox', 'wrongsBox', 'disagreeBox', 'uncertainBox', 'abcBox', 'schoolBox', 'wardBox', 'missingBox', 'pathsBox', 'postingBox', 'presentBox'],
   onlyFirst: false,
 
@@ -430,13 +430,6 @@ window.DWW_CONFIG = {
         "how": "Read on the company's own page."
     },
     {
-        "t": "Any person who knows or fears that an offence under the POCSO Act has happened gives the information to the Special Juvenile Police Unit or the local police; the section names no time to wait in, and the twenty-four hours in it are for the police",
-        "where": "Law and safeguarding",
-        "src": "Protection of Children from Sexual Offences Act, 2012, sections 19 and 21, on India Code",
-        "d": "27 December 2026",
-        "how": "The text was read through a fetch tool's account of it on 27 December 2026, not word for word. Not checked by a lawyer."
-    },
-    {
         "t": "A child found separated from a guardian is reported within twenty-four hours, not counting the journey",
         "where": "Law and safeguarding",
         "src": "Juvenile Justice (Care and Protection of Children) Act, 2015, section 32",
@@ -456,6 +449,13 @@ window.DWW_CONFIG = {
         "src": "Notes by several law firms on the notification; the Gazette itself was not read",
         "d": "27 December 2026",
         "how": "Seen in search results on 27 December 2026. The firms differ by a day on the date in May."
+    },
+    {
+        "t": "Any person who fears that an offence under the POCSO Act is likely to be committed, or who knows that one has been, gives the information to the Special Juvenile Police Unit or the local police; the section names no time to wait in, and the twenty-four hours in it are for the police",
+        "where": "Law and safeguarding",
+        "src": "Protection of Children from Sexual Offences Act, 2012, sections 19 and 21, on India Code",
+        "d": "27 December 2026",
+        "how": "The Act was read through a fetch tool's account of it on 27 December 2026. The words of sub-section (1) of section 19 were then seen in a search result that quoted them, on the same day. Not checked by a lawyer."
     },
     {
         "t": "Young psychiatrists' rating of their own training in child and adolescent psychiatry",

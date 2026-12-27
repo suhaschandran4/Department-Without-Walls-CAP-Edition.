@@ -1659,3 +1659,17 @@ table.cs37 td i{position:absolute;left:16px;right:16px;bottom:18px;border-bottom
 .top .band a,.band .logos a{min-height:44px;display:inline-flex;align-items:center}
 .marks38 table.t36{table-layout:fixed;width:100%}.marks38 table.t36 th:first-child{width:auto}.marks38 table.t36 th:nth-child(n+2){width:14%}.blank38 table.t36{table-layout:fixed;width:100%}.blank38 table.t36 th[scope=row]{width:38%}
 @media print{.crumb38,.meta38{display:none}#osMark,#osDoor,#mdSheet2,#wfSheet,#osSheet,#tlSheet{font-size:10.5pt}#wlSheet,#mdSheet,#osRole{font-size:9.5pt;line-height:1.3}#wlSheet p,#wfSheet p,#mdSheet p,#mdSheet2 p,#osRole p{margin:3pt 0}#wlSheet td,#wlSheet th,#wfSheet td,#wfSheet th,#mdSheet td,#mdSheet th,#osMark td,#osMark th,#osSheet td,#osSheet th,#mdSheet2 td,#mdSheet2 th,#osRole td,#osRole th{padding:2.5pt 5pt}#wlSheet ul,#wlSheet ol,#osRole ul{margin:2pt 0}#wlSheet li,#osRole li{margin:0}.marks38 table.t36{min-width:0}}
+
+/* 0.9 */
+.now .safel{margin:0 0 12px}.now .safel .linkb{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:1.5px solid currentColor;border-radius:999px;text-decoration:none;font-weight:600}
+.now .safel .linkb:hover{text-decoration:underline}
+.az38 h3{font-size:15px;margin:14px 0 4px;letter-spacing:.04em}.az38 .azjump{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 4px;padding:0;list-style:none}
+.az38 .azjump a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:600}
+.az38 .azq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.az38 .azq input{flex:1 1 220px;max-width:340px;min-height:42px}.az38 [hidden]{display:none}
+.nothere38{border-left:4px solid var(--gold,#c99a2e);background:var(--panel2,rgba(0,0,0,.04));padding:10px 12px;border-radius:6px;margin:8px 0;font-size:15px;color:var(--ink)}
+.nothere38 button{margin-top:6px}
+[data-box]:empty{min-height:120px}[data-box]:empty::before{content:"Opening this exercise.";display:block;color:var(--muted);font-size:15px;padding:12px 0}
+.late38{border:1px dashed var(--line);border-radius:8px;padding:10px 12px}
+.tick38{list-style:none;padding-left:0}.tick38 li{margin:0 0 6px}
+.today38 .part36{margin:0 0 6px}
+@media print{#alHost .card36,#alBack .card36,#protoSheet .card36{border:0;padding:0}#alHost p,#alBack p,#protoSheet p{margin:0 0 6px}#protoSheet td,#alBack td,#alHost td{height:auto}#protoSheet br+br{display:none}#protoSheet td:last-child{height:26px}#protoSheet th{width:50%}#protoSheet th,#protoSheet td{padding-top:3px;padding-bottom:3px}}

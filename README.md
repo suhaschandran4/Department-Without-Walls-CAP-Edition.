@@ -1,6 +1,6 @@
 # Department Without Walls: Child and Adolescent Psychiatry Edition
 
-Version 0.8. Nothing in it has been checked by a teacher yet.
+Version 0.9. Nothing in it has been checked by a teacher yet.
 
 A static website. It has no accounts and no database, nothing in it counts or follows readers, and nothing a reader types, ticks or searches for leaves their device. No AI runs inside it. The company that serves the pages keeps its own record of the internet addresses that ask for them, as every website host does.
 
@@ -33,7 +33,7 @@ Each exercise, tool and sheet has an id. When a teacher has checked one, add it 
 
 The line under its heading then names the reviewer and the date. With `withhold: true`, only the parts listed there are shown.
 
-The 146 ids: beforeBox, histSec, talkSec, tenminSec, askingSec, invisibleBox, wordsBox, handoverBox, secondBox, todayBox, langsSec, phrasesSec, debriefBox, repeatBox, roomwBox, observeBox, describeBox, clockBox, earlyBox, contextBox, agesBox, turningBox, growBox, archiveBox, simBox, pairBox, againBox, stepsBox, voicesBox, detectiveBox, quietBox, assumeBox, negativeBox, changeBox, lensesBox, twoBox, fourpsBox, calibBox, prevdxBox, questionBox, testdayBox, scoreBox, opinionBox, threeBox, wrongsBox, strengthsBox, agendaBox, burdenBox, weekBox, uncertainBox, understoodBox, disagreeBox, repairBox, meetingBox, carerBox, goalsBox, abcBox, differenceBox, openingsBox, mdtBox, leaveSec, adultsBox, takeBox, heardBox, waitBox, lostBox, housesBox, graphBox, editBox, nochildBox, nowordsBox, flopBox, schoolBox, missingBox, futureBox, writingSec, referralBox, bedsideBox, wardBox, cnoteSec, kitSec, serviceSec, lawSec, pathsBox, firstdaySec, planBox, postingBox, nounitBox, elsewhereSec, distanceSec, ladderBox, hundredBox, casemixBox, presentBox, longcaseBox, vivaBox, fiveBox, aloneBox, journalBox, howmanyBox, thesisSec, enoughBox, mindBox, hiddenBox, blindBox, thinkBox, becomingBox, boundsBox, feedbackBox, reviewBox, designSec, roomBox, cardstBox, classesBox, scenesBox, sevenSec, judgesBox, stationSec, toolsSec, teamSec, unitSec, walkSec, formatsSec, auditBox, watchBox, skillsBox, keepsBox, firstBox, failedBox, blameBox, medmapBox, digitalSec, appsBox, machineBox, phoneBox, reviewsSec, twelveBox, mapBox, commonBox, flagsSec, examSec, mseSec, milesSec, testsSec, termsBox, diariesSec.
+The 147 ids: beforeBox, histSec, talkSec, tenminSec, askingSec, invisibleBox, wordsBox, handoverBox, secondBox, todayBox, langsSec, phrasesSec, debriefBox, repeatBox, roomwBox, observeBox, describeBox, clockBox, earlyBox, contextBox, agesBox, turningBox, growBox, archiveBox, simBox, pairBox, againBox, stepsBox, voicesBox, detectiveBox, quietBox, assumeBox, negativeBox, changeBox, lensesBox, twoBox, fourpsBox, calibBox, prevdxBox, questionBox, testdayBox, scoreBox, opinionBox, threeBox, wrongsBox, strengthsBox, agendaBox, burdenBox, weekBox, uncertainBox, understoodBox, disagreeBox, repairBox, meetingBox, carerBox, goalsBox, abcBox, differenceBox, openingsBox, mdtBox, leaveSec, adultsBox, takeBox, heardBox, waitBox, lostBox, housesBox, graphBox, editBox, nochildBox, nowordsBox, flopBox, schoolBox, missingBox, futureBox, writingSec, referralBox, bedsideBox, wardBox, cnoteSec, kitSec, serviceSec, lawSec, pathsBox, firstdaySec, planBox, postingBox, nounitBox, elsewhereSec, alliedBox, distanceSec, ladderBox, hundredBox, casemixBox, presentBox, longcaseBox, vivaBox, fiveBox, aloneBox, journalBox, howmanyBox, thesisSec, enoughBox, mindBox, hiddenBox, blindBox, thinkBox, becomingBox, boundsBox, feedbackBox, reviewBox, designSec, roomBox, cardstBox, classesBox, scenesBox, sevenSec, judgesBox, stationSec, toolsSec, teamSec, unitSec, walkSec, formatsSec, auditBox, watchBox, skillsBox, keepsBox, firstBox, failedBox, blameBox, medmapBox, digitalSec, appsBox, machineBox, phoneBox, reviewsSec, twelveBox, mapBox, commonBox, flagsSec, examSec, mseSec, milesSec, testsSec, termsBox, diariesSec.
 
 Three of them, mindBox, hiddenBox and threeBox, hold reasoning drafted by the build. Their line says so until a reviewer is recorded.
 
@@ -47,7 +47,7 @@ They are then public, so use work numbers only. A reader can also add numbers fo
 
 ## The notice on reporting
 
-What to do when a child tells you of abuse is written once, in shell.js (look for `protect:`). The same words open from the search and stand on the page about law. They say that a report of a sexual offence is made without waiting. No lawyer and no child protection team has read them. Before you release your copy, have your hospital's legal cell read them, and change them to match your own written procedure.
+What to do when a child tells you of abuse is written once, in shell.js (look for `protect:`). The same words open from the search and stand on the page about law. They say that a report of a sexual offence is made without waiting, and, from 0.9, that the duty falls on a person who fears that an offence is likely as well as on one who knows of it, as sub-section (1) of section 19 does. No lawyer and no child protection team has read them. Before you release your copy, have your hospital's legal cell read them, and change them to match your own written procedure.
 
 ## Showing less
 
@@ -61,7 +61,13 @@ Most exercises open an answer only after the reader has written a few words, has
 
 ## Addresses, and the question about the device
 
-One of the ten paired referrals can be opened by name, as in reason.html#pair:yes. The names are dates, sheet, film, yes, exam, corridor, tick, update, eighty and observer. The old numbers still work, so do not change the order of the ten.
+One of the ten paired referrals can be opened by name, as in reason.html#pair:yes. The names are dates, sheet, film, yes, exam, corridor, tick, update, eighty and observer. The old numbers still work, so do not change the order of the ten. The eight posting cards have names too, as in train.html#allied:neurology: neurology, paediatrics, liaison, development, psychology, therapy, community and school.
+
+From 0.9, in every exercise that has a list to choose from, the address in the browser names the case that is open (a name where there is one, otherwise its number). A link copied from the address bar opens that case. Choosing a case does not add a step to the browser's Back button.
+
+## What search says when a thing is not here
+
+A search for a medicine, a dose, monitoring, an EEG or a scan, a way of assessing risk, or consent is answered first with one sentence that says what this site does not hold and where to turn. The words that set these sentences off, and the sentences, are in cindex.js under DWWC_SAYS, and in build/c1/data30.py under NOTHERE30. The names of ten medicines are in that list so that a search for one of them is answered; no page names a medicine. If you add a reviewed part on one of these subjects, take its words out of the list.
 
 A reader is asked whether the device is their own only when they first enter something that could be kept, and on the page about their data. Until they answer, nothing is kept after the tab closes.
 

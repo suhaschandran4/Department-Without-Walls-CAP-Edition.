@@ -16,7 +16,16 @@
   function told(t) { return '<p class="said plain">' + E(t) + '</p>'; }   /* a description, not somebody's words */
   function card(h, b, extra) { return '<div class="card36' + (b ? ' b36' : '') + '"' + (extra || '') + '>' + h + '</div>'; }
   function tag(t) { return '<p class="tag36">' + E(t) + '</p>'; }
-  function wire(box, fn) { box.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (!b || !box.contains(b) || stopped(b)) return; fn(b.getAttribute('data-a'), b.getAttribute('data-n'), b, e); }); }
+  /* 0.9: the address follows the open case. An outside review of 0.8 found that choosing another referral left the old one in the address, so that a copied link opened the wrong case.
+     KEYS holds the names of cases where an exercise has them; ADDR what is open in each part; HAS the parts that read their own address. */
+  var ADDR = {}, KEYS = {}, HAS = {};
+  function partOf(box) { var s = document.getElementById('tabs') && box.closest ? box.closest('section[id]') : null; return s ? s.id : ''; }
+  function addr(box, n) {
+    var sid = partOf(box), k; if (!sid || isNaN(n)) return;
+    k = KEYS[sid] && KEYS[sid][n] != null ? KEYS[sid][n] : n; ADDR[sid] = k;
+    try { if ((location.hash || '').slice(1).split(':')[0] === sid) history.replaceState(null, '', '#' + sid + ':' + k); } catch (e) {}
+  }
+  function wire(box, fn) { box.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'), a, n; if (!b || !box.contains(b) || stopped(b)) return; a = b.getAttribute('data-a'); n = b.getAttribute('data-n'); fn(a, n, b, e); if (a === 'pick' && n != null && box.hasAttribute('data-box')) addr(box, +n); }); }
   function picker(label, items, cur, a, col) { return '<div class="list37' + (col ? ' col37' : '') + '" role="group" aria-label="' + E(label) + '">' + items.map(function (t, i) { return btn(t, a, i, 'small', i === cur); }).join('') + '</div>'; }
   function focusTo(box, sel) { var e = box.querySelector(sel); if (!e) return; if (!e.hasAttribute('tabindex')) e.setAttribute('tabindex', '-1'); try { e.focus(); } catch (x) {} }
   function printEl(el) {
@@ -29,12 +38,19 @@
   }
   /* an address may name a case or a card: refer.html#common:4 opens the fifth. pick(n) is told the number, now and whenever the address changes */
   function byAddress(sid, len, pick, keys) {
+    HAS[sid] = 1; if (keys) KEYS[sid] = keys;
     function go() {
       var m = new RegExp('^#' + sid + ':([a-z0-9]+)$').exec(location.hash || ''), n; if (!m) return false;
       n = /^\d+$/.test(m[1]) ? +m[1] : (keys || []).indexOf(m[1]);   /* 0.8: a name of its own, so that the address does not depend on its place in the list. A number still works */
-      if (n >= 0 && n < len) { pick(n); return true; } return false;
+      if (n >= 0 && n < len) { ADDR[sid] = keys && keys[n] != null ? keys[n] : n; pick(n); return true; } return false;
     }
     window.addEventListener('hashchange', go); return go();
+  }
+  /* exercises that do not read their own address are opened by pressing the button that the address names; and an address that names only the part is completed with the case that is open */
+  function openByAddress() {
+    var h = (location.hash || '').slice(1), m = /^([A-Za-z]\w*):(\d+)$/.exec(h), sec, box, b;
+    if (m && !HAS[m[1]]) { sec = document.getElementById(m[1]); box = sec && sec.querySelector('[data-box]'); b = box && box.querySelector('.list37 [data-a="pick"][data-n="' + m[2] + '"]'); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); return; }
+    if (h && h.indexOf(':') < 0 && ADDR[h] != null) try { history.replaceState(null, '', '#' + h + ':' + ADDR[h]); } catch (e) {}
   }
   function me() { var m = D.store.get('me', {}) || {}; return m.role || ''; }
   function mySet() { var m = D.store.get('me', {}) || {}; return m.set || ''; }
@@ -1211,10 +1227,12 @@
     var box = boxOf(id); if (!box || !P) return;
     var S;
     function reset(c) { S = { c: c, v: Math.random() < .5 ? 'A' : 'B', st: 0, y: -1 }; forget(id, c + '.'); }
+    function xr(p, v) { return typeof p.xr === 'number' ? p.xr : p.xr[v === 'A' ? 0 : 1]; }   /* 0.9: a late fact may matter in one version and not in the other */
+    function xa(p, v) { return typeof p.xa === 'string' ? p.xa : p.xa[v === 'A' ? 0 : 1]; }
     function sheet(p) {
       return '<div class="ponly" id="pairT" aria-hidden="true"><h3 class="ct">' + E(p.t) + '</h3><p class="small">Same referral, different decision. The teacher\'s sheet. ' + E(p.d) + '.</p>' + tag('Read aloud') + '<p>' + E(p.ref) + '</p>' + tag('Ask') + '<p>' + E(p.q) + '</p>' + ul(p.f) +
         '<table class="t36"><thead><tr><th scope="col">Version A, for one resident</th><th scope="col">Version B, for the other</th></tr></thead><tbody><tr><td>' + E(p.A) + '</td><td>' + E(p.B) + '</td></tr><tr><td>' + ul(p.ra) + '</td><td>' + ul(p.rb) + '</td></tr></tbody></table>' +
-        tag('Then tell them this') + '<p>' + E(p.x) + '</p><p><b>' + E(O.yn[p.xr]) + '.</b> ' + E(p.xa) + '</p>' + tag(O.safe) + '<p>' + E(p.safe) + '</p>' + tag(O.short) + '<p>' + E(p.short) + '</p>' + tag('A week later, ask') + '<p>' + E(p.later) + '</p>' + tag(O.adv) + '<p>' + E(p.adv) + '</p></div>';
+        tag('Then tell them this') + '<p>' + E(p.x) + '</p>' + (typeof p.xa === 'string' ? '<p><b>' + E(O.yn[xr(p, 'A')]) + '.</b> ' + E(p.xa) + '</p>' : '<p><b>' + E(O.vera) + ': ' + E(O.yn[xr(p, 'A')]) + '.</b> ' + E(xa(p, 'A')) + '</p><p><b>' + E(O.verb) + ': ' + E(O.yn[xr(p, 'B')]) + '.</b> ' + E(xa(p, 'B')) + '</p>') + tag(O.safe) + '<p>' + E(p.safe) + '</p>' + tag(O.short) + '<p>' + E(p.short) + '</p>' + tag('A week later, ask') + '<p>' + E(p.later) + '</p>' + tag(O.adv) + '<p>' + E(p.adv) + '</p></div>';
     }
     function draw(f) {
       var p = P[S.c], V = S.v, W = V === 'A' ? 'B' : 'A', k = S.c + '.', h = picker(O.pick, P.map(function (x) { return x.t; }), S.c, 'pick', true);
@@ -1226,7 +1244,7 @@
         else {
           h += card(yours(id, k + 'b') + ul(p['r' + V.toLowerCase()]), true, ' data-ans="1"') + card(tag(O.extra) + told(p.x), false, ' data-extra') + '<p class="q36">' + E(O.q3) + '</p>' + picker(O.q3, O.yn, S.y, 'yn', false);
           if (S.y >= 0) {
-            h += card('<p class="verdict" tabindex="-1"><b>' + E(S.y === p.xr ? 'That is right.' : 'Think again.') + '</b> ' + E(p.xa) + '</p>', true) + card(tag(O.other) + told(p[W]), false, ' data-ver="' + W + '"');
+            h += card('<p class="verdict" tabindex="-1"><b>' + E(S.y === xr(p, V) ? 'That is right.' : 'Think again.') + '</b> ' + E(xa(p, V)) + '</p>' + (O.part ? '<p class="small late38">' + E(O.part) + '</p>' : ''), true) + card(tag(O.other) + told(p[W]), false, ' data-ver="' + W + '"');
             if (S.st === 2) h += '<p class="q36">' + E(O.q4) + '</p><div class="row">' + btn(O.show4, 'go', null, 'primary small') + '</div>';
             else h += card(ul(p['r' + W.toLowerCase()]) + (p.same ? '<p class="small"><b>' + E(O.sameNote) + '</b></p>' : ''), true, ' data-ans="2"') + card(tag(O.about) + '<p><b>' + E(p.d) + '.</b> ' + E(p.k || '') + '</p>' + tag(O.safe) + '<p>' + E(p.safe) + '</p>' + tag(O.short) + '<p>' + E(p.short) + '</p>') + card(tag(O.later) + '<p>' + E(p.later) + '</p>' + tag(O.adv) + '<p>' + E(p.adv) + '</p>' + (p.l ? '<p class="uses"><b>Practise this:</b> <a href="' + p.l[0] + '">' + E(p.l[1]) + '</a></p>' : '')) + '<p class="given36"><b>To keep:</b> ' + E(O.keep) + '</p><div class="row">' + (S.c < P.length - 1 ? btn(O.nxt, 'pick', S.c + 1, 'primary small') : '') + btn('Start this one again', 'again') + '</div>' + tail(id, true);
           }
@@ -1234,6 +1252,7 @@
       }
       h += '<details class="card36 noprint"><summary>With two residents, or on paper</summary><p>Give version A to one and version B to the other, before anyone explains. Read the referral aloud, and let each say what they would do next. <a href="super.html#seven">Seven minutes, twice</a> sets out the round.</p><p class="small muted">The sheet has both versions, and the notes for the teacher. Reading it first spoils the exercise.</p><div class="row">' + btn('Print the teacher\'s sheet', 'tp') + '</div></details>' + sheet(p);
       box.innerHTML = h; if (f) focusTo(box, f);
+      var rd = document.querySelector('#pair [data-only]'); if (rd) rd.hidden = p.key !== rd.getAttribute('data-only');   /* 0.9: the one reading belongs to one referral, and shows only with it */
     }
     wire(box, function (a, n) {
       if (a === 'pick') { reset(+n); draw('[data-case]'); }
@@ -1267,6 +1286,33 @@
       else if (a === 'go') { S.st++; draw('[data-ans="' + (S.st - 1) + '"]'); }
     });
     reset(0); REDRAW.push(function () { draw(); }); if (!byAddress('heard', H.length, function (n) { reset(n); draw(); })) draw();
+  }
+
+  /* ================= 0.9: posted in another department. One card for each of eight postings, three lines for today, and one task to say aloud ================= */
+  function posted(id, L, O) {
+    var box = boxOf(id); if (!box || !L) return;
+    var S, SH = 'alliedSheet';
+    function reset(c) { S = { c: c, st: 0 }; forget(id, c + '.'); }
+    function day() { var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5); }   /* a different line each day, the same for everybody, and nothing kept */
+    function draw(f) {
+      var c = L[S.c], d = day(), k = S.c + '.', h = picker(O.pick, L.map(function (x) { return x.s || x.t; }), S.c, 'pick', false);
+      h += '<div id="' + SH + '" data-case><h3 class="ct">' + E(c.t) + '</h3><p>' + E(c.sub) + '</p>';
+      h += '<div class="card36 b36 today38" data-today>' + tag(O.today) + '<p class="part36"><span>' + E(O.w1) + '</span>' + E(c.watch[d % c.watch.length]) + '</p><p class="part36"><span>' + E(O.a1) + '</span>' + E(c.ask[d % c.ask.length]) + '</p><p class="part36"><span>' + E(O.s1) + '</span>' + E(c.host) + '</p></div>';
+      h += '<div class="g36">' + card(tag(O.watch) + ul(c.watch)) + card(tag(O.ask) + ul(c.ask)) + card(tag(O.doit) + ul(c.doit)) + card(tag(O.back) + ul(c.back)) + '</div>';
+      h += card(tag(O.notyours) + '<p>' + E(c.notyours) + '</p>' + tag(O.none) + '<p>' + E(c.none) + '</p>') + '</div>';
+      h += card(tag(O.task) + told(c.task), false, ' data-task') + '<p class="q36">' + E(O.q) + '</p>';
+      if (S.st === 0) h += gate(id, k + 'a', O.show, 'go', 'What you would ask or say');
+      else h += card(yours(id, k + 'a') + tag(O.listen) + ul(c.listen), true, ' data-ans="0"') + card(tag(O.again) + '<p>' + E(c.again) + '</p>') + '<p class="given36"><b>To keep:</b> ' + E(O.keep) + '</p>' + tail(id, false);
+      if (c.l && c.l.length) h += '<p class="uses"><b>' + E(O.uses) + '</b> ' + c.l.map(function (l) { return '<a href="' + l[0] + '">' + E(l[1]) + '</a>'; }).join(' \u00b7 ') + '</p>';
+      h += '<div class="row noprint">' + btn(O.print, 'print') + (S.c < L.length - 1 ? btn(O.next, 'pick', S.c + 1) : '') + '</div>';
+      box.innerHTML = h; if (f) focusTo(box, f);
+    }
+    wire(box, function (a, n) {
+      if (a === 'pick') { reset(+n); draw('[data-case]'); }
+      else if (a === 'go') { S.st = 1; draw('[data-ans="0"]'); }
+      else if (a === 'print') printEl($(SH));
+    });
+    reset(0); REDRAW.push(function () { draw(); }); if (!byAddress('allied', L.length, function (n) { reset(n); draw(); }, L.map(function (x) { return x.key; }))) draw();
   }
 
   /* ================= 0.7: how many of how many? Four numbers, and one sentence that can be defended ================= */
@@ -1312,6 +1358,8 @@
   look('appsBox', X.apps, X.appsOpt); sort('machineBox', X.machine, X.machineOpt); sort('phoneBox', X.phone, X.phoneOpt); sort('judgesBox', X.judges, X.judgesOpt); howmany('howmanyBox', X.howmany);
   /* 0.8 */
   heard('heardBox', X.heard, X.heardOpt); look('thinkBox', X.think, X.thinkOpt);
+  /* 0.9 */
+  posted('alliedBox', X.allied, X.alliedOpt);
   /* clinical practice */
   companion('beforeBox', X.companion); consult('invisibleBox', X.invisible); words('wordsBox', X.reword); sort('todayBox', X.today, { pick: 'Visits' }); leap('handoverBox', X.handover); reveal('secondBox', X.second, 'Return visits'); debrief('debriefBox', X.debrief); reveal('repeatBox', X.repeat, 'Kinds of moment', { clinical: false, next: 'Another kind of moment' }); branch('roomwBox', X.roomw, { pick: 'Moments', moment: 'What is happening', q: 'What do you do?', reply: 'What you do', next: 'Next moment', after: 'Try the others too. Then act it out with a colleague, and change places.' });
   /* the developing child */
@@ -1337,4 +1385,5 @@
   folder('commonBox', X.common, X.commonOpt); terms('termsBox', X.terms);
   cmap('mapBox', X.mapd);
   stuckAll(); missedAll();
+  openByAddress(); window.addEventListener('hashchange', openByAddress);
 })();
