@@ -105,14 +105,17 @@
   window.addEventListener('pageshow', devAll);
 
   /* ---------- the line under each heading: checked or not, and by whom ---------- */
-  $$('[data-label]').forEach(function (p) {
-    var r = REV[p.getAttribute('data-label')]; if (!r || !r.by) return;
+  $$('[data-label], [data-sub]').forEach(function (p) {   /* 0.10: a sheet inside a part carries data-sub, and is checked and held back under its own name */
+    var r = REV[p.getAttribute('data-label') || p.getAttribute('data-sub')]; if (!r || !r.by) return;
     var k = p.getAttribute('data-kind'); p.textContent = (k === 'fict' || k === 'draft' ? 'Invented, and written for teaching. ' : '') + 'Checked by ' + r.by + (r.on ? ' on ' + r.on : '') + '.';
     p.setAttribute('data-checked', '1');
   });
   $$('[data-hold]').forEach(function (d) { if (D.heldC(d.getAttribute('data-hold'))) d.innerHTML = HOLD; });
   setTimeout(function () { $$('section [data-box]').forEach(function (d) { if (!d.firstChild) d.innerHTML = '<p class="small">This exercise did not open. Reload the page. If it still does not open, <a href="index.html#all">every part is listed here</a>, and the sheets can be printed without it.</p>'; }); }, 8000);   /* 0.9 */
   $$('[data-with]').forEach(function (d) { if (D.heldC(d.getAttribute('data-with'))) d.hidden = true; });
+  /* 0.12: a name in the settings of this copy that is the name of no part is said on the page about checking, so that a slip of the hand does not pass for a review or for a part held back */
+  (function () { var P = window.DWWC_PARTS, sec = document.getElementById('check'); if (!P || !sec) return; var bad = Object.keys(REV).concat(HOLDL, CFG.first || []).filter(function (id, i, a) { return P.indexOf(id) < 0 && a.indexOf(id) === i; }); if (!bad.length) return;
+    var d = document.createElement('div'); d.className = 'note'; d.setAttribute('role', 'note'); d.setAttribute('data-badids', bad.length); d.innerHTML = '<p><b>In the settings of this copy, ' + (bad.length === 1 ? 'one name is' : bad.length + ' names are') + ' not the name of any part:</b> ' + bad.map(E).join(', ') + '. Nothing is shown, and nothing is held back, for a name that is no part. The README lists the names.</p>'; sec.appendChild(d); })();
   (function () { var nav = document.querySelector('.top .nav'), cur = nav && nav.querySelector('a[aria-current]'); if (cur && nav.scrollWidth > nav.clientWidth + 2) nav.scrollLeft = Math.max(0, cur.offsetLeft - nav.offsetLeft - 16); })();   /* on a phone the menu scrolls too: keep this page's link in view */
 
   /* ---------- tabs. A part that is held back by name, or left out of the first release, loses its tab ---------- */
@@ -141,6 +144,7 @@
   function norm(t) { return String(t || '').toLowerCase().replace(/['\u2018\u2019`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
   function dangerIn(q) {
     var n = ' ' + norm(q) + ' ', hit = '';
+    ((window.DWWC_SAYS || {}).calm || []).forEach(function (p) { n = n.split(' ' + p + ' ').join(' '); });   /* 0.12: "substance abuse" is not a report of abuse. The list is short and is in the search data; the button for a child in danger stays where it is */
     ['now', 'protect', 'change'].forEach(function (k) {
       if (hit) return;
       DANGER[k].forEach(function (w) { if (hit) return; var star = w.slice(-1) === '*', x = star ? w.slice(0, -1) : w; if (n.indexOf(' ' + x + (star ? '' : ' ')) >= 0) hit = k; });
@@ -178,9 +182,10 @@
     LIST = window.DWWC_INDEX.map(function (it) { var o = { it: it, t: norm(it[0]).split(' '), x: (norm(it[3]) + ' ' + norm(it[5])).trim().split(' '), p: norm(it[5]).split(' ') }; o.t.concat(o.x).forEach(function (w) { if (w.length > 3) VOC[w] = 1; }); return o; });
     return LIST;
   }
-  function best(words, w, eq, pre, mid) { var s = 0; for (var i = 0; i < words.length; i++) { var v = words[i]; if (v === w) return eq; if (v.indexOf(w) === 0) s = Math.max(s, pre); else if (w.length > 3 && v.length > 3 && w.indexOf(v) === 0) s = Math.max(s, mid); else if (w.length > 4 && v.indexOf(w) > 0) s = Math.max(s, mid); } return s; }
+  function best(words, w, eq, pre, mid) { var s = 0; for (var i = 0; i < words.length; i++) { var v = words[i]; if (v === w) return eq; if (v.indexOf(w) === 0) s = Math.max(s, pre); else if (w.length > 3 && v.length > 3 && w.indexOf(v) === 0 && v.length * 2 > w.length) s = Math.max(s, mid);   /* 0.12: the entry's word must be more than half of the word that was typed: "seizures" finds "seizure" and "adulthood" finds "adult", but "overdose" does not find "over" */ else if (w.length > 4 && v.indexOf(w) > 0) s = Math.max(s, mid); } return s; }
+  function heldIt(it) { return !!it[4] && it[4].split('+').some(function (id) { return D.heldC(id); }); }   /* 0.10: a sheet inside a part is held when either is */
   function look(ws) {
-    return index().map(function (o) { var s = 0, got = 0; ws.forEach(function (w) { var k = Math.max(best(o.t, w, 10, 7, 4), best(o.x, w, 6, 4, 2)); if (k) { got++; s += k + best(o.p, w, 2, 1, 0); } }); if (ws.length > 1 && norm(o.it[0]).indexOf(ws.join(' ')) >= 0) s += 6; return [s, got, o.it]; }).filter(function (r) { return r[1] > 0 && !(r[2][4] && D.heldC(r[2][4])); }).sort(function (a, b) { return b[1] - a[1] || b[0] - a[0]; });
+    return index().map(function (o) { var s = 0, got = 0; ws.forEach(function (w) { var k = Math.max(best(o.t, w, 10, 7, 4), best(o.x, w, 6, 4, 2)); if (k) { got++; s += k + best(o.p, w, 2, 1, 0); } }); if (ws.length > 1 && norm(o.it[0]).indexOf(ws.join(' ')) >= 0) s += 6; return [s, got, o.it]; }).filter(function (r) { return r[1] > 0 && !heldIt(r[2]); }).sort(function (a, b) { return b[1] - a[1] || b[0] - a[0]; });
   }
   function near(a, b) {   /* one slip of the finger apart: a letter changed, missing, added, or two that changed places */
     var d = a.length - b.length, i = 0, j; if (d > 1 || d < -1) return false;
@@ -190,7 +195,7 @@
   }
   function mend(ws) {
     var done = false, out = ws.map(function (w) {
-      if (w.length < 4) return w; var k, c = [];
+      if (w.length < 4 || notHere(w)) return w; var k, c = [];
       for (k in VOC) { if (k.indexOf(w) === 0) return w; }
       for (k in VOC) if (near(w, k)) c.push(k);
       if (!c.length) return w; done = true; return c.sort(function (x, y) { return (y[0] === w[0]) - (x[0] === w[0]) || y.length - x.length; })[0];
@@ -200,31 +205,46 @@
   /* 0.9: what this site does not hold is said before anything near it is offered, and a word with two meanings leads with the one a resident more often wants.
      Set from two outside reviews of 0.8, in which "medication monitoring" led to a medication history and "exam" to the physical examination. */
   var SAYS = window.DWWC_SAYS || { first: {}, nothere: [] };
-  function notHere(q) {
-    var n = ' ' + norm(q) + ' ', out = '';
-    SAYS.nothere.forEach(function (r) { if (out) return; r[0].forEach(function (w) { if (out) return; var star = w.slice(-1) === '*', x = star ? w.slice(0, -1) : w; if (n.indexOf(' ' + x + (star ? '' : ' ')) >= 0) out = r[1]; }); });
+  function notHereRow(q) {
+    var n = ' ' + norm(q) + ' ', out = null;
+    SAYS.nothere.forEach(function (r) { if (out) return; r[0].forEach(function (w) { if (out) return; var star = w.slice(-1) === '*', x = star ? w.slice(0, -1) : w; if (n.indexOf(' ' + x + (star ? '' : ' ')) >= 0) out = r; }); });
     return out;
+  }
+  function notHere(q) { var r = notHereRow(q); return r ? r[1] : ''; }
+  /* 0.12: two ways of typing one thing are looked up as one: "selfharm" as "self harm", "fit" as "seizure". Only the list of results is affected: what is typed is still what the danger words are looked for in. */
+  function same(raw) {
+    var M = SAYS.same || {}, n = ' ' + raw + ' ', k;
+    for (k in M) if (k.indexOf(' ') > 0) n = n.split(' ' + k + ' ').join(' ' + M[k] + ' ');
+    return n.trim().split(' ').map(function (w) { return M[w] || w; }).join(' ');
   }
   function openSearch(q0) {
     q0 = typeof q0 === 'string' ? q0 : '';
     D.modal('Search this edition', '<p class="nowline"><button type="button" class="small" data-opennow="now">A child in danger now? What to do</button></p><label for="csq" class="small muted">A symptom, a task or an abbreviation</label><input type="search" id="csq" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"><div id="csnow"></div><div id="csnote" class="nothere38" role="note" hidden></div><p class="small muted" id="cscount" role="status"></p><ul class="factlist" id="csres"></ul><p class="small muted">What you type here is not kept and not sent. Never type a child\'s name.</p>', [{ label: 'Close' }]);
     var q = document.getElementById('csq'), res = document.getElementById('csres'), cnt = document.getElementById('cscount'), nowEl = document.getElementById('csnow'), noteEl = document.getElementById('csnote'), exact = false, lastK = null, lastN = null;
     function row(it) {
-      var r = it[4] && REV[it[4]], st = it[4] ? (r && r.by ? 'checked by a teacher' : 'not yet checked by a teacher') : '';
+      var r = it[4] && REV[it[4].split('+')[0]], st = it[4] ? (r && r.by ? 'checked by a teacher' : 'not yet checked by a teacher') : '';
       return '<li><a href="' + E(it[1]) + '"><b>' + E(it[0]) + '</b></a>' + (it[5] ? '<span class="srp">' + E(it[5]) + '</span>' : '') + '<span class="small muted srk">' + E(it[2]) + (st ? ', ' + st : '') + '</span></li>';
     }
     function show() {
-      var raw = norm(q.value), k = dangerIn(q.value), h = '', all, ws, full, part, fixed = null;
+      var typed = norm(q.value), raw = same(typed), k = dangerIn(q.value), h = '', all, ws, full, part, fixed = null;
       if (k !== lastK) { var nl = document.querySelector('.modal .nowline'); if (nl) nl.hidden = !!k; nowEl.innerHTML = k ? panel(k) + '<p class="nowafter"><b>On this site, for learning later</b></p>' : ''; lastK = k; }
-      var nh = k ? '' : notHere(q.value), sk = /stuck|hint|clue/.test(raw) && document.querySelector('section[id]:not([hidden]) [data-sk="more"]');
+      var nhr = k ? null : notHereRow(q.value), nh = nhr ? nhr[1] : '', sk = /stuck|hint|clue/.test(raw) && document.querySelector('section[id]:not([hidden]) [data-sk="more"]');
       if (nh !== lastN) { noteEl.hidden = !nh; noteEl.innerHTML = nh ? '<p>' + E(nh) + '</p>' + (sk ? '<button type="button" class="small" data-tostuck>Go to the help on this page</button>' : '') : ''; lastN = nh; }
       if (!index()) { cnt.textContent = ''; res.innerHTML = '<li>The search list did not load. <a href="index.html#all">See everything on one page</a></li>'; return; }
       if (!raw) { cnt.textContent = 'Some places to begin'; res.innerHTML = ['reason.html#sim', 'refer.html#common', 'practice.html#before', 'refer.html#flags', 'train.html#paths', 'super.html#cardst'].map(function (a) { return LIST.filter(function (o) { return o.it[1] === a; })[0]; }).filter(Boolean).map(function (o) { return row(o.it); }).join(''); return; }
+      if (nhr && nhr[2]) {   /* 0.12: no part that merely shares a word is offered beside it */
+        var ls = nhr[2].filter(function (l) { var o = index().filter(function (x) { return x.it[1] === l[1]; })[0]; return !o || !heldIt(o.it); });   /* a part that this copy holds back is not offered */
+        cnt.textContent = ls.length ? 'What this site does have:' : 'Nothing on this site matches those words.';
+        res.innerHTML = ls.map(function (l) { return '<li><a href="' + E(l[1]) + '"><b>' + E(l[0]) + '</b></a>' + (l[2] ? '<span class="small muted srk">' + E(l[2]) + '</span>' : '') + '</li>'; }).join('') + (ls.some(function (l) { return l[1] === 'about.html#later'; }) ? '' : '<li><a href="about.html#later">What is not here yet</a></li>');
+        return;
+      }
       all = raw.split(' '); ws = all.filter(function (w) { return !STOP[w]; }); if (!ws.length) ws = all;
-      var L = look(ws), lead = ws.length === 1 && SAYS.first[ws[0]];
+      var L = look(ws), lead = ws.length === 1 && SAYS.first[ws[0]], ph = (SAYS.phrase || {})[ws.join(' ')] || (SAYS.phrase || {})[raw] || (SAYS.phrase || {})[typed];
       if (lead) L = L.slice().sort(function (a, b) { var i = lead.indexOf(a[2][1]), j = lead.indexOf(b[2][1]); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); });   /* the sort keeps the order of the rest */
       full = L.filter(function (r) { return r[1] === ws.length; });
-      if (!full.length && !exact) { var m = mend(ws); if (m) { var L2 = look(m), f2 = L2.filter(function (r) { return r[1] === m.length; }); if (f2.length || !L.length) { fixed = m.join(' '); L = L2; full = f2; } } }
+      /* 0.10: two words that together mean one thing lead with that thing, whatever else shares a word with them: "written exam" is not "where the law is written" */
+      if (ph) { var top = []; ph.forEach(function (a) { index().forEach(function (o) { if (o.it[1] === a && !heldIt(o.it) && !top.some(function (r) { return r[2] === o.it; })) top.push([99, ws.length, o.it]); }); }); if (top.length) full = top.concat(full.filter(function (r) { return ph.indexOf(r[2][1]) < 0; })); }
+      if (!exact) { var m = mend(ws); if (m) { var L2 = look(m), f2 = L2.filter(function (r) { return r[1] === m.length; }); if (f2.length || (!full.length && !L.length)) {   /* 0.11: a word that is in no entry, and is one slip from a word that is, is mended even when a shorter word inside it found something */ fixed = m.join(' '); L = L2; full = f2; var ld = m.length === 1 && SAYS.first[m[0]]; if (ld) { L = L.slice().sort(function (a, b) { var i = ld.indexOf(a[2][1]), j = ld.indexOf(b[2][1]); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); }); full = L.filter(function (r) { return r[1] === m.length; }); } } } }   /* 0.11: a mended word leads where the right spelling leads */
       part = full.length || nh ? [] : L;   /* 0.9: beside a note that the thing is not here, parts that only share a word are not offered: "monitoring" is not "history" */
       if (fixed) h += '<li class="fixd">Showing <b>' + E(fixed) + '</b>. <button type="button" class="small" data-exact>Search for "' + E(q.value.trim()) + '" instead</button></li>';
       if (full.length) { cnt.textContent = full.length > 12 ? 'The 12 nearest of ' + full.length : full.length + (full.length === 1 ? ' result' : ' results'); h += full.slice(0, 12).map(function (r) { return row(r[2]); }).join(''); }
@@ -325,7 +345,7 @@
     var a = e.target.closest && e.target.closest('[data-report]'); if (!a) return; e.preventDefault();
     var where = (document.querySelector('h1') || {}).textContent + ' ' + location.hash, mail = (CFG.feedback || {}).email || '';
     var text = 'Department Without Walls, Child and Adolescent Psychiatry Edition, version ' + (CFG.version || '') + '\nWhere: ' + where + '\n\nPlease write nothing here about a real child, a real family or a real resident.\n\nWhat is wrong:\n\nWhat it should say:\n\nYour name and post, if you are willing to be named as a reviewer:\n';
-    if (mail) D.modal('Report an error', '<p>Send this to <b>' + E(mail) + '</b>. Do not include anything about a real child.</p><textarea readonly id="mText"></textarea>', [{ label: 'Copy the text', primary: true, fn: function () { D.copy(text); return true; } }, { label: 'Open in email', fn: function () { location.href = 'mailto:' + mail + '?subject=' + encodeURIComponent('DWW CAP Edition: an error') + '&body=' + encodeURIComponent(text); } }, { label: 'Close' }]);
+    if (mail) D.modal('Report an error', '<p>Send this to <b>' + E(mail) + '</b>, with no name, no hospital number, no photograph and nothing else about a real child or family, even if you typed it into an exercise.</p><textarea readonly id="mText"></textarea>', [{ label: 'Copy the text', primary: true, fn: function () { D.copy(text); return true; } }, { label: 'Open in email', fn: function () { location.href = 'mailto:' + mail + '?subject=' + encodeURIComponent('DWW CAP Edition: an error') + '&body=' + encodeURIComponent(text); } }, { label: 'Close' }]);
     else D.showText('Report an error', text, 'Copy this and send it to the toolkit team.');
     var ta = document.getElementById('mText'); if (ta) ta.value = text;
   });

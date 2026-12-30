@@ -1,8 +1,8 @@
 /* Department Without Walls: Child and Adolescent Psychiatry Edition. The one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.9',
-  updated: '2026-12-27',
+  version: '0.13',
+  updated: '2026-12-30',
 
   /* The look the edition opens in: 'terra', 'navy', 'plum', or '' for the look of the PG and Faculty Editions. A reader's own choice, made on the About page, is kept on their device and wins. */
   skin: 'terra',
@@ -26,7 +26,7 @@ window.DWW_CONFIG = {
   hold: [],
 
   /* The first parts proposed for teachers to read. With onlyFirst: true, these are the only parts the edition shows, and everything else is hidden.
-     A second group to read next, because residents will look things up in them: commonBox, flagsSec, lawSec, examSec, mseSec, milesSec, testsSec, earlyBox, simBox, againBox, stepsBox, pairBox, nowordsBox, waitBox, takeBox, machineBox, appsBox, heardBox, thinkBox, alliedBox. */
+     A second group to read next, because residents will look things up in them: commonBox, flagsSec, lawSec, examSec, mseSec, milesSec, testsSec, earlyBox, simBox, againBox, stepsBox, pairBox, nowordsBox, waitBox, takeBox, machineBox, appsBox, heardBox, thinkBox, alliedBox, papersBox, sessionsBox, evidenceBox, careerBox. */
   first: ['firstdaySec', 'beforeBox', 'histSec', 'talkSec', 'wordsBox', 'roomwBox', 'debriefBox', 'observeBox', 'clockBox', 'voicesBox', 'detectiveBox', 'quietBox', 'twoBox', 'calibBox', 'testdayBox', 'wrongsBox', 'disagreeBox', 'uncertainBox', 'abcBox', 'schoolBox', 'wardBox', 'missingBox', 'pathsBox', 'postingBox', 'presentBox'],
   onlyFirst: false,
 
@@ -332,6 +332,27 @@ window.DWW_CONFIG = {
         "how": "Only the abstract was read."
     },
     {
+        "t": "In a summer classroom, a stimulant medicine improved behaviour and the amount of seatwork finished on every day, with no detectable difference in how much of the taught material 173 children aged 7 to 12 learnt",
+        "where": "Academic training: A study that changes the question",
+        "src": "Pelham WE, Altszuler AR, Merrill BM, Raiker JS, Macphee FL, Ramos M, et al. The effect of stimulant medication on the learning of academic curricula in children with ADHD: A randomized crossover study. J Consult Clin Psychol. 2022;90(5):367-380. doi:10.1037/ccp0000725",
+        "d": "28 December 2026",
+        "how": "The abstract was read in PubMed. The paper was not read, so its methods and its figures beyond the abstract were not checked."
+    },
+    {
+        "t": "In 124 young people aged 7 to 17 whose OCD had partly responded to medicine, 68.6% responded when a full course of CBT was added, 34.0% with instructions in CBT and 30.0% with medicine management alone",
+        "where": "Academic training: A study that changes the question",
+        "src": "Franklin ME, Sapyta J, Freeman JB, Khanna M, Compton S, Almirall D, et al. Cognitive behavior therapy augmentation of pharmacotherapy in pediatric obsessive-compulsive disorder: the Pediatric OCD Treatment Study II (POTS II) randomized controlled trial. JAMA. 2011;306(11):1224-32. doi:10.1001/jama.2011.1344",
+        "d": "28 December 2026",
+        "how": "The abstract was read in PubMed. The paper and its correction of 2012, which by its title concerns a financial disclosure, were not read. A correction to it has been published."
+    },
+    {
+        "t": "In 251 adolescents in six government schools in New Delhi, problem solving with a lay counsellor lowered the problems that they had named themselves (3.52 against 4.60 at six weeks), with no clear difference on a questionnaire total (17.48 against 18.33)",
+        "where": "Academic training: A study that changes the question",
+        "src": "Michelson D, Malik K, Parikh R, Weiss HA, Doyle AM, Bhat B, et al. Effectiveness of a brief lay counsellor-delivered, problem-solving intervention for adolescent mental health problems in urban, low-income schools in India: a randomised controlled trial. Lancet Child Adolesc Health. 2020;4(8):571-582. doi:10.1016/S2352-4642(20)30173-5",
+        "d": "28 December 2026",
+        "how": "The abstract was read in PubMed. The paper and its correction of September 2020 were not read. A correction to it has been published."
+    },
+    {
         "t": "What the practical examination in MD Psychiatry contains: a long case, a neurology short case, a psychiatry short case and a viva",
         "where": "Academic training: The child as a long case",
         "src": "National Medical Commission. Guidelines for competency based postgraduate training programme for MD in Psychiatry. The copy on the website of the Kalinga Institute of Medical Sciences.",
@@ -456,6 +477,27 @@ window.DWW_CONFIG = {
         "src": "Protection of Children from Sexual Offences Act, 2012, sections 19 and 21, on India Code",
         "d": "27 December 2026",
         "how": "The Act was read through a fetch tool's account of it on 27 December 2026. The words of sub-section (1) of section 19 were then seen in a search result that quoted them, on the same day. Not checked by a lawyer."
+    },
+    {
+        "t": "How a website is put on the home screen of an iPhone: in Safari, through the Share menu, \"Add to Home Screen\"",
+        "where": "About: On your phone, and without a connection",
+        "src": "Apple. iPhone User Guide: Bookmark a website in Safari on iPhone. support.apple.com",
+        "d": "28 December 2026",
+        "how": "Seen as a result of a web search. The page itself was not opened, and the words differ between versions of iOS."
+    },
+    {
+        "t": "How a website is installed from Chrome on Android: the menu, \"Add to Home screen\", then \"Install app\"",
+        "where": "About: On your phone, and without a connection",
+        "src": "Chrome for Developers. How Chrome helps users install the apps they value. developer.chrome.com",
+        "d": "28 December 2026",
+        "how": "Seen as a result of a web search. The page itself was not opened."
+    },
+    {
+        "t": "Which publications belong in a training library for child psychiatry",
+        "where": "About: A reading library",
+        "src": "A list of 100 publications drawn up by an outside reviewer and shared with us, with the records of Crossref and PubMed for each",
+        "d": "28 December 2026",
+        "how": "Each reference was matched to its record: 86 in Crossref, 12 more on PubMed with the DOI then resolved, and 2 not matched. None of the publications was read."
     },
     {
         "t": "Young psychiatrists' rating of their own training in child and adolescent psychiatry",

@@ -1,9 +1,9 @@
 /* Offline use for the Child and Adolescent Psychiatry Edition: fresh from the network when online, from the saved copy when not.
    Its saved copy is named dwwc-v...; it never touches the PG Edition's copy (dww-v...), the Faculty Edition's (dwwf-v...) or any other site's. */
-var V = '0.9';   /* keep in step with version in config.js and the ?v= on every page */
+var V = '0.13';   /* keep in step with version in config.js and the ?v= on every page */
 var CACHE = 'dwwc-v' + V;
 var PAGES = ['./', 'index.html', 'practice.html', 'develop.html', 'reason.html', 'treat.html', 'between.html', 'beyond.html', 'train.html', 'super.html', 'advanced.html', 'map.html', 'about.html', 'refer.html'];
-var CODE = ['styles.css', 'config.js', 'core.js', 'shell.js', 'cap.js', 'cindex.js', 'cdata1.js', 'cdata2.js', 'cdata3.js', 'cdata4.js', 'cdata5.js', 'cdata6.js', 'cdata7.js', 'cdata8.js', 'cdata9.js', 'cdata10.js', 'cdata11.js', 'cdata12.js', 'cdata13.js', 'cdata14.js', 'cdata15.js', 'cdata16.js', 'cdata17.js'];
+var CODE = ['styles.css', 'config.js', 'core.js', 'shell.js', 'cap.js', 'cindex.js', 'cdata1.js', 'cdata2.js', 'cdata3.js', 'cdata4.js', 'cdata5.js', 'cdata6.js', 'cdata7.js', 'cdata8.js', 'cdata9.js', 'cdata10.js', 'cdata11.js', 'cdata12.js', 'cdata13.js', 'cdata14.js', 'cdata18.js', 'cdata15.js', 'cdata16.js', 'cdata19.js', 'cdata17.js'];
 var OTHER = ['fonts/sourceserif600.woff2', 'fonts/sourceserif700.woff2', 'fonts/inter400.woff2', 'fonts/inter500.woff2', 'fonts/inter600.woff2', 'fonts/inter700.woff2', 'fonts/barlow400.woff2', 'fonts/barlow500.woff2', 'fonts/barlow600.woff2', 'fonts/barlow700.woff2', 'fonts/barlowcondensed600.woff2', 'fonts/barlowcondensed700.woff2',
   'stjohns.png', 'itop.png', 'icon-192.png', 'icon-512.png', 'manifest.json', 'fonts/dmsans400.woff2', 'fonts/dmsans500.woff2', 'fonts/dmsans600.woff2', 'fonts/dmsans700.woff2', 'fonts/fraunces500i.woff2', 'fonts/fraunces600.woff2', 'fonts/fraunces700.woff2'];
 var FILES = PAGES.concat(CODE.map(function (f) { return f + '?v=' + V; }), OTHER);

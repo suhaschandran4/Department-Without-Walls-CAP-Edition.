@@ -1,6 +1,6 @@
 # Department Without Walls: Child and Adolescent Psychiatry Edition
 
-Version 0.9. Nothing in it has been checked by a teacher yet.
+Version 0.13. Nothing in it has been checked by a teacher yet.
 
 A static website. It has no accounts and no database, nothing in it counts or follows readers, and nothing a reader types, ticks or searches for leaves their device. No AI runs inside it. The company that serves the pages keeps its own record of the internet addresses that ask for them, as every website host does.
 
@@ -20,7 +20,7 @@ Do not end the repository's name with a full stop. It becomes part of the addres
 | core.js | Storage, dates, dialogs and files: the Faculty Edition's file with this edition's own prefix (`dwwc.`), so no edition reads another's data |
 | shell.js | The page frame: what to do when a child is in danger, the search, the question about the device, dialogs, the tabs, the labels, the choice of look, backup |
 | cap.js | Every exercise and planning tool |
-| cdata1.js to cdata17.js | The content of the exercises: one file used on every page, one for the home page, one or two for each space, and one for the map. Every person in them is invented |
+| cdata1.js to cdata18.js | The content of the exercises: one file used on every page, one for the home page, one or two for each space, and one for the map. Every person in them is invented |
 | cindex.js | The search list |
 | sw.js, manifest.json, icon-192.png, icon-512.png | Offline use and the home-screen icon |
 | fonts/ | Fraunces and DM Sans for this edition's own looks; Inter, Barlow and Source Serif for the family look. Each has its licence beside it (SIL Open Font Licence 1.1) |
@@ -33,9 +33,11 @@ Each exercise, tool and sheet has an id. When a teacher has checked one, add it 
 
 The line under its heading then names the reviewer and the date. With `withhold: true`, only the parts listed there are shown.
 
-The 147 ids: beforeBox, histSec, talkSec, tenminSec, askingSec, invisibleBox, wordsBox, handoverBox, secondBox, todayBox, langsSec, phrasesSec, debriefBox, repeatBox, roomwBox, observeBox, describeBox, clockBox, earlyBox, contextBox, agesBox, turningBox, growBox, archiveBox, simBox, pairBox, againBox, stepsBox, voicesBox, detectiveBox, quietBox, assumeBox, negativeBox, changeBox, lensesBox, twoBox, fourpsBox, calibBox, prevdxBox, questionBox, testdayBox, scoreBox, opinionBox, threeBox, wrongsBox, strengthsBox, agendaBox, burdenBox, weekBox, uncertainBox, understoodBox, disagreeBox, repairBox, meetingBox, carerBox, goalsBox, abcBox, differenceBox, openingsBox, mdtBox, leaveSec, adultsBox, takeBox, heardBox, waitBox, lostBox, housesBox, graphBox, editBox, nochildBox, nowordsBox, flopBox, schoolBox, missingBox, futureBox, writingSec, referralBox, bedsideBox, wardBox, cnoteSec, kitSec, serviceSec, lawSec, pathsBox, firstdaySec, planBox, postingBox, nounitBox, elsewhereSec, alliedBox, distanceSec, ladderBox, hundredBox, casemixBox, presentBox, longcaseBox, vivaBox, fiveBox, aloneBox, journalBox, howmanyBox, thesisSec, enoughBox, mindBox, hiddenBox, blindBox, thinkBox, becomingBox, boundsBox, feedbackBox, reviewBox, designSec, roomBox, cardstBox, classesBox, scenesBox, sevenSec, judgesBox, stationSec, toolsSec, teamSec, unitSec, walkSec, formatsSec, auditBox, watchBox, skillsBox, keepsBox, firstBox, failedBox, blameBox, medmapBox, digitalSec, appsBox, machineBox, phoneBox, reviewsSec, twelveBox, mapBox, commonBox, flagsSec, examSec, mseSec, milesSec, testsSec, termsBox, diariesSec.
+The 162 ids: beforeBox, histSec, talkSec, tenminSec, askingSec, invisibleBox, wordsBox, handoverBox, secondBox, todayBox, langsSec, phrasesSec, debriefBox, repeatBox, roomwBox, observeBox, describeBox, clockBox, earlyBox, contextBox, agesBox, turningBox, growBox, seventeenBox, archiveBox, simBox, pairBox, readerSec, againBox, stepsBox, voicesBox, detectiveBox, quietBox, assumeBox, negativeBox, changeBox, lensesBox, twoBox, fourpsBox, calibBox, prevdxBox, needdxBox, questionBox, testdayBox, scoreBox, opinionBox, threeBox, wrongsBox, strengthsBox, agendaBox, burdenBox, weekBox, uncertainBox, understoodBox, disagreeBox, repairBox, meetingBox, carerBox, goalsBox, forwhomBox, abcBox, differenceBox, openingsBox, mdtBox, leaveSec, adultsBox, takeBox, heardBox, waitBox, lostBox, housesBox, graphBox, editBox, nochildBox, nowordsBox, flopBox, schoolBox, missingBox, futureBox, writingSec, referralBox, bedsideBox, wardBox, cnoteSec, kitSec, serviceSec, lawSec, pathsBox, leaveBox, firstdaySec, planBox, postingBox, followSec, nounitBox, circleSec, elsewhereSec, alliedBox, visitsSec, distanceSec, ladderBox, hundredBox, casemixBox, presentBox, longcaseBox, papersBox, vivaBox, fiveBox, aloneBox, careerBox, journalBox, evidenceBox, howmanyBox, thesisSec, enoughBox, mindBox, hiddenBox, blindBox, thinkBox, becomingBox, boundsBox, feedbackBox, reviewBox, caseSec, designSec, roomBox, cardstBox, classesBox, sessionsBox, scenesBox, sevenSec, judgesBox, stationSec, toolsSec, teamSec, unitSec, walkSec, formatsSec, auditBox, adoptSec, watchBox, skillsBox, keepsBox, firstBox, failedBox, blameBox, medmapBox, digitalSec, appsBox, machineBox, phoneBox, reviewsSec, twelveBox, mapBox, commonBox, flagsSec, nightSec, examSec, mseSec, milesSec, testsSec, termsBox, diariesSec.
 
 Three of them, mindBox, hiddenBox and threeBox, hold reasoning drafted by the build. Their line says so until a reviewer is recorded.
+
+Five of them are sheets that sit inside a part: nightSec (inside flagsSec), followSec (inside postingBox), caseSec (inside reviewBox), circleSec (inside nounitBox) and visitsSec (inside alliedBox). Each is signed, held or left out under its own id. A sheet shows only when its part shows too. Holding a sheet does not hide the part around it.
 
 ## Your hospital's own numbers
 
@@ -65,11 +67,21 @@ One of the ten paired referrals can be opened by name, as in reason.html#pair:ye
 
 From 0.9, in every exercise that has a list to choose from, the address in the browser names the case that is open (a name where there is one, otherwise its number). A link copied from the address bar opens that case. Choosing a case does not add a step to the browser's Back button.
 
+From 0.10 an address may open at a sheet inside a part: refer.html#flags:night, train.html#posting:follow, super.html#review:case, train.html#nounit:circle, train.html#allied:visits and train.html#thesis:outline. The part opens, and the page moves to the sheet.
+
 ## What search says when a thing is not here
 
 A search for a medicine, a dose, monitoring, an EEG or a scan, a way of assessing risk, or consent is answered first with one sentence that says what this site does not hold and where to turn. The words that set these sentences off, and the sentences, are in cindex.js under DWWC_SAYS, and in build/c1/data30.py under NOTHERE30. The names of ten medicines are in that list so that a search for one of them is answered; no page names a medicine. If you add a reviewed part on one of these subjects, take its words out of the list.
 
 A reader is asked whether the device is their own only when they first enter something that could be kept, and on the page about their data. Until they answer, nothing is kept after the tab closes.
+
+Two small tables at the top of cindex.js decide which result leads: `first` for one word with two meanings ("exam"), and `phrase` for two words that mean one thing ("written exam"). Both are made by the build from data30.py and data31.py.
+
+## The reading library
+
+about.html#library is a list of publications that an outside reviewer drew up. It is built from refs_library.json in the build source. On 28 December 2026 each of 100 references was looked up in Crossref; 86 agreed with a record on title, year and first author, 12 more were found on PubMed and their DOIs then resolved at Crossref, and two could not be matched and are named without a link. Three records name no authors, and their entries say so. Six carry a published correction, and none was marked as retracted on that day. Nobody read the papers for the page, and the reviewer's notes on what each is for were left out for that reason. Before adding a paper, match it to its record in the same way, and check it again for a retraction before each release. The titles in this list are the only place in the edition where a medicine is named.
+
+The three trials under A study that changes the question are in refs_lab.json, each as PubMed gave it on 28 December 2026. Only their abstracts were read.
 
 ## The look
 

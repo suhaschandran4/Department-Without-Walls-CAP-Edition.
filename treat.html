@@ -12,9 +12,9 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="config.js?v=0.9"></script>
+<script src="config.js?v=0.13"></script>
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwc.device')?L:S,u=JSON.parse(s.getItem('dwwc.ui')||S.getItem('dwwc.ui')||'{}'),h=document.documentElement;var k=typeof u.skin==='string'?u.skin:((window.DWW_CONFIG||{}).skin||'');if(/^(terra|navy|plum)$/.test(k))h.setAttribute('data-skin',k);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.9">
+<link rel="stylesheet" href="styles.css?v=0.13">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -43,6 +43,7 @@ ul.plain li:first-child{border-top:0}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 <div class="initbar"><div class="wrap">
 <a class="lg" href="https://www.stjohns.in/medicalcollege/departments-details/psychiatry" target="_blank" rel="noopener" title="Department of Psychiatry, St. John's Medical College"><img src="stjohns.png" alt="St. John's Medical College logo" width="32" height="32"></a>
 <a class="lg" href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener" title="Indian Teachers of Psychiatry"><img src="itop.png" alt="Indian Teachers of Psychiatry logo" width="32" height="32"></a>
@@ -54,7 +55,7 @@ ul.plain li:first-child{border-top:0}
 <nav class="nav" aria-label="Sections"><a href="practice.html">Clinic</a><a href="reason.html">Cases</a><a href="refer.html">Reference</a><a href="train.html">Training</a><a href="super.html">Teach</a><a href="index.html#all" aria-current="true">All parts</a></nav>
 </div></header>
 <noscript><div class="wrap"><div class="note"><p><b>The exercises on this page need JavaScript, which is switched off.</b> The sheets below can still be read. If a real child may be in danger, do not look here: stay with the child, tell your consultant or the senior on duty now, and use your hospital's emergency number, or 112. The Child Helpline is 1098, day and night.</p></div></div><style>main section[hidden]{display:block!important}.tabs{flex-wrap:wrap}.homefab{display:none}</style></noscript>
-<main class="wrap">
+<main id="main" tabindex="-1" class="wrap">
 <nav class="crumb38 noprint" aria-label="Where you are"><a href="index.html">Home</a><i aria-hidden="true">›</i><a href="index.html#all">All parts</a><span class="cpg"><i aria-hidden="true">›</i><b>Therapeutics</b></span><span id="crumbPart"></span></nav>
 <div class="pagehead">
 <svg class="pfold" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 29h38l-8 11H13z"/><path d="M24 7l11 22H13z"/><path class="ac" d="M24 7v22"/></svg>
@@ -63,7 +64,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead">What a plan asks of a child and a family, and the conversations that carry it. Medicines and psychotherapy are not here yet: they wait for a child psychiatrist, a pharmacist and teachers who supervise therapy.</p>
 </div>
 <div class="note safety" role="note"><p><b>If a real child may be at risk of harm, stop.</b> Nothing on this site replaces your hospital's procedure, and no exercise here should delay you. <button type="button" class="small" data-opennow="now">What to do, and whom to call</button></p></div>
-<nav class="tabs" id="tabs" aria-label="Therapeutics sections"><a href="#strengths">The strengths formulation</a><a href="#agenda">The child's agenda</a><a href="#burden">The family's treatment burden</a><a href="#week">The family's week</a><a href="#uncertain">The uncertainty consultation</a><a href="#understood">What the parent understood</a><a href="#disagree">The parent who disagrees</a><a href="#repair">Repairing with the child</a><a href="#meeting">The family meeting</a><a href="#carer">The caregiver in the room</a><a href="#goals">From an aim to a goal</a><a href="#abc">Before, during, after</a><a href="#difference">What made the difference?</a><a href="#openings">Before you have said anything</a><a href="#mdt">When the team disagrees</a></nav>
+<nav class="tabs" id="tabs" aria-label="Therapeutics sections"><a href="#strengths">The strengths formulation</a><a href="#agenda">The child's agenda</a><a href="#burden">The family's treatment burden</a><a href="#week">The family's week</a><a href="#uncertain">The uncertainty consultation</a><a href="#understood">What the parent understood</a><a href="#disagree">The parent who disagrees</a><a href="#repair">Repairing with the child</a><a href="#meeting">The family meeting</a><a href="#carer">The caregiver in the room</a><a href="#goals">From an aim to a goal</a><a href="#forwhom">It worked. For whom?</a><a href="#abc">Before, during, after</a><a href="#difference">What made the difference?</a><a href="#openings">Before you have said anything</a><a href="#mdt">When the team disagrees</a></nav>
 
 <section id="strengths">
 <h2>The strengths formulation</h2>
@@ -173,6 +174,15 @@ ul.plain li:first-child{border-top:0}
 <p class="read37" data-read="goals"><b>One reading.</b> <a href="https://doi.org/10.1177/1359104515615642" target="_blank" rel="noopener">Jacob and colleagues. Measuring what matters to patients: Using goal content to inform measure choice and development. Clin Child Psychol Psychiatry, 2017.</a> What young people choose as goals, and what questionnaires miss. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
+<section id="forwhom" hidden>
+<h2>It worked. For whom?</h2>
+<p class="plain37">Outcomes, and whose they are</p>
+<ul class="meta38" aria-label="About this part"><li>About 10 minutes</li><li>An exercise</li></ul>
+<p class="lead2">Four plans that succeeded by their own measure. For each: who counted the success, what was not counted, and who paid.</p>
+<p class="fict" data-label="forwhomBox" data-kind="fict">New in version 0.13. Sahana, Dinesh, Faisal, Bhavna and their families are invented. The builder of the site wrote every word. No young person, parent or teacher has read them. Not yet checked by a teacher.</p>
+<div id="forwhomBox" data-box></div>
+</section>
+
 <section id="abc" hidden>
 <h2>Before, during, after</h2>
 <p class="plain37">Functional assessment of behaviour</p>
@@ -215,16 +225,17 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.9: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.13: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#check">What has been checked</a><br><a href="index.html">Home</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG Edition</a><br><a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/" target="_blank" rel="noopener">The Faculty Edition</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="core.js?v=0.9"></script>
-<script src="cindex.js?v=0.9"></script>
-<script src="shell.js?v=0.9"></script>
-<script src="cdata1.js?v=0.9"></script>
-<script src="cdata6.js?v=0.9"></script>
-<script src="cap.js?v=0.9"></script>
+<script src="core.js?v=0.13"></script>
+<script src="cindex.js?v=0.13"></script>
+<script src="shell.js?v=0.13"></script>
+<script src="cdata1.js?v=0.13"></script>
+<script src="cdata6.js?v=0.13"></script>
+<script src="cdata19.js?v=0.13"></script>
+<script src="cap.js?v=0.13"></script>
 </body>
 </html>

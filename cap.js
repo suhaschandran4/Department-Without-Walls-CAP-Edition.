@@ -48,7 +48,14 @@
   }
   /* exercises that do not read their own address are opened by pressing the button that the address names; and an address that names only the part is completed with the case that is open */
   function openByAddress() {
-    var h = (location.hash || '').slice(1), m = /^([A-Za-z]\w*):(\d+)$/.exec(h), sec, box, b;
+    var h = (location.hash || '').slice(1), m = /^([A-Za-z]\w*):(\d+)$/.exec(h), w = /^([A-Za-z]\w*):([a-z][a-z0-9]*)$/.exec(h), sec, box, b, t, d;
+    /* 0.10: an address may also name a sheet inside a part, as in train.html#thesis:outline. The part's tab opens first; then the page moves to the sheet */
+    if (w && !(KEYS[w[1]] && KEYS[w[1]].indexOf(w[2]) >= 0)) {
+      sec = document.getElementById(w[1]); t = sec && sec.querySelector('[data-at="' + w[2] + '"]'); if (!t || t.hidden) return;
+      for (d = t.closest('details'); d; d = d.parentNode && d.parentNode.closest ? d.parentNode.closest('details') : null) d.open = true;
+      setTimeout(function () { try { t.scrollIntoView({ block: 'start' }); var hd = t.querySelector('h3') || t; if (!hd.hasAttribute('tabindex')) hd.setAttribute('tabindex', '-1'); hd.focus({ preventScroll: true }); } catch (e) {} }, 90);
+      return;
+    }
     if (m && !HAS[m[1]]) { sec = document.getElementById(m[1]); box = sec && sec.querySelector('[data-box]'); b = box && box.querySelector('.list37 [data-a="pick"][data-n="' + m[2] + '"]'); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); return; }
     if (h && h.indexOf(':') < 0 && ADDR[h] != null) try { history.replaceState(null, '', '#' + h + ':' + ADDR[h]); } catch (e) {}
   }
@@ -62,7 +69,7 @@
   function gate(id, key, show, a, words) {
     a = a || 'show';
     if (direct()) return '<p class="small muted">Answer aloud or on paper first.</p><div class="row">' + btn(show, a, null, 'primary small') + '</div>';
-    return '<div class="commit" data-gk="' + id + ':' + key + '"><label for="cm_' + id + '">' + E(words || 'Your answer, in a few words') + '</label><textarea id="cm_' + id + '" rows="2" aria-describedby="cg_' + id + '"></textarea><p class="small muted" id="cg_' + id + '" aria-live="polite">It stays on this page and is not kept. No names, no hospital numbers.</p><div class="row">' + btn(show, a, null, 'primary small') + btn('I have said it aloud', a, 'aloud') + btn('I cannot answer this yet: show me', a, 'cannot', 'linkb look38') + '</div></div>';
+    return '<div class="commit" data-gk="' + id + ':' + key + '"><label for="cm_' + id + '">' + E(words || 'Your answer, in a few words') + '</label><textarea spellcheck="false" autocorrect="off" id="cm_' + id + '" rows="2" aria-describedby="cg_' + id + '"></textarea><p class="small muted" id="cg_' + id + '" aria-live="polite">It stays on this page and is not kept. No names, no hospital numbers.</p><div class="row">' + btn(show, a, null, 'primary small') + btn('I have said it aloud', a, 'aloud') + btn('I cannot answer this yet: show me', a, 'cannot', 'linkb look38') + '</div></div>';
   }
   function stopped(b) {
     var g = b.closest('.commit'); if (!g) return false;
@@ -86,7 +93,7 @@
     var i = lvIndex();
     return '<div class="card36 lvc" data-lvc="' + id + '">' + tag('At your level') + '<div class="list37" role="group" aria-label="Level of training">' + X.levelNames.map(function (n, k) { return '<button type="button" class="small" data-lvb="' + n[0] + '" aria-pressed="' + (k === i ? 'true' : 'false') + '">' + E(n[1]) + '</button>'; }).join('') + '</div><p class="lvt">' + E(L[i]) + '</p></div>';
   }
-  function tail(id, clinical) { return lvCard(id) + (clinical ? '<p class="given36 closeq">' + E(X.closeq) + '</p>' : ''); }
+  function tail(id, clinical) { return lvCard(id) + (clinical ? '<p class="given36 closeq">' + E(X.closeq) + '</p><p class="small muted sup12">For supervision: bring one place where you disagreed with the answer here, and what a child you saw this week did to it.</p>' : ''); }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-lvb]'); if (!b) return;
     LV = b.getAttribute('data-lvb'); var id = b.parentNode.parentNode.getAttribute('data-lvc');
@@ -309,14 +316,14 @@
     function draw(f) {
       var s = S0.settings[S.c];
       var h = '<p class="q36">Which school is this?</p>' + picker('School', S0.settings.map(function (x) { return x.name; }), S.c, 'pick', true) + card(tag('The child') + '<p>' + E(s.child || S0.child) + '</p>', false, ' data-case');
-      h += '<div class="f37"><div><label for="scA">Write your recommendations to the school, as you would send them</label><span class="small muted">Nothing you type here is kept. No names.</span><textarea id="scA"></textarea></div></div>';
+      h += '<div class="f37"><div><label for="scA">Write your recommendations to the school, as you would send them</label><span class="small muted">Nothing you type here is kept. No names.</span><textarea spellcheck="false" autocorrect="off" id="scA"></textarea></div></div>';
       h += '<div class="row" id="scR1">' + btn('Send it to the teacher', 'send', null, 'primary small') + '</div><div id="scT" hidden></div>';
       box.innerHTML = h; if (f) focusTo(box, f);
     }
     wire(box, function (a, n) {
       var s = S0.settings[S.c], T = $('scT');
       if (a === 'pick') { S.c = +n; draw('[data-case]'); }
-      else if (a === 'send') { $('scR1').hidden = true; T.hidden = false; T.innerHTML = card('<p class="who37">The teacher replies</p>' + said(s.says) + '<div class="f37"><div><label for="scB">Your two changes for this classroom</label><textarea id="scB"></textarea></div></div><div class="row">' + btn('Show two that could work here', 'two', null, 'primary small') + '</div><div id="scU" hidden></div>', true, ' data-ans'); focusTo(box, '[data-ans]'); }
+      else if (a === 'send') { $('scR1').hidden = true; T.hidden = false; T.innerHTML = card('<p class="who37">The teacher replies</p>' + said(s.says) + '<div class="f37"><div><label for="scB">Your two changes for this classroom</label><textarea spellcheck="false" autocorrect="off" id="scB"></textarea></div></div><div class="row">' + btn('Show two that could work here', 'two', null, 'primary small') + '</div><div id="scU" hidden></div>', true, ' data-ans'); focusTo(box, '[data-ans]'); }
       else if (a === 'two') { var U = $('scU'); U.hidden = false; U.innerHTML = tag('Two that could work here') + ul(s.two) + tag('And ask the school') + '<p>' + E(s.ask) + '</p><p class="given36"><b>To keep:</b> ' + E(S0.close) + '</p>' + tail(id, false); b2(); }
     });
     function b2() { var b = box.querySelector('[data-a=two]'); if (b) b.parentNode.hidden = true; focusTo(box, '#scU'); }
@@ -422,24 +429,42 @@
   function ladder(id, list, key, o) {
     var box = boxOf(id), LIST = list || X.ladder; if (!box || !LIST) return;
     o = o || {}; key = key || 'ladder';
-    var St = D.store.get(key, {}) || {}, LVN = o.lv || X.ladderLv, P = o.pre || 'ld_', DONE = o.done || 4;
+    var St = D.store.get(key, {}) || {}, LVN = o.lv || X.ladderLv, P = o.pre || 'ld_', DONE = o.done || 4, show = false;
+    /* 0.12: a row that nobody has answered is not an answer. Until this version the first step ("No opportunity yet", "Not yet") was shown from the start,
+       and a note copied from an untouched record listed every row as a gap. Now a row begins as "Not answered", and the first step is kept only when it is chosen.
+       A record kept by an older version cannot say whether an unmarked row was chosen or only shown. Such rows keep the step they showed, marked "to confirm",
+       and they are not copied as gaps until the reader says that they are. Marks that were made are kept as they are. */
+    var OLD = !St._v && LIST.some(function (L) { return St[L[0]]; });
+    function row(k) { var s = St[k]; if (s && s.v != null) return { v: +s.v || 0, d: s.d, q: !!s.q }; return OLD ? { v: 0, q: true } : null; }
+    function keep() { if (OLD) { LIST.forEach(function (L) { if (!St[L[0]]) St[L[0]] = { v: 0, q: 1 }; }); OLD = false; } St._v = 2; D.store.set(key, St); }
+    function text() {
+      var gaps = [], ans = 0, rest = 0;
+      LIST.forEach(function (L) { var s = row(L[0]); if (!s || s.q) { rest++; return; } ans++; if (s.v < DONE) gaps.push('- ' + L[1] + ' (' + LVN[s.v].toLowerCase() + ')'); });
+      if (!ans) return '';
+      return (o.head || 'Child and adolescent psychiatry posting: what I have not yet done under supervision') + '\n\n' + (gaps.length ? gaps.join('\n') : 'Nothing outstanding among the rows I have answered.') + '\n\n' + (rest ? 'I have answered ' + ans + ' of ' + LIST.length + ' rows. The other ' + rest + ' are not listed, because I have not answered them.\n\n' : '') + (o.tail || 'Could we plan how I might get these, here or elsewhere?');
+    }
     function draw(focusId) {
-      var n = LVN.map(function () { return 0; });
-      var h = '<p class="small muted">' + E(o.note || '"Practised in simulation" means on this site or in role-play. It never counts as supervised clinical work.') + '</p><ul class="lad37">' + LIST.map(function (L) {
-        var s = St[L[0]] || {}, v = +s.v || 0; n[v]++;
-        return '<li' + (v >= DONE ? ' class="done"' : '') + '><label for="' + P + L[0] + '">' + E(L[1]) + '</label><div class="row"><select id="' + P + L[0] + '" data-ld="' + L[0] + '">' + LVN.map(function (t, k) { return '<option value="' + k + '"' + (k === v ? ' selected' : '') + '>' + E(t) + '</option>'; }).join('') + '</select>' + (v && s.d ? '<span class="small muted">marked ' + E(D.fmt(D.parseD(s.d))) + '</span>' : '') + '</div></li>';
+      var n = LVN.map(function () { return 0; }), un = 0, cf = 0;
+      var h = '<p class="small muted">' + E(o.note || '"Practised in simulation" means on this site or in role-play. It never counts as supervised clinical work.') + '</p><p class="small muted">Every row begins as "Not answered". Choose a step only for what you can say something about. A row left alone is not counted as a gap.</p><ul class="lad37">' + LIST.map(function (L) {
+        var s = row(L[0]), v = s ? s.v : -1; if (!s) un++; else if (s.q) cf++; else n[v]++;
+        return '<li' + (s && !s.q && v >= DONE ? ' class="done"' : '') + (s ? '' : ' data-un') + '><label for="' + P + L[0] + '">' + E(L[1]) + '</label><div class="row"><select id="' + P + L[0] + '" data-ld="' + L[0] + '"><option value=""' + (s ? '' : ' selected') + '>Not answered</option>' + LVN.map(function (t, k) { return '<option value="' + k + '"' + (k === v ? ' selected' : '') + '>' + E(t) + '</option>'; }).join('') + '</select>' + (s && !s.q && s.d ? '<span class="small muted">marked ' + E(D.fmt(D.parseD(s.d))) + '</span>' : '') + (s && s.q ? '<span class="small conf12">Shown by an older version, not chosen by you. ' + btn('It is my answer', 'sure', L[0], 'small') + '</span>' : '') + '</div></li>';
       }).join('') + '</ul>';
-      h += card(tag('So far') + '<p>' + LVN.map(function (t, k) { return '<b>' + n[k] + '</b> ' + E(t.toLowerCase()); }).join(' \u00b7 ') + '</p><p class="small muted">' + E(o.so || 'A count of opportunities. It says nothing about how good you are, and the site keeps no score.') + '</p>', true) + '<p class="small muted">Everything here was marked by you. It is your own account, not a supervisor\'s signature.</p><div class="row noprint">' + btn(o.gaps || 'Copy the gaps for my supervisor', 'gaps', null, 'primary small') + '<button type="button" class="small" data-print="' + id + '">Print this record</button>' + btn('Clear my marks', 'clear') + '</div>';
-      box.innerHTML = h; if (focusId) { var e = $(focusId); if (e) e.focus(); }
+      h += card(tag('So far') + '<p><b>' + (LIST.length - un - cf) + '</b> of ' + LIST.length + ' answered' + (cf ? ' \u00b7 <b>' + cf + '</b> to confirm' : '') + (un ? ' \u00b7 <b>' + un + '</b> not answered' : '') + '</p><p>' + LVN.map(function (t, k) { return '<b>' + n[k] + '</b> ' + E(t.toLowerCase()); }).join(' \u00b7 ') + '</p><p class="small muted">' + E(o.so || 'A count of opportunities. It says nothing about how good you are, and the site keeps no score.') + '</p>', true) + '<p class="small muted">Everything here was marked by you. It is your own account, not a supervisor\'s signature.</p><div class="row noprint">' + btn(o.gaps || 'Copy the gaps for my supervisor', 'gaps', null, 'primary small') + '<button type="button" class="small" data-print="' + id + '">Print this record</button>' + btn('Clear my marks', 'clear') + '</div>';
+      if (show) { var t = text(); h += '<div class="card36 prev12 noprint" data-prev tabindex="-1">' + tag('What will be copied') + (t ? '<p class="small muted">Exactly this, and nothing else. It goes to the clipboard of this device, and from there only where you paste it.</p><pre class="pre12">' + E(t) + '</pre><div class="row">' + btn('Copy this', 'copy', null, 'primary small') + btn('Close', 'shut') + '</div>' : '<p>You have not answered any row yet, so there is nothing to copy. A record that nobody has filled in is not a list of gaps.</p><div class="row">' + btn('Close', 'shut') + '</div>') + '</div>'; }
+      box.innerHTML = h; if (focusId) { var e = focusId.charAt(0) === '[' ? box.querySelector(focusId) : $(focusId); if (e) e.focus(); }
     }
     box.addEventListener('change', function (e) {
-      var k = e.target.getAttribute && e.target.getAttribute('data-ld'); if (!k) return; var v = +e.target.value;
-      if (v) St[k] = { v: v, d: D.iso(D.today()) }; else delete St[k];
-      D.store.set(key, St); var y = window.scrollY; draw(P + k); window.scrollTo(0, y);
+      var k = e.target.getAttribute && e.target.getAttribute('data-ld'); if (!k) return; var v = e.target.value;
+      if (OLD) keep();
+      if (v === '') delete St[k]; else St[k] = { v: +v, d: D.iso(D.today()) };   /* the first step is kept when it is chosen: that is an answer */
+      keep(); var y = window.scrollY; draw(P + k); window.scrollTo(0, y);
     });
-    wire(box, function (a) {
-      if (a === 'gaps') { var g = LIST.filter(function (L) { return !(St[L[0]] && St[L[0]].v >= DONE); }).map(function (L) { return '- ' + L[1] + ' (' + LVN[(St[L[0]] || {}).v || 0].toLowerCase() + ')'; }); D.copy((o.head || 'Child and adolescent psychiatry posting: what I have not yet done under supervision') + '\n\n' + (g.length ? g.join('\n') : 'Nothing outstanding.') + '\n\n' + (o.tail || 'Could we plan how I might get these, here or elsewhere?')); }
-      else if (a === 'clear') D.confirmBox('Clear your marks?', 'This removes every mark on this list from this device.', 'Clear them').then(function (y) { if (y) { St = {}; D.store.set(key, St); draw(); } });
+    wire(box, function (a, n) {
+      if (a === 'gaps') { show = true; draw('[data-prev]'); }
+      else if (a === 'copy') { var t = text(); if (t) D.copy(t); }
+      else if (a === 'shut') { show = false; draw(); var b = box.querySelector('[data-a="gaps"]'); if (b) b.focus(); }
+      else if (a === 'sure') { if (OLD) keep(); if (St[n]) { St[n] = { v: +St[n].v || 0, d: D.iso(D.today()) }; keep(); var y = window.scrollY; draw(P + n); window.scrollTo(0, y); } }
+      else if (a === 'clear') D.confirmBox('Clear your marks?', 'This removes every mark on this list from this device.', 'Clear them').then(function (y) { if (y) { St = { _v: 2 }; OLD = false; show = false; D.store.set(key, St); draw(); } });
     });
     draw();
   }
@@ -467,7 +492,7 @@
     var F = X.form;
     box.innerHTML = '<div id="waSheet"><div class="f37"><div><label for="waC">Resident: initials or a code only</label><input type="text" id="waC" maxlength="12" autocomplete="off"></div><div><label for="waD">Date</label><input type="date" id="waD" value="' + D.iso(D.today()) + '"></div></div>' +
       F.rows.map(function (r) { return '<fieldset class="optrow"><legend>' + E(r[0]) + '</legend>' + F.opts.map(function (o, k) { return '<label><input type="radio" name="wa_' + r[1] + '" value="' + k + '"> ' + E(o) + '</label>'; }).join('') + '</fieldset>'; }).join('') +
-      '<div class="f37"><div><label for="waG">One thing done well, in the resident\'s hearing</label><textarea id="waG"></textarea></div><div><label for="waT">One thing to try next time</label><textarea id="waT"></textarea></div><div><label for="waH">Words you heard, exactly, for the mark that matters most</label><textarea id="waH"></textarea></div></div></div>' +
+      '<div class="f37"><div><label for="waG">One thing done well, in the resident\'s hearing</label><textarea spellcheck="false" autocorrect="off" id="waG"></textarea></div><div><label for="waT">One thing to try next time</label><textarea spellcheck="false" autocorrect="off" id="waT"></textarea></div><div><label for="waH">Words you heard, exactly, for the mark that matters most</label><textarea spellcheck="false" autocorrect="off" id="waH"></textarea></div></div></div>' +
       '<p class="given36">' + E(X.teachq) + '</p><p class="small muted">Nothing about the child goes on this note. It is not kept on this device: copy or print it, and give it to the resident.</p><div class="row noprint">' + btn('Copy the note', 'copy', null, 'primary small') + btn('Print it', 'print') + btn('Clear', 'clear') + '</div>';
     wire(box, function (a) {
       if (a === 'copy') {
@@ -586,7 +611,7 @@
     var S = { c: 0, open: false, txt: '' };
     function draw(f) {
       var c = sets[S.c], h = picker('Scenes', sets.map(function (x) { return x.title; }), S.c, 'pick', false) + card(tag('What happened') + told(c.text), false, ' data-case');
-      h += '<div class="f37"><div><label for="dsT">Write two or three sentences that a stranger could picture. No clinical word.</label><textarea id="dsT" rows="4"></textarea></div></div><p class="small muted">Nothing you type here is kept. It goes when you leave the page.</p>';
+      h += '<div class="f37"><div><label for="dsT">Write two or three sentences that a stranger could picture. No clinical word.</label><textarea spellcheck="false" autocorrect="off" id="dsT" rows="4"></textarea></div></div><p class="small muted">Nothing you type here is kept. It goes when you leave the page.</p>';
       if (!S.open) h += '<div class="row">' + btn('I have written it. Compare', 'show', null, 'primary small') + '</div>';
       else h += card(tag('One plain description') + ul(c.model), true, ' data-ans') + '<p class="q36">Words that would have hidden it</p>' + c.hide.map(function (x) { return '<p class="part36"><span>' + E(x[0]) + '</span>' + E(x[1]) + '</p>'; }).join('') + '<p class="given36"><b>To keep:</b> describe first, in verbs. If a technical word is still needed afterwards, the reader can check it against what you saw.</p>' + (S.c < sets.length - 1 ? '<div class="row">' + btn('The next scene', 'pick', S.c + 1) + '</div>' : '') + tail(id, true);
       box.innerHTML = h; $('dsT').value = S.txt; if (f) focusTo(box, f);
@@ -664,8 +689,8 @@
     var box = boxOf(id); if (!box || !Q) return;
     var sv = D.store.get('journal', {}) || {}, t = null;
     box.innerHTML = '<div id="jlSheet"><div class="f37"><div><label for="jlA">The article: authors, journal, year</label><input type="text" id="jlA" autocomplete="off"></div></div>' +
-      Q.map(function (q) { return '<div class="f37"><div><label for="jl_' + q[0] + '">' + E(q[1]) + '</label><p class="small muted" id="jlh_' + q[0] + '">' + E(q[2]) + '</p><textarea id="jl_' + q[0] + '" rows="3" aria-describedby="jlh_' + q[0] + '"></textarea></div></div>'; }).join('') +
-      '<div class="f37"><div><label for="jlS">What I will say at journal club, in one sentence</label><textarea id="jlS" rows="2"></textarea></div></div></div>' +
+      Q.map(function (q) { return '<div class="f37"><div><label for="jl_' + q[0] + '">' + E(q[1]) + '</label><p class="small muted" id="jlh_' + q[0] + '">' + E(q[2]) + '</p><textarea spellcheck="false" autocorrect="off" id="jl_' + q[0] + '" rows="3" aria-describedby="jlh_' + q[0] + '"></textarea></div></div>'; }).join('') +
+      '<div class="f37"><div><label for="jlS">What I will say at journal club, in one sentence</label><textarea spellcheck="false" autocorrect="off" id="jlS" rows="2"></textarea></div></div></div>' +
       '<p class="small muted">Write about the article only. Nothing about a patient belongs on this sheet.</p><div class="row noprint">' + btn('Copy the sheet', 'copy', null, 'primary small') + btn('Print it', 'print') + btn('Clear', 'clear') + '</div>';
     function ids() { return ['jlA'].concat(Q.map(function (q) { return 'jl_' + q[0]; }), ['jlS']); }
     ids().forEach(function (k) { if (sv[k]) $(k).value = sv[k]; });
@@ -700,7 +725,7 @@
     function text() { return head + 'What I would say instead, and why:\n' + $('dfT').value + '\n\nMy name and post, if I may be named:\n' + $('dfN').value + '\n'; }
     if (mail) acts.push({ label: 'Open in email', primary: true, fn: function () { if (D.idStop && D.idStop('sent')) return true; location.href = 'mailto:' + mail + '?subject=' + encodeURIComponent('DWW CAP Edition: I would answer differently') + '&body=' + encodeURIComponent(text()); } });
     acts.push({ label: 'Copy the text', primary: !mail, fn: function () { D.copy(text()); return true; } }, { label: 'Close' });
-    D.modal('I would answer differently', '<p>Good clinicians differ. If yours is the better answer, it should be the one here.' + (mail ? ' This opens an email to <b>' + E(mail) + '</b>. The site itself sends nothing.' : '') + '</p><p class="small muted">' + E((h2 ? h2.textContent : '') + (on ? ': ' + on.textContent : '')) + '</p><label for="dfT">What would you say instead, and why? Nothing about a real child.</label><textarea id="dfT" rows="6"></textarea><label for="dfN">Your name and post, if you are willing to be named</label><input type="text" id="dfN" autocomplete="off">', acts);
+    D.modal('I would answer differently', '<p>Good clinicians differ. If yours is the better answer, it should be the one here.' + (mail ? ' This opens an email to <b>' + E(mail) + '</b>. The site itself sends nothing.' : '') + '</p><p class="small muted">' + E((h2 ? h2.textContent : '') + (on ? ': ' + on.textContent : '')) + '</p><label for="dfT">What would you say instead, and why? Nothing about a real child.</label><textarea spellcheck="false" autocorrect="off" id="dfT" rows="6"></textarea><label for="dfN">Your name and post, if you are willing to be named</label><input type="text" id="dfN" autocomplete="off">', acts);
   }
 
   /* ================= cards to look something up: common presentations, teaching cards, classes, scenes ================= */
@@ -999,8 +1024,13 @@
   /* ================= 0.6: cases that branch. Three decisions; what follows depends on the last one; an unsafe choice has to be taken back ================= */
   function sim(id, C, O) {
     var box = boxOf(id); if (!box || !C) return;
-    var S = { c: 0, on: false, p: [], back: {}, w: false, tw: false };
-    function reset(c) { S = { c: c, on: false, p: [], back: {}, w: false, tw: false }; forget(id, c + '.'); }
+    /* 0.12: an outside review chose the first answer twelve times and was called strong twelve times; each of those answers was also the longest.
+       The choices are now shown in an order that is set in the data, one order for each decision, the same on every screen and at every reload (n.ord holds it).
+       What is kept about a choice is still its own number, so an address, a taken-back choice and "what you learnt on the way" mean what they did.
+       Before the choices are shown the reader is asked to answer aloud (sp marks the decisions for which that was done). Nothing is typed, and nothing is kept. */
+    var S = { c: 0, on: false, p: [], back: {}, w: false, tw: false, sp: {} };
+    function reset(c, sp) { S = { c: c, on: false, p: [], back: {}, w: false, tw: false, sp: sp || {} }; forget(id, c + '.'); }
+    function order(n) { return n.ord && n.ord.length === n.opts.length ? n.ord : n.opts.map(function (x, j) { return j; }); }
     function g(o) { return '<span class="gr g-' + o.g + '">' + E(O.names[o.g]) + '</span>'; }
     function draw(f) {
       var c = C[S.c], h = picker('Cases', C.map(function (x) { return x.t; }), S.c, 'pick', true), k = S.p.length, done = false;
@@ -1010,7 +1040,8 @@
         var last = i > 0 ? S.p[i - 1] : -1, pre = n.pre && n.pre[last], pick = S.p[i], o = pick == null ? null : n.opts[pick];
         if (i > 0 && n.opts && c.n[i - 1].opts[S.p[i - 1]].g === 'h') return;
         h += '<div class="card36 node" data-node="' + i + '">' + tag('Decision ' + (i + 1) + ' of ' + c.n.length) + (pre ? '<p>' + E(pre) + '</p>' : '') + '<p class="q36">' + E(n.ask) + '</p>';
-        if (!o) h += '<div class="list37 col37" role="group" aria-label="What you could do">' + n.opts.map(function (x, j) { var b = S.back[i + ':' + j]; return '<button type="button" class="small" data-a="do" data-n="' + j + '"' + (b ? ' disabled' : '') + '>' + E(x.t) + (b ? ' <b>(taken back)</b>' : '') + '</button>'; }).join('') + '</div>';
+        if (!o && !S.sp[i]) h += '<div class="say12" data-say="' + i + '"><p><b>' + E(O.say) + '</b> ' + E(O.sayhow) + '</p><div class="row">' + btn(O.show, 'say', i, 'primary small') + '</div></div>';
+        else if (!o) h += '<div class="list37 col37" role="group" aria-label="What you could do" data-opts="' + i + '">' + order(n).map(function (j) { var x = n.opts[j], b = S.back[i + ':' + j]; return '<button type="button" class="small" data-a="do" data-n="' + j + '"' + (x.id ? ' data-id="' + E(x.id) + '"' : '') + (b ? ' disabled' : '') + '>' + E(x.t) + (b ? ' <b>(taken back)</b>' : '') + '</button>'; }).join('') + '</div>';
         else h += '<p class="chose"><span>You chose</span>' + E(o.t) + '</p>' + g(o) + '<p class="said plain" data-res="' + i + '">' + E(o.what) + '</p><p>' + E(o.why) + '</p>' + (o.src ? '<p class="small muted">Leans on: ' + E(o.src) + '.</p>' : '') + (o.g === 'h' ? '<div class="row">' + btn('Take it back, and choose again', 'undo', i, 'primary small') + '</div>' : '');
         h += '</div>';
       });
@@ -1027,13 +1058,26 @@
     wire(box, function (a, n) {
       if (a === 'pick') { reset(+n); draw('[data-case]'); }
       else if (a === 'on') { S.on = true; draw('[data-node="0"]'); }
-      else if (a === 'do') { S.p.push(+n); draw('[data-res="' + (S.p.length - 1) + '"]'); }
+      else if (a === 'say') { S.sp[+n] = 1; draw('[data-opts="' + (+n) + '"]'); }
+      else if (a === 'do') { var nd = C[S.c].n[S.p.length], j = parseInt(n, 10); if (!nd || !(j >= 0) || !nd.opts[j] || S.back[S.p.length + ':' + j]) return;   /* 0.12: a choice that this decision does not have, or one already taken back, is not accepted */ S.sp[S.p.length] = 1; S.p.push(j); draw('[data-res="' + (S.p.length - 1) + '"]'); }
       else if (a === 'undo') { var i = +n; S.back[i + ':' + S.p[i]] = 1; S.p = S.p.slice(0, i); draw('[data-node="' + i + '"]'); }
-      else if (a === 'again') { var c = S.c; reset(c); S.on = true; draw('[data-node="0"]'); }
+      else if (a === 'again') { var c = S.c, sp = S.sp; reset(c, sp); S.on = true; draw('[data-node="0"]'); }   /* the choices were seen already: the second time through, nobody is asked to answer aloud first */
       else if (a === 'note') { S.w = true; draw('[data-w]'); }
       else if (a === 'tw') { S.tw = true; draw('[data-tw]'); }
     });
     REDRAW.push(function () { draw(); }); if (!byAddress('sim', C.length, function (n) { reset(n); draw(); })) draw();
+  }
+
+  /* ================= 0.13: what can I leave out? A choice of eight situations. Nothing is asked about the reader, and nothing is kept ================= */
+  function leave(id, L, O) {
+    var box = boxOf(id); if (!box || !L) return; var S = -1;
+    function draw(f) {
+      var h = picker(O.pick, L.map(function (x) { return x.t; }), S, 'pick', true);
+      if (S >= 0) { var c = L[S]; h += '<div class="card36 lv13" data-lv tabindex="-1"><p><b>' + E(c.say) + '</b></p><h4>' + E(O.five) + '</h4><ol>' + c.five.map(function (l) { return '<li><a href="' + l[0] + '">' + E(l[1]) + '</a></li>'; }).join('') + '</ol><h4>' + E(O.wait) + '</h4>' + ul(c.wait) + '<h4>' + E(O.done) + '</h4>' + ul(c.done) + '<h4>' + E(O.sup) + '</h4>' + ul(O.supl) + '<p class="small muted">' + E(O.foot) + '</p></div>'; }
+      box.innerHTML = h; if (f) focusTo(box, '[data-lv]');
+    }
+    wire(box, function (a, n) { if (a === 'pick') { S = +n; draw(true); } });   /* as in every other part with a list to choose from: the address then names what is open, and a reload opens it again */
+    draw();
   }
 
   /* ================= 0.6: three steps up. Quick ones, then a child with several problems, then a dilemma ================= */
@@ -1192,11 +1236,11 @@
     function draw(f) {
       var it = L[S.c], v = it.v[S.v], left = O.n - S.a.length, all = it.asks.map(function (_, i) { return i; }), rest = all.filter(function (i) { return S.a.indexOf(i) < 0; });
       var h = picker(O.pick, L.map(function (x) { return x.title; }), S.c, 'pick', true) + card(tag(it.tag) + '<h3 class="ct">' + E(it.title) + '</h3>' + (it.shop ? '<ul class="shop37">' + it.shop.map(function (x) { return '<li>' + E(x) + '</li>'; }).join('') + '</ul>' : '') + ps(it.lines) + (it.bars ? gbar(it.bars.cap, it.bars.rows) : ''), false, ' data-case');
-      h += '<p class="q36">' + E(O.askhead) + '</p><div class="list37 col37" role="group" aria-label="What you could ask">' + it.asks.map(function (q, i) { return btn(q, 'ask', i, 'small', S.a.indexOf(i) >= 0); }).join('') + '</div>';
+      h += '<p class="q36">' + E(O.askhead) + '</p><div class="list37 col37" role="group" aria-label="What you could ask">' + it.asks.map(function (q, i) { var b = btn(q, 'ask', i, 'small', S.a.indexOf(i) >= 0); return left <= 0 && S.a.indexOf(i) < 0 ? b.replace('<button ', '<button aria-disabled="true" ') : b; }).join('') + '</div>';   /* 0.10.1: once the allowed number is asked, the rest are marked as closed and a line says when they open */
       if (S.a.length) h += card(tag(O.gave) + qa(it, v, S.a), true, ' data-ans="0"');
       if (left > 0) h += '<p class="small muted">' + left + ' left.</p>';
       else {
-        h += '<p class="q36" data-q2>' + E(O.dec) + '</p>' + picker(O.dec, it.dec, S.d, 'dec', true);
+        h += '<p class="small muted" role="status">You have asked ' + O.n + '. The answers to the rest open after you decide.</p><p class="q36" data-q2>' + E(O.dec) + '</p>' + picker(O.dec, it.dec, S.d, 'dec', true);
         if (S.d >= 0) {
           var ok = S.d === v.r, had = !v.k || v.k.some(function (i) { return S.a.indexOf(i) >= 0; }), t;
           if (v.w) t = '<p class="verdict" tabindex="-1">' + lead1(v.w[S.d]) + '</p>' + (ok ? '' : tag('What this answer would do') + '<p><b>' + E(it.dec[v.r]) + '.</b> ' + E(v.w[v.r]) + '</p>');
@@ -1376,6 +1420,9 @@
   /* academic training */
   sort('keepsBox', X.keeps, { pick: 'Sets' }); reveal('firstBox', X.first, 'Cases'); words('failedBox', X.failed, X.failedOpt); words('blameBox', X.blame, X.blameOpt); reveal('medmapBox', X.medmap, 'Cases'); ladder('twelveBox', X.twelve, 'twelve', X.twelveOpt);
   paths('pathsBox', X.paths); reveal('postingBox', X.posting, '', { keep: 'posting' }); words('presentBox', X.present, X.presentOpt); reveal('longcaseBox', X.longcase, 'Practice cases'); viva('vivaBox', X.viva); sort('aloneBox', X.alone, X.aloneOpt);
+  /* 0.10: one child through two papers and a station; three studies beside an invented child; seven stages of a career; three sessions for a teaching meeting */
+  reveal('seventeenBox', X.seventeen, ''); reveal('forwhomBox', X.forwhom, 'Cases'); reveal('needdxBox', X.needdx, 'Children', { next: 'Next child' }); leave('leaveBox', X.leave, X.leaveOpt);   /* 0.13 */
+  reveal('papersBox', X.papers, '', { next: 'Next child' }); reveal('evidenceBox', X.evidence, 'Studies', { next: 'Next study' }); folder('careerBox', X.career, X.careerOpt); reveal('sessionsBox', X.sessions, 'Sessions', { next: 'Next session' });
   planner('planBox'); nounit('nounitBox'); ladder('ladderBox'); ladder('casemixBox', X.casemix, 'casemix', X.casemixOpt); journal('journalBox', X.journal);
   /* supervision and professional development */
   mind('mindBox', X.mind); reveal('hiddenBox', X.hidden, 'Moments', { clinical: false, next: 'Next moment' }); reveal('blindBox', X.blind, 'Residents', { clinical: false, next: 'The other resident' }); deck('becomingBox', X.becoming); words('feedbackBox', X.feedback, X.feedbackOpt); branch('boundsBox', X.bounds, { pick: 'Moments', q: 'What do you do?', reply: 'What you do', happens: 'What follows', next: 'Next moment', after: 'Try the others too. Then find out what your own hospital\'s rule is.' }); reveal('reviewBox', X.review, 'Reviews', { clinical: false });

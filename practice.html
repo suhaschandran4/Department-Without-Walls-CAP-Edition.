@@ -12,9 +12,9 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="config.js?v=0.9"></script>
+<script src="config.js?v=0.13"></script>
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwc.device')?L:S,u=JSON.parse(s.getItem('dwwc.ui')||S.getItem('dwwc.ui')||'{}'),h=document.documentElement;var k=typeof u.skin==='string'?u.skin:((window.DWW_CONFIG||{}).skin||'');if(/^(terra|navy|plum)$/.test(k))h.setAttribute('data-skin',k);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.9">
+<link rel="stylesheet" href="styles.css?v=0.13">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -43,6 +43,7 @@ ul.plain li:first-child{border-top:0}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 <div class="initbar"><div class="wrap">
 <a class="lg" href="https://www.stjohns.in/medicalcollege/departments-details/psychiatry" target="_blank" rel="noopener" title="Department of Psychiatry, St. John's Medical College"><img src="stjohns.png" alt="St. John's Medical College logo" width="32" height="32"></a>
 <a class="lg" href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener" title="Indian Teachers of Psychiatry"><img src="itop.png" alt="Indian Teachers of Psychiatry logo" width="32" height="32"></a>
@@ -54,7 +55,7 @@ ul.plain li:first-child{border-top:0}
 <nav class="nav" aria-label="Sections"><a href="practice.html" aria-current="page">Clinic</a><a href="reason.html">Cases</a><a href="refer.html">Reference</a><a href="train.html">Training</a><a href="super.html">Teach</a><a href="index.html#all">All parts</a></nav>
 </div></header>
 <noscript><div class="wrap"><div class="note"><p><b>The exercises on this page need JavaScript, which is switched off.</b> The sheets below can still be read. If a real child may be in danger, do not look here: stay with the child, tell your consultant or the senior on duty now, and use your hospital's emergency number, or 112. The Child Helpline is 1098, day and night.</p></div></div><style>main section[hidden]{display:block!important}.tabs{flex-wrap:wrap}.homefab{display:none}</style></noscript>
-<main class="wrap">
+<main id="main" tabindex="-1" class="wrap">
 <nav class="crumb38 noprint" aria-label="Where you are"><a href="index.html">Home</a><i aria-hidden="true">›</i><a href="index.html#all">All parts</a><span class="cpg"><i aria-hidden="true">›</i><b>Clinical practice</b></span><span id="crumbPart"></span></nav>
 <div class="pagehead">
 <svg class="pfold" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 7h22l8 8v26H9z"/><path class="ac" d="M31 7v8h8"/><path d="M15 23h18M15 29h18M15 35h10" stroke-dasharray="1 3.2"/></svg>
@@ -154,7 +155,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">Examinations dwell on the first assessment. Most of the work is what happens when the family comes back.</p>
 <p class="fict" data-label="secondBox" data-kind="fict">Invented, and written for teaching. Not yet checked by a teacher.</p>
 <div id="secondBox" data-box></div>
-<p class="uses" data-with="secondBox"><b>Before they go home again:</b> <a href="between.html#leave">five questions</a>. <b>If they do not come back:</b> <a href="between.html#lost">The lost referral</a>.</p>
+<p class="uses" data-with="secondBox"><b>Before they go home again:</b> <a href="train.html#leave">five questions</a>. <b>If they do not come back:</b> <a href="between.html#lost">The lost referral</a>.</p>
 <p class="read37" data-read="second"><b>One reading.</b> <a href="https://doi.org/10.1016/j.cpr.2013.04.005" target="_blank" rel="noopener">de Haan and colleagues. A meta-analytic review on treatment dropout in child and adolescent outpatient mental health care. Clin Psychol Rev, 2013.</a> Who drops out of outpatient treatment, and why it is hard to say. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
@@ -175,6 +176,7 @@ ul.plain li:first-child{border-top:0}
 <div data-hold="langsSec">
 <div class="x36"><div class="g36"><div class="card36"><h3>Before the family comes in</h3><ul><li>Find out which language the family speaks at home, and which the child thinks in. They are not always the same.</li><li>Ask for an interpreter, or a member of staff who speaks it, before the family is in the room.</li></ul></div><div class="card36"><h3>Who should not interpret</h3><ul><li>The child.</li><li>A brother or sister.</li><li>A neighbour who has come along, for anything private.</li><li>A parent, when the question is for the adolescent.</li></ul></div><div class="card36"><h3>With an interpreter</h3><ul><li>Speak to the family, not to the interpreter.</li><li>Short sentences, and one question at a time.</li><li>Ask to hear the family's own words before the summary: "What exactly did she say?"</li><li>Afterwards, ask the interpreter what would not go into the other language.</li></ul></div><div class="card36"><h3>The words themselves</h3><ul><li>Write down the family's own word for the problem, in their language, and ask what it means to them.</li><li>Do not use an English diagnostic term as if it were shared.</li><li>A child may have the words for feelings in one language and for school in another. Ask in both.</li></ul></div><div class="card36"><h3>If you have moved to a new state</h3><ul><li>Learn twenty phrases first: greetings, "show me", "what happened next?", "who is at home?"</li><li>Ask a nurse what families here call common things.</li><li>Say plainly that you are learning. Families forgive effort more easily than distance.</li></ul></div></div></div><p class="given36">This edition is in English and offers no translations. Machine translation is not safe for clinical conversations.</p>
 </div>
+<p class="note"><b>Who should not interpret.</b> A child does not interpret for a parent when the talk is about violence, money or the parent's own distress. A relative does not interpret when a child may be about to tell you that somebody has hurt them. Find another adult, or stop and tell your consultant. A consultant and a social worker should read this line: it was added in version 0.13 and nobody has checked it.</p>
 <p class="read37" data-read="langs"><b>One reading.</b> <a href="https://doi.org/10.1177/1077558705275416" target="_blank" rel="noopener">Flores. The impact of medical interpreter services on the quality of health care: a systematic review. Med Care Res Rev, 2005.</a> Trained interpreters, and what happens without them. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
@@ -221,16 +223,16 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.9: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.13: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#check">What has been checked</a><br><a href="index.html">Home</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG Edition</a><br><a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/" target="_blank" rel="noopener">The Faculty Edition</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="core.js?v=0.9"></script>
-<script src="cindex.js?v=0.9"></script>
-<script src="shell.js?v=0.9"></script>
-<script src="cdata1.js?v=0.9"></script>
-<script src="cdata3.js?v=0.9"></script>
-<script src="cap.js?v=0.9"></script>
+<script src="core.js?v=0.13"></script>
+<script src="cindex.js?v=0.13"></script>
+<script src="shell.js?v=0.13"></script>
+<script src="cdata1.js?v=0.13"></script>
+<script src="cdata3.js?v=0.13"></script>
+<script src="cap.js?v=0.13"></script>
 </body>
 </html>
