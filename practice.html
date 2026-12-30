@@ -12,9 +12,9 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script src="config.js?v=0.13"></script>
+<script src="config.js?v=0.16"></script>
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwc.device')?L:S,u=JSON.parse(s.getItem('dwwc.ui')||S.getItem('dwwc.ui')||'{}'),h=document.documentElement;var k=typeof u.skin==='string'?u.skin:((window.DWW_CONFIG||{}).skin||'');if(/^(terra|navy|plum)$/.test(k))h.setAttribute('data-skin',k);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.13">
+<link rel="stylesheet" href="styles.css?v=0.16">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -64,7 +64,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead">The outpatient visit, from the two minutes before the child comes in to the note you write afterwards. For the paediatric ward, see <a href="beyond.html#referral">Beyond the clinic</a>.</p>
 </div>
 <div class="note safety" role="note"><p><b>If a real child may be at risk of harm, stop.</b> Nothing on this site replaces your hospital's procedure, and no exercise here should delay you. <button type="button" class="small" data-opennow="now">What to do, and whom to call</button></p></div>
-<nav class="tabs" id="tabs" aria-label="Clinical practice sections"><a href="#before">Before the child comes in</a><a href="#history">Developmental history</a><a href="#talk">Talking with the child</a><a href="#tenmin">Ten minutes of watching</a><a href="#asking">Asking without blaming</a><a href="#invisible">The invisible child</a><a href="#words">Writing what you saw</a><a href="#handover">Trace the handover</a><a href="#second">The second consultation</a><a href="#today">What must be done today?</a><a href="#langs">Across languages</a><a href="#phrases">In your own language</a><a href="#debrief">End of clinic</a><a href="#repeat">The consultation to repeat</a><a href="#roomw">When the room goes wrong</a></nav>
+<nav class="tabs" id="tabs" aria-label="Clinical practice sections"><a href="#before">Before the child comes in</a><a href="#token">Before the next token</a><a href="#history">Developmental history</a><a href="#talk">Talking with the child</a><a href="#tenmin">Ten minutes of watching</a><a href="#asking">Asking without blaming</a><a href="#invisible">The invisible child</a><a href="#words">Writing what you saw</a><a href="#handover">Trace the handover</a><a href="#second">The second consultation</a><a href="#today">What must be done today?</a><a href="#langs">Across languages</a><a href="#phrases">In your own language</a><a href="#debrief">End of clinic</a><a href="#repeat">The consultation to repeat</a><a href="#roomw">When the room goes wrong</a></nav>
 
 <section id="before">
 <h2>Before the child comes in</h2>
@@ -72,6 +72,17 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">Two minutes of preparation. Say how old the child is, what kind of visit it is and how long you have. It is a reminder, not a protocol: your consultant's way comes first.</p>
 <p class="fict" data-label="beforeBox" data-kind="new">Not yet checked by a teacher.</p>
 <div id="beforeBox" data-box></div>
+</section>
+
+<section id="token" hidden>
+<h2>Before the next token</h2>
+<p class="plain37">A reminder for a queue</p>
+<ul class="meta38" aria-label="About this part"><li>About 1 minute</li><li>A sheet to print</li></ul>
+<p class="lead2">Three lines for a queue.</p>
+<p class="fict" data-label="tokenSec" data-kind="new">Not yet checked by a teacher.</p>
+<div data-hold="tokenSec">
+<div class="psheet13 tok16" id="token16"><h3 class="ct ponly16">Before the next token</h3><ol><li><b>The child.</b> Has this child had a way to answer that they can use, with or without speech?</li><li><b>What has changed.</b> What is different from their usual self, in the body as well as in behaviour, and in what they manage in a day?</li><li><b>Handing over.</b> Where does the child go from this room? Who takes over, and by when? How can the child, or a safe adult, reach help sooner?</li></ol><p class="small"><b>If a real child may be at risk of harm, stop.</b> Nothing on this site replaces your hospital's procedure, and no exercise here should delay you.</p><p class="small">Three lines for a rush. They are what should not be lost, and they are not an assessment. Nothing on this card shows that a child is safe. Department Without Walls, version 0.16. Not yet checked by a teacher.</p></div><div class="row noprint"><button type="button" class="small" data-opennow="now">A child in danger now? What to do</button> <button type="button" class="small" data-print="token16">Print the card</button></div><p class="uses">With two minutes, and not twenty seconds: <a href="#before">Before the child comes in</a>. On your first day: <a href="train.html#firstday">whom to call</a>.</p>
+</div>
 </section>
 
 <section id="history" hidden>
@@ -174,9 +185,10 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">Who should interpret, who should not, and how to keep the family's own words.</p>
 <p class="fict" data-label="langsSec" data-kind="new">Not yet checked by a teacher.</p>
 <div data-hold="langsSec">
+<p class="note"><b>Who should not interpret.</b> A child does not interpret for a parent when the talk is about violence, money or the parent's own distress. A relative does not interpret when a child may be about to tell you that somebody has hurt them. Find another adult, or stop and tell your consultant. A consultant and a social worker should read this line. Nobody has checked it.</p>
 <div class="x36"><div class="g36"><div class="card36"><h3>Before the family comes in</h3><ul><li>Find out which language the family speaks at home, and which the child thinks in. They are not always the same.</li><li>Ask for an interpreter, or a member of staff who speaks it, before the family is in the room.</li></ul></div><div class="card36"><h3>Who should not interpret</h3><ul><li>The child.</li><li>A brother or sister.</li><li>A neighbour who has come along, for anything private.</li><li>A parent, when the question is for the adolescent.</li></ul></div><div class="card36"><h3>With an interpreter</h3><ul><li>Speak to the family, not to the interpreter.</li><li>Short sentences, and one question at a time.</li><li>Ask to hear the family's own words before the summary: "What exactly did she say?"</li><li>Afterwards, ask the interpreter what would not go into the other language.</li></ul></div><div class="card36"><h3>The words themselves</h3><ul><li>Write down the family's own word for the problem, in their language, and ask what it means to them.</li><li>Do not use an English diagnostic term as if it were shared.</li><li>A child may have the words for feelings in one language and for school in another. Ask in both.</li></ul></div><div class="card36"><h3>If you have moved to a new state</h3><ul><li>Learn twenty phrases first: greetings, "show me", "what happened next?", "who is at home?"</li><li>Ask a nurse what families here call common things.</li><li>Say plainly that you are learning. Families forgive effort more easily than distance.</li></ul></div></div></div><p class="given36">This edition is in English and offers no translations. Machine translation is not safe for clinical conversations.</p>
 </div>
-<p class="note"><b>Who should not interpret.</b> A child does not interpret for a parent when the talk is about violence, money or the parent's own distress. A relative does not interpret when a child may be about to tell you that somebody has hurt them. Find another adult, or stop and tell your consultant. A consultant and a social worker should read this line: it was added in version 0.13 and nobody has checked it.</p>
+
 <p class="read37" data-read="langs"><b>One reading.</b> <a href="https://doi.org/10.1177/1077558705275416" target="_blank" rel="noopener">Flores. The impact of medical interpreter services on the quality of health care: a systematic review. Med Care Res Rev, 2005.</a> Trained interpreters, and what happens without them. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 
@@ -221,18 +233,19 @@ ul.plain li:first-child{border-top:0}
 <p class="read37" data-read="roomw"><b>One reading.</b> <a href="https://doi.org/10.1007/s10567-015-0181-y" target="_blank" rel="noopener">Muris and Ollendick. Children Who are Anxious in Silence: A Review on Selective Mutism, the New Anxiety Disorder in DSM-5. Clin Child Fam Psychol Rev, 2015.</a> A review of children who cannot speak in some places. <span class="muted">(Only the abstract was read.)</span></p>
 </section>
 </main>
+<nav class="nowfab noprint" aria-label="A child in danger now"><button type="button" class="small" data-opennow="now">A child in danger now? What to do</button></nav>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.13: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Child and Adolescent Psychiatry Edition</b>. Exercises and planning tools for learning and teaching child and adolescent psychiatry: for MD, DNB and DPM psychiatry residents on a child psychiatry posting, post-doctoral fellows, DM residents and their teachers. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.16: nothing here has been checked by a teacher yet. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#check">What has been checked</a><br><a href="index.html">Home</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG Edition</a><br><a href="https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/" target="_blank" rel="noopener">The Faculty Edition</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="core.js?v=0.13"></script>
-<script src="cindex.js?v=0.13"></script>
-<script src="shell.js?v=0.13"></script>
-<script src="cdata1.js?v=0.13"></script>
-<script src="cdata3.js?v=0.13"></script>
-<script src="cap.js?v=0.13"></script>
+<script src="core.js?v=0.16"></script>
+<script src="cindex.js?v=0.16"></script>
+<script src="shell.js?v=0.16"></script>
+<script src="cdata1.js?v=0.16"></script>
+<script src="cdata3.js?v=0.16"></script>
+<script src="cap.js?v=0.16"></script>
 </body>
 </html>

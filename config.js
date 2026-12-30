@@ -1,8 +1,8 @@
 /* Department Without Walls: Child and Adolescent Psychiatry Edition. The one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.13',
-  updated: '2026-12-30',
+  version: '0.16',
+  updated: '2026-12-31',
 
   /* The look the edition opens in: 'terra', 'navy', 'plum', or '' for the look of the PG and Faculty Editions. A reader's own choice, made on the About page, is kept on their device and wins. */
   skin: 'terra',

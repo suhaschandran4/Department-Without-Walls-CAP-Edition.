@@ -195,7 +195,7 @@
   }
   function mend(ws) {
     var done = false, out = ws.map(function (w) {
-      if (w.length < 4 || notHere(w)) return w; var k, c = [];
+      if (w.length < 4 || notHere(w) || (SAYS.keep || []).indexOf(w) >= 0) return w; var k, c = [];   /* 0.15: the short name of a study is not a spelling mistake */
       for (k in VOC) { if (k.indexOf(w) === 0) return w; }
       for (k in VOC) if (near(w, k)) c.push(k);
       if (!c.length) return w; done = true; return c.sort(function (x, y) { return (y[0] === w[0]) - (x[0] === w[0]) || y.length - x.length; })[0];

@@ -1,6 +1,6 @@
 # Department Without Walls: Child and Adolescent Psychiatry Edition
 
-Version 0.13. Nothing in it has been checked by a teacher yet.
+Version 0.16. Nothing in it has been checked by a teacher yet.
 
 A static website. It has no accounts and no database, nothing in it counts or follows readers, and nothing a reader types, ticks or searches for leaves their device. No AI runs inside it. The company that serves the pages keeps its own record of the internet addresses that ask for them, as every website host does.
 
@@ -33,7 +33,7 @@ Each exercise, tool and sheet has an id. When a teacher has checked one, add it 
 
 The line under its heading then names the reviewer and the date. With `withhold: true`, only the parts listed there are shown.
 
-The 162 ids: beforeBox, histSec, talkSec, tenminSec, askingSec, invisibleBox, wordsBox, handoverBox, secondBox, todayBox, langsSec, phrasesSec, debriefBox, repeatBox, roomwBox, observeBox, describeBox, clockBox, earlyBox, contextBox, agesBox, turningBox, growBox, seventeenBox, archiveBox, simBox, pairBox, readerSec, againBox, stepsBox, voicesBox, detectiveBox, quietBox, assumeBox, negativeBox, changeBox, lensesBox, twoBox, fourpsBox, calibBox, prevdxBox, needdxBox, questionBox, testdayBox, scoreBox, opinionBox, threeBox, wrongsBox, strengthsBox, agendaBox, burdenBox, weekBox, uncertainBox, understoodBox, disagreeBox, repairBox, meetingBox, carerBox, goalsBox, forwhomBox, abcBox, differenceBox, openingsBox, mdtBox, leaveSec, adultsBox, takeBox, heardBox, waitBox, lostBox, housesBox, graphBox, editBox, nochildBox, nowordsBox, flopBox, schoolBox, missingBox, futureBox, writingSec, referralBox, bedsideBox, wardBox, cnoteSec, kitSec, serviceSec, lawSec, pathsBox, leaveBox, firstdaySec, planBox, postingBox, followSec, nounitBox, circleSec, elsewhereSec, alliedBox, visitsSec, distanceSec, ladderBox, hundredBox, casemixBox, presentBox, longcaseBox, papersBox, vivaBox, fiveBox, aloneBox, careerBox, journalBox, evidenceBox, howmanyBox, thesisSec, enoughBox, mindBox, hiddenBox, blindBox, thinkBox, becomingBox, boundsBox, feedbackBox, reviewBox, caseSec, designSec, roomBox, cardstBox, classesBox, sessionsBox, scenesBox, sevenSec, judgesBox, stationSec, toolsSec, teamSec, unitSec, walkSec, formatsSec, auditBox, adoptSec, watchBox, skillsBox, keepsBox, firstBox, failedBox, blameBox, medmapBox, digitalSec, appsBox, machineBox, phoneBox, reviewsSec, twelveBox, mapBox, commonBox, flagsSec, nightSec, examSec, mseSec, milesSec, testsSec, termsBox, diariesSec.
+The 164 ids: beforeBox, tokenSec, histSec, talkSec, tenminSec, askingSec, invisibleBox, wordsBox, handoverBox, secondBox, todayBox, langsSec, phrasesSec, debriefBox, repeatBox, roomwBox, observeBox, describeBox, clockBox, earlyBox, contextBox, agesBox, turningBox, growBox, seventeenBox, archiveBox, simBox, pairBox, readerSec, againBox, stepsBox, voicesBox, detectiveBox, quietBox, assumeBox, negativeBox, changeBox, lensesBox, twoBox, fourpsBox, calibBox, prevdxBox, needdxBox, questionBox, testdayBox, scoreBox, opinionBox, threeBox, wrongsBox, strengthsBox, agendaBox, burdenBox, weekBox, uncertainBox, understoodBox, disagreeBox, repairBox, meetingBox, carerBox, goalsBox, forwhomBox, abcBox, differenceBox, openingsBox, mdtBox, leaveSec, adultsBox, takeBox, heardBox, waitBox, lostBox, housesBox, graphBox, editBox, nochildBox, nowordsBox, flopBox, schoolBox, missingBox, futureBox, writingSec, referralBox, bedsideBox, wardBox, cnoteSec, kitSec, serviceSec, lawSec, pathsBox, leaveBox, tendaysBox, firstdaySec, planBox, postingBox, followSec, nounitBox, circleSec, elsewhereSec, alliedBox, visitsSec, distanceSec, ladderBox, hundredBox, casemixBox, presentBox, longcaseBox, papersBox, vivaBox, fiveBox, aloneBox, careerBox, journalBox, evidenceBox, howmanyBox, thesisSec, enoughBox, mindBox, hiddenBox, blindBox, thinkBox, becomingBox, boundsBox, feedbackBox, reviewBox, caseSec, designSec, roomBox, cardstBox, classesBox, sessionsBox, scenesBox, sevenSec, judgesBox, stationSec, toolsSec, teamSec, unitSec, walkSec, formatsSec, auditBox, adoptSec, watchBox, skillsBox, keepsBox, firstBox, failedBox, blameBox, medmapBox, digitalSec, appsBox, machineBox, phoneBox, reviewsSec, twelveBox, mapBox, commonBox, flagsSec, nightSec, examSec, mseSec, milesSec, testsSec, termsBox, diariesSec.
 
 Three of them, mindBox, hiddenBox and threeBox, hold reasoning drafted by the build. Their line says so until a reviewer is recorded.
 
@@ -94,3 +94,9 @@ Change `version` in config.js, `V` at the top of sw.js, and the `?v=` on every p
 ## What it is not
 
 It is not a document of the NMC, the NBEMS or any university. It gives no doses and does not assess risk. It says where the law is written, and not what it means. No lawyer has checked that page, or the notice on reporting. The minutes shown under each title are estimates that nobody has timed. Nothing done in it counts as supervised clinical work.
+
+## Where the source is
+
+These files are written by a build that Dr Suhas Chandran keeps outside this folder. Do not edit `cdata*.js` or any page by hand: the next build will overwrite it. Change `config.js` only.
+
+Before each release three versions must agree: `config.js`, `sw.js`, and the `?v=` in every page. The build stops if they do not.

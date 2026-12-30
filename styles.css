@@ -1766,3 +1766,23 @@ button[aria-disabled="true"]{opacity:.55;cursor:default}
 .run13{margin:10px 0}.run13>summary{cursor:pointer;font-weight:650;padding:8px 0}
 .lv13 h4{margin:14px 0 4px;font-size:15.5px}.lv13 ul{margin:0 0 6px}
 @media print{.psheet13{border:0;padding:0}.blank13{height:70px}.blank13.tall13{height:110px}.q13 li{margin-bottom:64px}}
+
+/* 0.14: on a phone, the way to "A child in danger now?" is always under the thumb */
+.nowfab{display:none}
+@media screen and (max-width:760px){.nowfab{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:6px 10px calc(6px + env(safe-area-inset-bottom)) 72px;background:var(--bg);border-top:1px solid var(--line)}.nowfab button{width:100%;min-height:44px;font-weight:650}body{padding-bottom:62px}}
+@media print{.nowfab{display:none!important}}
+
+/* 0.15 */
+.chg15 li{margin:0 0 12px}
+@media print{.pb15{break-before:page;border:0;padding:0}.psheet13 .blank15 td{height:52px}.pb15>summary{font-weight:700;list-style:none}}
+.blank15{width:100%;table-layout:fixed}.blank15 th{overflow-wrap:anywhere;hyphens:auto}.blank15 td{height:34px}
+@media print{.blank15 td{height:44px}}
+
+/* 0.16 */
+.tokl16{margin:0 0 6px}.tokl16 a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:2px 0}
+.ponly16{display:none}
+.tok16 ol{margin:0 0 8px;padding-left:22px}.tok16 li{margin:0 0 7px}.tok16.psheet13{padding:12px 14px;margin-top:4px}
+.ten16 th,.ten16 td,.cross16 th,.cross16 td{vertical-align:top}
+@media screen and (max-width:760px){.ten16 thead,.cross16 thead{display:none}.ten16 tr,.cross16 tr{display:block;border-top:1px solid var(--line);padding:8px 0}.ten16 th,.ten16 td,.cross16 th,.cross16 td{display:block;border:0;padding:2px 0;width:auto}
+.ten16 td::before{display:block;font-size:13px;font-weight:700;color:var(--muted)}.ten16 td:nth-child(2)::before{content:"Cue"}.ten16 td:nth-child(3)::before{content:"One aim"}.ten16 td:nth-child(4)::before{content:"Bring this to supervision"}}
+@media print{.ponly16{display:block}.ten16{font-size:10pt}.ten16 th,.ten16 td{padding:5px 8px}.ten16 th:first-child{width:17%}#ten16 details>summary{display:none}#ten16 details{border:0;padding:0;margin:0}#ten16 ul{margin:4px 0}#ten16 li{margin:0 0 3px}#ten16 p{margin:4px 0}#ten16 h3{margin:0 0 4px}.tok16 ol{font-size:13pt}.tok16 li{margin:0 0 14px}}
