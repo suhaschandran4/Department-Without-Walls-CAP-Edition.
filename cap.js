@@ -24,6 +24,18 @@
     var sid = partOf(box), k; if (!sid || isNaN(n)) return;
     k = KEYS[sid] && KEYS[sid][n] != null ? KEYS[sid][n] : n; ADDR[sid] = k;
     try { if ((location.hash || '').slice(1).split(':')[0] === sid) history.replaceState(null, '', '#' + sid + ':' + k); } catch (e) {}
+    keepLast(box, sid, k, n);
+  }
+  /* 0.17: on a device of your own the home page offers the last part you opened. It now returns to the case or the day that was open, not to the top of the part.
+     Only the address and the label of the button are kept: both are the site's own words. Nothing typed is kept. */
+  function keepLast(box, sid, k, n) {
+    try {
+      if (D.device() !== 'own') return;
+      var L = D.store.get('last', null), base = location.pathname.split('/').pop() + '#' + sid, b;
+      if (!L || !L.h || L.h.split(':')[0] !== base) return;
+      b = box && box.querySelector('.list37 [data-a="pick"][data-n="' + n + '"]');
+      L.h = base + ':' + k; L.k = b ? (b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60) : ''; D.store.set('last', L);
+    } catch (e) {}
   }
   function wire(box, fn) { box.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'), a, n; if (!b || !box.contains(b) || stopped(b)) return; a = b.getAttribute('data-a'); n = b.getAttribute('data-n'); fn(a, n, b, e); if (a === 'pick' && n != null && box.hasAttribute('data-box')) addr(box, +n); }); }
   function picker(label, items, cur, a, col) { return '<div class="list37' + (col ? ' col37' : '') + '" role="group" aria-label="' + E(label) + '">' + items.map(function (t, i) { return btn(t, a, i, 'small', i === cur); }).join('') + '</div>'; }
@@ -115,7 +127,7 @@
     var S = { c: 0, s: 0 };
     if (opt.keep) S.s = Math.min(+((D.store.get(opt.keep, {}) || {}).s) || 0, cases[0].steps.length);
     function draw(focus) {
-      var c = cases[S.c], h = cases.length > 1 ? picker(label, cases.map(function (x) { return x.title; }), S.c, 'pick', true) : '';
+      var c = cases[S.c], h = cases.length > 1 ? picker(label, cases.map(function (x) { return x.pick || x.title; }), S.c, 'pick', !opt.row) : '';   /* 0.17: a short name for the list, and a row for ten days */
       var top = tag(c.tag || '') + '<h3 class="ct">' + E(c.title) + '</h3>' + (c.setup ? ps(c.setup) : '');
       if (c.bars) top += bars(c.bars);
       if (c.voices) top += c.voices.map(function (v) { return '<p class="who37">' + E(v.who) + '</p>' + said(v.said); }).join('');
@@ -123,10 +135,10 @@
       c.steps.forEach(function (st, i) {
         if (i > S.s) return;
         if (st.told) h += card((st.h ? tag(st.h) : '') + ps(st.told), false, ' data-told');
-        h += '<p class="q36"' + (i === S.s ? ' data-cur' : '') + '>' + (i + 1) + '. ' + E(st.q) + '</p>';
+        h += '<p class="q36"' + (i === S.s ? ' data-cur' : '') + '>' + (opt.nonum ? '' : (i + 1) + '. ') + E(st.q) + '</p>';
         h += i < S.s ? card(yours(id, S.c + '.' + i) + ul(st.a) + (st.l ? '<p class="uses"><b>Practise this:</b> <a href="' + st.l[0] + '">' + E(st.l[1]) + '</a></p>' : ''), true, ' data-ans="' + i + '"') : gate(id, S.c + '.' + i, opt.show || 'Show what to notice');
       });
-      if (S.s >= c.steps.length) h += '<p class="given36" data-take><b>To keep:</b> ' + E(c.take) + '</p><div class="row">' + (S.c < cases.length - 1 ? btn(opt.next || 'Next case', 'pick', S.c + 1) : '') + btn('Start this one again', 'again') + '</div>' + tail(id, opt.clinical !== false);
+      if (S.s >= c.steps.length) h += '<p class="given36" data-take><b>' + E(opt.keepSay && c.steps.length ? opt.keepSay : 'To keep:') + '</b> ' + E(c.take) + '</p><div class="row">' + (S.c < cases.length - 1 ? btn(opt.next || 'Next case', 'pick', S.c + 1) : '') + (c.steps.length ? btn('Start this one again', 'again') : '') + '</div>' + tail(id, opt.clinical !== false);
       box.innerHTML = h;
       if (focus === 'case') focusTo(box, '[data-case]'); else if (focus === 'step') focusTo(box, S.s >= c.steps.length ? '[data-take]' : '[data-cur]');
     }
@@ -527,7 +539,7 @@
     });
     draw();
     var lb = $('lastBox'), last = D.store.get('last', null);
-    if (lb && last && last.h && D.device() === 'own') { lb.hidden = false; lb.innerHTML = 'Continue where you left off: <a href="' + E(last.h) + '">' + E(last.p ? last.p + ': ' : '') + E(last.t) + '</a>'; }
+    if (lb && last && last.h && D.device() === 'own') { lb.hidden = false; lb.innerHTML = 'Continue where you left off: <a href="' + E(last.h) + '">' + E(last.p ? last.p + ': ' : '') + E(last.t) + (last.k ? ', ' + E(last.k) : '') + '</a>'; }
   }
 
   /* ================= six quiet days: better, or only quieter? (set from the prototype of 25 December 2026) ================= */
@@ -1421,7 +1433,7 @@
   sort('keepsBox', X.keeps, { pick: 'Sets' }); reveal('firstBox', X.first, 'Cases'); words('failedBox', X.failed, X.failedOpt); words('blameBox', X.blame, X.blameOpt); reveal('medmapBox', X.medmap, 'Cases'); ladder('twelveBox', X.twelve, 'twelve', X.twelveOpt);
   paths('pathsBox', X.paths); reveal('postingBox', X.posting, '', { keep: 'posting' }); words('presentBox', X.present, X.presentOpt); reveal('longcaseBox', X.longcase, 'Practice cases'); viva('vivaBox', X.viva); sort('aloneBox', X.alone, X.aloneOpt);
   /* 0.10: one child through two papers and a station; three studies beside an invented child; seven stages of a career; three sessions for a teaching meeting */
-  reveal('seventeenBox', X.seventeen, ''); reveal('tendaysBox', X.tendays, '', { show: 'Show the question for supervision' }); reveal('forwhomBox', X.forwhom, 'Cases'); reveal('needdxBox', X.needdx, 'Children', { next: 'Next child' }); leave('leaveBox', X.leave, X.leaveOpt);   /* 0.13 */
+  reveal('seventeenBox', X.seventeen, ''); reveal('tendaysBox', X.tendays, 'Days', { show: 'Show the question for supervision', next: 'Next day', row: true, nonum: true, keepSay: 'Stop here for today.' }); reveal('forwhomBox', X.forwhom, 'Cases'); reveal('needdxBox', X.needdx, 'Children', { next: 'Next child' }); leave('leaveBox', X.leave, X.leaveOpt);   /* 0.13 */
   reveal('papersBox', X.papers, '', { next: 'Next child' }); reveal('evidenceBox', X.evidence, 'Studies', { next: 'Next study' }); folder('careerBox', X.career, X.careerOpt); reveal('sessionsBox', X.sessions, 'Sessions', { next: 'Next session' });
   planner('planBox'); nounit('nounitBox'); ladder('ladderBox'); ladder('casemixBox', X.casemix, 'casemix', X.casemixOpt); journal('journalBox', X.journal);
   /* supervision and professional development */

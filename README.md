@@ -1,6 +1,6 @@
 # Department Without Walls: Child and Adolescent Psychiatry Edition
 
-Version 0.16. Nothing in it has been checked by a teacher yet.
+Version 0.17. Nothing in it has been checked by a teacher yet.
 
 A static website. It has no accounts and no database, nothing in it counts or follows readers, and nothing a reader types, ticks or searches for leaves their device. No AI runs inside it. The company that serves the pages keeps its own record of the internet addresses that ask for them, as every website host does.
 
@@ -45,7 +45,7 @@ Five of them are sheets that sit inside a part: nightSec (inside flagsSec), foll
 
     contacts: [{ who: 'Child psychiatry consultant on duty', tel: '080 0000 0000' }],
 
-They are then public, so use work numbers only. A reader can also add numbers for themselves, on Academic training, The first day. Those stay on their own device.
+They are then public, so use work numbers only. Write a landline with its STD code: a number of ten digits or more, or a national short number, becomes a link that dials. Anything shorter is taken for a hospital extension and is shown with a line that says to dial it from a hospital telephone. A reader can also add numbers for themselves, on Academic training, The first day. Those stay on their own device.
 
 ## The notice on reporting
 

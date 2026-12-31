@@ -124,9 +124,11 @@
     $$('[data-label]').forEach(function (p) { if (!D.outC(p.getAttribute('data-label'))) return; var sec = p.closest('section[id]'), a = sec && $('#tabs a[href="#' + sec.id + '"]'); if (a) a.hidden = true; });
     if (!location.hash) { var t0 = $('#tabs a'), t1 = $('#tabs a:not([hidden])'); if (t0 && t0.hidden && t1) try { history.replaceState(null, '', t1.getAttribute('href')); } catch (e) {} }
   }
+  var TITLE0 = document.title;   /* 0.17: the title of the tab names the open part */
   if (tabsNav) D.tabs(tabsNav, function (h) {
     try {
       var a = $('#tabs a[href="#' + h + '"]'), t = a ? a.textContent : '', cp = document.getElementById('crumbPart');
+      try { var sc = document.getElementById(h), h2 = sc && sc.querySelector('h2'), nm = ((h2 && h2.textContent) || t || '').replace(/\s+/g, ' ').trim(); document.title = nm ? nm + ' | ' + TITLE0 : TITLE0; } catch (e2) {}
       if (cp) cp.innerHTML = t ? '<i aria-hidden="true">\u203a</i><b>' + E(t) + '</b>' : '';
       if (a && tabsNav.scrollWidth > tabsNav.clientWidth + 2) tabsNav.scrollLeft = Math.max(0, a.offsetLeft - tabsNav.offsetLeft - 16);   /* on a phone the row of tabs scrolls: keep the open one in view */
       if (t && D.device() === 'own') D.store.set('last', { h: location.pathname.split('/').pop() + '#' + h, t: t, p: (document.querySelector('h1') || {}).textContent || '' });
@@ -137,10 +139,13 @@
      The page does not judge anyone and does not send anything: it says whom to call. Set from an outside review of 0.5, in which "suicide" and "abuse" found nothing. ---------- */
   var CONTACTS = CFG.contacts || [];
   var DANGER = {
-    now: ['suicid*', 'self harm*', 'selfharm*', 'harming himself', 'harming herself', 'hurt himself', 'hurt herself', 'hurting himself', 'hurting herself', 'cutting', 'cut himself', 'cut herself', 'cuts himself', 'cuts herself', 'overdos*', 'poison*', 'pesticide*', 'hanging', 'kill*', 'die', 'dying', 'dead', 'wants to end', 'end his life', 'end her life', 'end my life', 'unsafe', 'not safe', 'danger*', 'emergency', 'emergencies', 'urgent*', 'not breathing', 'choking'],
-    protect: ['abus*', 'pocso', 'molest*', 'rape*', 'touched', 'touches', 'touching', 'beat', 'beats', 'beaten', 'beating', 'hit at home', 'hits him', 'hits her', 'hit him', 'hit her', 'hit by', 'slapped', 'neglect*', 'disclos*', 'child marriage', 'married off', 'traffick*', 'exploit*', 'bruis*', 'burns', 'injur*', 'child protection', 'safeguard*', 'violence at home', 'domestic violence', 'afraid of his', 'afraid of her', 'afraid of the'],
-    change: ['agitat*', 'aggressi*', 'violent', 'violence', 'confus*', 'unconscious', 'fainted', 'fainting', 'fit', 'fits', 'seizure*', 'convuls*', 'epilep*', 'regress*', 'sudden*', 'not eating', 'wont eat', 'stopped eating', 'not drinking', 'drows*', 'deliri*', 'cataton*', 'stiff', 'lost words', 'lost skills', 'lost speech', 'losing words', 'losing skills', 'stopped speaking', 'stopped talking', 'stopped walking', 'cannot walk', 'wont wake', 'fever']
+    now: ['suicid*', 'self harm*', 'selfharm*', 'harming himself', 'harming herself', 'hurt himself', 'hurt herself', 'hurting himself', 'hurting herself', 'cutting', 'cut himself', 'cut herself', 'cuts himself', 'cuts herself', 'overdos*', 'poison*', 'pesticide*', 'hanging', 'kill*', 'die', 'dying', 'dead', 'wants to end', 'end his life', 'end her life', 'end my life', 'unsafe', 'not safe', 'danger*', 'emergency', 'emergencies', 'urgent*', 'not breathing', 'choking', 'took tablet*', 'ate tablet*', 'had tablet*', 'took pill*', 'ate pill*', 'took medicine*', 'ate medicine*', 'drank medicine*', 'too many tablets', 'too many pills', 'swallow*', 'consumed', 'od', 'hanged', 'hang himself', 'hang herself', 'jumped'],
+    protect: ['abus*', 'pocso', 'molest*', 'rape*', 'touched', 'touches', 'touching', 'beat', 'beats', 'beaten', 'beating', 'hit at home', 'hits him', 'hits her', 'hit him', 'hit her', 'hit by', 'slapped', 'neglect*', 'disclos*', 'child marriage', 'married off', 'traffick*', 'exploit*', 'bruis*', 'burns', 'injur*', 'child protection', 'safeguard*', 'violence at home', 'domestic violence', 'afraid of his', 'afraid of her', 'afraid of the', 'assault*', 'feel safe', 'feels safe', 'harass*'],
+    change: ['agitat*', 'aggressi*', 'violent', 'violence', 'confus*', 'unconscious', 'fainted', 'fainting', 'fit', 'fits', 'seizure*', 'convuls*', 'epilep*', 'regress*', 'sudden*', 'not eating', 'wont eat', 'stopped eating', 'not drinking', 'drows*', 'deliri*', 'cataton*', 'stiff', 'lost words', 'lost skills', 'lost speech', 'losing words', 'losing skills', 'stopped speaking', 'stopped talking', 'stopped walking', 'cannot walk', 'wont wake', 'fever', 'cannot wake', 'cant wake', 'can not wake', 'not waking', 'unable to wake', 'unresponsive', 'not responding', 'collaps*']
   };
+  /* 0.17: words for something that has just happened. Beside these the search offers no exercise at all, only the panel and the two or three places it always offers: a part that merely shares a word ("tablets" as a device, "cannot" as in what we cannot provide) is worse than nothing */
+  var EVENT = ['took tablet*', 'ate tablet*', 'had tablet*', 'took pill*', 'ate pill*', 'took medicine*', 'ate medicine*', 'drank medicine*', 'too many tablets', 'too many pills', 'swallow*', 'consumed', 'od', 'hanged', 'hang himself', 'hang herself', 'jumped', 'not breathing', 'choking', 'unconscious', 'cannot wake', 'cant wake', 'can not wake', 'not waking', 'unable to wake', 'wont wake', 'unresponsive', 'not responding', 'collaps*', 'rape*', 'molest*', 'assault*'];
+  var AFTER = { now: ['refer.html#flags', 'about.html#later'], protect: ['beyond.html#law', 'refer.html#flags'], change: ['refer.html#flags'] };   /* what is offered under the panel when nothing else should be */
   function norm(t) { return String(t || '').toLowerCase().replace(/['\u2018\u2019`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
   function dangerIn(q) {
     var n = ' ' + norm(q) + ' ', hit = '';
@@ -151,9 +156,15 @@
     });
     return hit;
   }
-  D.dangerIn = dangerIn;
+  function eventIn(q) { var n = ' ' + norm(q) + ' '; return EVENT.some(function (w) { var star = w.slice(-1) === '*', x = star ? w.slice(0, -1) : w; return n.indexOf(' ' + x + (star ? '' : ' ')) >= 0; }); }
+  D.dangerIn = dangerIn; D.eventIn = eventIn;
   function mine() { var v = D.store.get('nums', {}) || {}, out = []; CONTACTS.forEach(function (c) { if (c && c.tel) out.push([c.who || '', c.tel]); }); (v.r || []).forEach(function (r) { if (r && r[1]) out.push(r); }); return out; }
-  function tel(who, t) { return '<li><a class="telb" href="tel:' + E(String(t).replace(/[^\d+]/g, '')) + '"><b>' + E(t) + '</b><span>' + E(who) + '</span></a></li>'; }
+  var SHORT = { '112': 1, '1098': 1, '14416': 1, '100': 1, '108': 1, '102': 1 };
+  function tel(who, t) {   /* 0.17: an extension such as 4021 was made into a link that a mobile would try to dial. Only a full number, or a national short number, is a link now */
+    var d = String(t).replace(/[^\d+]/g, ''), n = d.replace(/^\+?91|^0+/, '');
+    if (SHORT[d] || n.length >= 10) return '<li><a class="telb" href="tel:' + E(d) + '"><b>' + E(t) + '</b><span>' + E(who) + '</span></a></li>';
+    return '<li><span class="telb telx"><b>' + E(t) + '</b><span>' + E(who) + '. An extension or a short number: dial it from a hospital telephone, or ask the switchboard.</span></span></li>';
+  }
   function numbers(k) {
     var m = mine();
     return '<ul class="tels">' + m.map(function (r) { return tel(r[0], r[1]); }).join('') + tel('National emergency number', '112') + (k === 'change' ? '' : tel('Child Helpline, day and night', '1098')) + '</ul>' + (m.length ? '' : '<p class="small muted">Your consultant\'s number is not here. <a href="train.html#firstday">Put your own numbers in now</a>, before you need them.</p>');
@@ -226,11 +237,13 @@
       return '<li><a href="' + E(it[1]) + '"><b>' + E(it[0]) + '</b></a>' + (it[5] ? '<span class="srp">' + E(it[5]) + '</span>' : '') + '<span class="small muted srk">' + E(it[2]) + (st ? ', ' + st : '') + '</span></li>';
     }
     function show() {
-      var typed = norm(q.value), raw = same(typed), k = dangerIn(q.value), h = '', all, ws, full, part, fixed = null;
+      var typed = norm(q.value), raw = same(typed), k = dangerIn(q.value), only = !!k && eventIn(q.value), h = '', all, ws, full, part, fixed = null;
       if (k !== lastK) { var nl = document.querySelector('.modal .nowline'); if (nl) nl.hidden = !!k; nowEl.innerHTML = k ? panel(k) + '<p class="nowafter"><b>On this site, for learning later</b></p>' : ''; lastK = k; }
       var nhr = k ? null : notHereRow(q.value), nh = nhr ? nhr[1] : '', sk = /stuck|hint|clue/.test(raw) && document.querySelector('section[id]:not([hidden]) [data-sk="more"]');
       if (nh !== lastN) { noteEl.hidden = !nh; noteEl.innerHTML = nh ? '<p>' + E(nh) + '</p>' + (sk ? '<button type="button" class="small" data-tostuck>Go to the help on this page</button>' : '') : ''; lastN = nh; }
       if (!index()) { cnt.textContent = ''; res.innerHTML = '<li>The search list did not load. <a href="index.html#all">See everything on one page</a></li>'; return; }
+      function after() { return (AFTER[k] || []).map(function (a) { var o = index().filter(function (x) { return x.it[1] === a; })[0]; return o && !heldIt(o.it) ? row(o.it) : ''; }).join(''); }
+      if (only) { cnt.textContent = 'What to do now is above. The search offers no exercise for these words.'; res.innerHTML = after(); return; }   /* 0.17 */
       if (!raw) { cnt.textContent = 'Some places to begin'; res.innerHTML = ['reason.html#sim', 'refer.html#common', 'practice.html#before', 'refer.html#flags', 'train.html#paths', 'super.html#cardst'].map(function (a) { return LIST.filter(function (o) { return o.it[1] === a; })[0]; }).filter(Boolean).map(function (o) { return row(o.it); }).join(''); return; }
       if (nhr && nhr[2]) {   /* 0.12: no part that merely shares a word is offered beside it */
         var ls = nhr[2].filter(function (l) { var o = index().filter(function (x) { return x.it[1] === l[1]; })[0]; return !o || !heldIt(o.it); });   /* a part that this copy holds back is not offered */
@@ -244,12 +257,14 @@
       full = L.filter(function (r) { return r[1] === ws.length; });
       /* 0.10: two words that together mean one thing lead with that thing, whatever else shares a word with them: "written exam" is not "where the law is written" */
       if (ph) { var top = []; ph.forEach(function (a) { index().forEach(function (o) { if (o.it[1] === a && !heldIt(o.it) && !top.some(function (r) { return r[2] === o.it; })) top.push([99, ws.length, o.it]); }); }); if (top.length) full = top.concat(full.filter(function (r) { return ph.indexOf(r[2][1]) < 0; })); }
-      if (!exact) { var m = mend(ws); if (m) { var L2 = look(m), f2 = L2.filter(function (r) { return r[1] === m.length; }); if (f2.length || (!full.length && !L.length)) {   /* 0.11: a word that is in no entry, and is one slip from a word that is, is mended even when a shorter word inside it found something */ fixed = m.join(' '); L = L2; full = f2; var ld = m.length === 1 && SAYS.first[m[0]]; if (ld) { L = L.slice().sort(function (a, b) { var i = ld.indexOf(a[2][1]), j = ld.indexOf(b[2][1]); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); }); full = L.filter(function (r) { return r[1] === m.length; }); } } } }   /* 0.11: a mended word leads where the right spelling leads */
-      part = full.length || nh ? [] : L;   /* 0.9: beside a note that the thing is not here, parts that only share a word are not offered: "monitoring" is not "history" */
+      var kid = !k && ((SAYS.child || {})[ws.join(' ')] || (SAYS.child || {})[typed]);   /* 0.17: the name of an invented child opens that child, and not only the part the child is in */
+      if (kid) { var ko = index().filter(function (x) { return x.it[1] === kid[2]; })[0]; if (ko && !heldIt(ko.it)) full = [[100, ws.length, [kid[0], kid[1], ko.it[2], '', ko.it[4], 'In: ' + ko.it[0]]]].concat(full.filter(function (r) { return r[2][1] !== kid[2]; })); }
+      if (!exact && !k) { var m = mend(ws); if (m) { var L2 = look(m), f2 = L2.filter(function (r) { return r[1] === m.length; }); if (f2.length || (!full.length && !L.length)) {   /* 0.11: a word that is in no entry, and is one slip from a word that is, is mended even when a shorter word inside it found something */ fixed = m.join(' '); L = L2; full = f2; var ld = m.length === 1 && SAYS.first[m[0]]; if (ld) { L = L.slice().sort(function (a, b) { var i = ld.indexOf(a[2][1]), j = ld.indexOf(b[2][1]); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); }); full = L.filter(function (r) { return r[1] === m.length; }); } } } }   /* 0.11: a mended word leads where the right spelling leads */
+      part = full.length || nh || (k && k !== 'change') ? [] : L;   /* 0.17: beside the panel for self-harm or for protection, nothing is offered that only shares a word. Beside a sudden change in a child (a fit, a fever, lost words) the nearest parts are still offered, because those are also things to learn about. No spelling is guessed beside any of the three */   /* 0.9: beside a note that the thing is not here, parts that only share a word are not offered: "monitoring" is not "history" */
       if (fixed) h += '<li class="fixd">Showing <b>' + E(fixed) + '</b>. <button type="button" class="small" data-exact>Search for "' + E(q.value.trim()) + '" instead</button></li>';
       if (full.length) { cnt.textContent = full.length > 12 ? 'The 12 nearest of ' + full.length : full.length + (full.length === 1 ? ' result' : ' results'); h += full.slice(0, 12).map(function (r) { return row(r[2]); }).join(''); }
       else if (part.length) { cnt.textContent = nh ? 'Nothing has all of those words. Near them, for learning:' : 'Nothing has all of those words. The nearest:'; h += part.slice(0, 6).map(function (r) { return row(r[2]); }).join(''); }
-      else { cnt.textContent = k ? 'There is no exercise on this here yet. What to do now is above.' : nh ? 'Nothing on this site matches those words.' : 'No exact match. Try a symptom, a task or an abbreviation.'; h += '<li><a href="index.html#all">See everything on one page</a></li><li><a href="about.html#later">What is not here yet</a></li>'; }
+      else { cnt.textContent = k ? 'There is no exercise on this here yet. What to do now is above.' : nh ? 'Nothing on this site matches those words.' : 'No exact match. Try a symptom, a task or an abbreviation.'; h += k ? after() : '<li><a href="index.html#all">See everything on one page</a></li><li><a href="about.html#later">What is not here yet</a></li>'; }
       res.innerHTML = h;
     }
     q.addEventListener('input', function () { exact = false; show(); });
@@ -339,6 +354,13 @@
   try { var mainEl = $('main'); if (mainEl && window.MutationObserver) new MutationObserver(wideSoon).observe(mainEl, { childList: true, subtree: true }); } catch (e) {}
   try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(wide); } catch (e) {}
   D.wide = wide;
+
+  /* ---------- a link to the part that is open: the address only, never anything that was typed (0.17) ---------- */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-copylink]'); if (!a) return; e.preventDefault();
+    var u = location.href.split('?')[0]; if (u.indexOf('#') < 0) { var sec = a.closest('section[id]'); if (sec) u += '#' + sec.id; }
+    D.copy(u);
+  });
 
   /* ---------- reporting an error ---------- */
   document.addEventListener('click', function (e) {

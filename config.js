@@ -1,7 +1,7 @@
 /* Department Without Walls: Child and Adolescent Psychiatry Edition. The one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.16',
+  version: '0.17',
   updated: '2026-12-31',
 
   /* The look the edition opens in: 'terra', 'navy', 'plum', or '' for the look of the PG and Faculty Editions. A reader's own choice, made on the About page, is kept on their device and wins. */
@@ -16,7 +16,9 @@ window.DWW_CONFIG = {
   feedback: { email: 'suhas.c@stjohns.in', form: '' },
 
   /* Your hospital's own numbers, shown to everyone who opens this copy, under "A child in danger now?". Work numbers only.
-     Example: contacts: [{ who: 'Child psychiatry consultant on duty', tel: '080 0000 0000' }] */
+     Example: contacts: [{ who: 'Child psychiatry consultant on duty', tel: '080 0000 0000' }]
+     Write a landline with its STD code. A number of ten digits or more, or a national short number such as 112, can be dialled from the page.
+     Anything shorter is taken for an extension: it is shown, not dialled, with a line that says to use a hospital telephone. */
   contacts: [],
 
   /* Hold back every part that no teacher has checked. With true, only the parts listed under reviewed are shown. */

@@ -1,6 +1,6 @@
 /* Offline use for the Child and Adolescent Psychiatry Edition: fresh from the network when online, from the saved copy when not.
    Its saved copy is named dwwc-v...; it never touches the PG Edition's copy (dww-v...), the Faculty Edition's (dwwf-v...) or any other site's. */
-var V = '0.16';   /* keep in step with version in config.js and the ?v= on every page */
+var V = '0.17';   /* keep in step with version in config.js and the ?v= on every page */
 var CACHE = 'dwwc-v' + V;
 var PAGES = ['./', 'index.html', 'practice.html', 'develop.html', 'reason.html', 'treat.html', 'between.html', 'beyond.html', 'train.html', 'super.html', 'advanced.html', 'map.html', 'about.html', 'refer.html'];
 var CODE = ['styles.css', 'config.js', 'core.js', 'shell.js', 'cap.js', 'cindex.js', 'cdata1.js', 'cdata2.js', 'cdata3.js', 'cdata4.js', 'cdata5.js', 'cdata6.js', 'cdata7.js', 'cdata8.js', 'cdata9.js', 'cdata10.js', 'cdata11.js', 'cdata12.js', 'cdata13.js', 'cdata14.js', 'cdata18.js', 'cdata15.js', 'cdata16.js', 'cdata19.js', 'cdata17.js'];
