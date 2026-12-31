@@ -100,10 +100,11 @@
   /* ---------- one task for each level of training, and the question that closes every clinical exercise ---------- */
   var LV = '';
   function lvIndex() { var r = LV || me(); return r === 'pdf' ? 1 : r === 'dm' ? 2 : r === 'teach' ? 3 : 0; }
+  var LVOWN = {};   /* 0.19: the open case's own four tasks, where it has them (Days 3, 5 and 9 of the ten days) */
   function lvCard(id) {
-    var L = (X.levels || {})[id]; if (!L) return '';
+    var own = LVOWN[id], L = own || (X.levels || {})[id]; if (!L) return '';
     var i = lvIndex();
-    return '<div class="card36 lvc" data-lvc="' + id + '">' + tag('At your level') + '<div class="list37" role="group" aria-label="Level of training">' + X.levelNames.map(function (n, k) { return '<button type="button" class="small" data-lvb="' + n[0] + '" aria-pressed="' + (k === i ? 'true' : 'false') + '">' + E(n[1]) + '</button>'; }).join('') + '</div><p class="lvt">' + E(L[i]) + '</p></div>';
+    return '<div class="card36 lvc" data-lvc="' + id + '">' + tag(own ? 'At your level, today' : ((X.levelTag || {})[id] || 'At your level')) + '<div class="list37" role="group" aria-label="Level of training">' + X.levelNames.map(function (n, k) { return '<button type="button" class="small" data-lvb="' + n[0] + '" aria-pressed="' + (k === i ? 'true' : 'false') + '">' + E(n[1]) + '</button>'; }).join('') + '</div><p class="lvt">' + E(L[i]) + '</p></div>';
   }
   function tail(id, clinical) { return lvCard(id) + (clinical ? '<p class="given36 closeq">' + E(X.closeq) + '</p><p class="small muted sup12">For supervision: bring one place where you disagreed with the answer here, and what a child you saw this week did to it.</p>' : ''); }
   document.addEventListener('click', function (e) {
@@ -129,6 +130,8 @@
     function draw(focus) {
       var c = cases[S.c], h = cases.length > 1 ? picker(label, cases.map(function (x) { return x.pick || x.title; }), S.c, 'pick', !opt.row) : '';   /* 0.17: a short name for the list, and a row for ten days */
       var top = tag(c.tag || '') + '<h3 class="ct">' + E(c.title) + '</h3>' + (c.setup ? ps(c.setup) : '');
+      if (c.brief) top += '<details class="more38 brief19"><summary>' + E(c.brief[0]) + '</summary>' + ps(c.brief.slice(1)) + '</details>';   /* 0.19: for someone sent straight to this day */
+      LVOWN[id] = c.lv || null;
       if (c.bars) top += bars(c.bars);
       if (c.voices) top += c.voices.map(function (v) { return '<p class="who37">' + E(v.who) + '</p>' + said(v.said); }).join('');
       h += card(top, false, ' data-case');
@@ -155,16 +158,21 @@
     opt = opt || {};
     var box = boxOf(id); if (!box || !sets) return;
     var S = { c: 0, p: {} }, K, ORD, DEF = [['obs', 'Seen or heard'], ['int', 'Concluded'], ['more', 'Not yet known']];
+    function verdict(c, it, p, low) {   /* 0.19: it[1] may name two kinds, "concl|never": the first is the usual reading and the second is fair as well */
+      var ks = String(it[1]).split('|'), main = ks[0], nm = function (k) { return low[k] || K[k].toLowerCase(); };
+      var lead = p === main ? (c.yes || 'Yes: ') + nm(main) + '.' : ks.indexOf(p) > 0 ? (c.fair || 'A fair reading. It is also ') + nm(main) + '.' : (c.no || 'Look again: this one is ') + nm(main) + '.';
+      return '<p class="verdict" tabindex="-1"><b>' + E(lead) + '</b> ' + (c.said ? '<span class="said19">' + E(c.said) + '</span> ' : '') + E(it[2]) + '</p>';
+    }
     function draw(focusN) {
       var c = sets[S.c], low = c.labelsLower || {}; K = {}; ORD = (c.cats || DEF).map(function (x) { K[x[0]] = x[1]; return x[0]; });
       var h = picker(opt.pick || 'Scenes', sets.map(function (x) { return x.title; }), S.c, 'pick', !!opt.col) + card(tag(c.label || 'What happened') + told(c.text), false, ' data-case') + '<p class="q36">' + E(c.ask || 'For each sentence a resident might write, decide what kind of sentence it is.') + '</p>';
       c.items.forEach(function (it, i) {
         var p = S.p[i];
         h += '<div class="card36' + (p ? ' b36' : '') + '" data-it="' + i + '"><p class="said">' + E(it[0]) + '</p><div class="list37" role="group" aria-label="' + E(c.cats ? 'Your answer' : 'What kind of sentence is this?') + '">' + ORD.map(function (k) { return btn(K[k], 'say', i + ':' + k, 'small', p === k); }).join('') + '</div>' +
-          (p ? '<p class="verdict" tabindex="-1"><b>' + E(p === it[1] ? (c.yes || 'Yes: ') : (c.no || 'Look again: this one is ')) + E(low[it[1]] || K[it[1]].toLowerCase()) + '.</b> ' + E(it[2]) + '</p>' : '') + '</div>';
+          (p ? verdict(c, it, p, low) : '') + '</div>';
       });
       var done = Object.keys(S.p).length >= c.items.length;
-      if (done) h += '<p class="given36" data-take><b>To keep:</b> ' + E(c.keep || 'write what you saw first. Put the technical term after it, if it is needed at all, so that a reader can check you.') + '</p>' + (S.c < sets.length - 1 ? '<div class="row">' + btn('The next one', 'pick', S.c + 1) + '</div>' : '') + tail(id, true);
+      if (done) h += '<p class="given36" data-take><b>To keep:</b> ' + E(c.keep || 'write what you saw first. Put the technical term after it, if it is needed at all, so that a reader can check you.') + '</p>' + (c.then ? '<p class="then19"><b>With a colleague:</b> ' + E(c.then) + '</p>' : '') + (S.c < sets.length - 1 ? '<div class="row">' + btn('The next one', 'pick', S.c + 1) + '</div>' : '') + tail(id, true);
       box.innerHTML = h;
       if (focusN != null) focusTo(box, '[data-it="' + focusN + '"] .verdict'); else if (focusN === undefined && S.moved) focusTo(box, '[data-case]');
     }
@@ -813,6 +821,7 @@
     if (mini && D.heldC('pathsBox')) { box.innerHTML = ''; return; }
     P = P.map(function (p) { return { k: p.k, t: p.t, who: p.who, how: p.how, items: p.items.filter(function (i) { return !i[3] || !D.heldC(i[3]); }) }; }).filter(function (p) { return p.items.length; });
     function get() { var v = D.store.get('path', {}) || {}; return { k: v.k || '', done: v.done || {} }; }
+    var LATER = [];   /* 0.19: parts put aside with "Not now". Kept for this visit only, and never counted as done */
     function cur(v) { return P.filter(function (p) { return p.k === v.k; })[0]; }
     function draw(f) {
       var v = get(), p = cur(v), h = '';
@@ -824,8 +833,8 @@
         return '<p class="' + (mini ? 'small phw' : 'q36') + '">' + E(w[1]) + '</p><div class="list37" role="group" aria-label="' + E(w[1]) + '">' + P.map(function (x, i) { return x.who === w[0] ? btn(x.t, 'path', i, 'small', x === p) : ''; }).join('') + '</div>';
       }).join('');
       if (p) {
-        var left = p.items.filter(function (i) { return !v.done[i[4]]; }), n = p.items.length - left.length, nx = left[0];
-        if (nx) h += '<div class="todayc" data-case><p class="tag36">' + E(p.t) + ': part ' + (n + 1) + ' of ' + p.items.length + '</p><p class="tdt"><a href="' + nx[0] + '">' + E(nx[1]) + '</a></p><p>' + E(nx[2]) + '</p><div class="row"><a class="btnl" href="' + nx[0] + '">Open it</a>' + btn('Done. Show the next one', 'done', nx[4]) + '</div></div>';
+        var left = p.items.filter(function (i) { return !v.done[i[4]]; }), n = p.items.length - left.length, nx = left.filter(function (i) { return LATER.indexOf(i[4]) < 0; })[0] || left[0];
+        if (nx) h += '<div class="todayc" data-case><p class="tag36">' + E(p.t) + ': part ' + (n + 1) + ' of ' + p.items.length + '</p><p class="tdt"><a href="' + nx[0] + '">' + E(nx[1]) + '</a></p><p>' + E(nx[2]) + '</p><div class="row"><a class="btnl" href="' + nx[0] + '">Open it</a>' + btn('I have done this one', 'done', nx[4]) + (left.length > 1 ? btn('Not now. Show another', 'later', nx[4]) : '') + '</div></div>';
         else h += '<div class="todayc" data-case><p class="tdt">You have been through all ' + p.items.length + ' parts.</p><p>That means that you have opened them. It says nothing about how well. Take the one that was hardest to a teacher.</p></div>';
         if (mini) h += '<p class="small"><a href="train.html#paths">See the whole path, or choose another</a></p>';
         else h += '<p class="small muted">' + E(p.how) + ' Go at your own pace: nothing here counts days.</p><ol class="plist">' + p.items.map(function (i) { var d = !!v.done[i[4]]; return '<li' + (d ? ' class="dn"' : '') + '><label><input type="checkbox" data-pd="' + i[4] + '"' + (d ? ' checked' : '') + '><span class="vh">Done: ' + E(i[1]) + '</span></label><span><a href="' + i[0] + '">' + E(i[1]) + '</a><span class="pw">' + E(i[2]) + '</span></span></li>'; }).join('') + '</ol><div class="row noprint">' + btn('Clear the ticks', 'clear') + '</div>';
@@ -836,6 +845,7 @@
       var v = get();
       if (a === 'path') { v.k = P[+n].k; D.store.set('path', v); draw(1); }
       else if (a === 'done') { v.done[n] = 1; D.store.set('path', v); draw(1); }
+      else if (a === 'later') { var at = LATER.indexOf(n); if (at >= 0) LATER.splice(at, 1); LATER.push(n); var pp = cur(v), open = pp ? pp.items.filter(function (i) { return !v.done[i[4]]; }) : []; if (open.every(function (i) { return LATER.indexOf(i[4]) >= 0; })) LATER = [n]; draw(1); }
       else if (a === 'clear') { var p = cur(v); p.items.forEach(function (i) { delete v.done[i[4]]; }); D.store.set('path', v); draw(1); }
     });
     box.addEventListener('change', function (e) { var k = e.target.getAttribute && e.target.getAttribute('data-pd'); if (!k) return; var v = get(); if (e.target.checked) v.done[k] = 1; else delete v.done[k]; D.store.set('path', v); draw(); var a = box.querySelector('[data-pd="' + k + '"]'); if (a) a.focus(); });

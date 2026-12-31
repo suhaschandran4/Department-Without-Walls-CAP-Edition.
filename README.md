@@ -1,6 +1,6 @@
 # Department Without Walls: Child and Adolescent Psychiatry Edition
 
-Version 0.18. Nothing in it has been checked by a teacher yet.
+Version 0.19. Nothing in it has been checked by a teacher yet.
 
 A static website. It has no accounts and no database, nothing in it counts or follows readers, and nothing a reader types, ticks or searches for leaves their device. No AI runs inside it. The company that serves the pages keeps its own record of the internet addresses that ask for them, as every website host does.
 

@@ -1368,25 +1368,6 @@ p.now39 { margin: 2px 0 10px; }
 .x41 details.d40[data-i] { scroll-margin-top: 112px; }
 .x41 details.d40 button.link { padding-left: 0; }
 /* ---- CSS42 end ---- */
-/* ---- CSS44 begin: PG 0.44, Faculty 0.36, 31 December 2026. Colour faults found by measuring what the browser draws (qa/focus44.py,
-   qa/repro44.py); build/p44.py gives the figures before. Values were solved in OKLCH to reach 3 to 1 on every surface of each look. ---- */
-/* keyboard focus: solid. It was 40 to 53 per cent see-through, and under 3 to 1 on every light surface */
-:root{--focus:light-dark(#b4463e,#ff9488);--edge:light-dark(#878CAD,#626786)}
-:root[data-look=new]{--focus:light-dark(#3B726B,#8fd3cb);--edge:light-dark(#7C8899,#626786)}
-/* on the dark band at the top of a page the ring is white */
-.hero,.pagehead{--focus:#fff;--edge:light-dark(#878CAD,#6D7292)}
-abbr.ab:focus-visible{outline-color:var(--focus)}
-/* the edge of a field: it had the colour of a separator */
-input,select,textarea{border-color:var(--edge)}
-/* a toggle in a plain row looked the same pressed and not pressed */
-:where(.row)>button.small[aria-pressed=true]{background:var(--plan2);border-color:var(--plan2);color:var(--bg)}
-/* a reader who has asked the device for more contrast: small print takes the colour of the reading text, rules the colour of a field's edge */
-@media (prefers-contrast:more){:root,:root[data-look=new]{--muted:var(--ink);--line:var(--edge)}}
-/* forced colours (a contrast theme on Windows) take away the fill that marks a pressed button or the open tab: each gets a line */
-@media (forced-colors:active){button[aria-pressed=true],.tabs a[aria-current=true]{outline:2px solid Highlight;outline-offset:-3px}}
-/* on paper: the rules of a table had the pale colour of a separator, which a black-and-white printer barely shows */
-@media print{th,td,.x36 table.t36 th,.x36 table.t36 td{border-color:#767676}th{color:#000}}
-/* ---- CSS44 end ---- */
 
 /* ---- Child and Adolescent Psychiatry Edition: the few rules of its own ---- */
 .xc h3.ct { margin: 0 0 6px; font-size: 19px; line-height: 1.25; }
@@ -1842,3 +1823,13 @@ li[data-at]:focus{outline-color:var(--k-focus,var(--accent))}
 .hero,.pagehead{--focus:#fff}
 /* a light card that sits inside the band (the routes on the first screen) keeps the ring meant for a light surface */
 .hero .x36,.pagehead .x36{--focus:var(--k-focus,var(--accent))}
+
+/* 0.19: nothing that is fixed to the screen may lie on the way to "A child in danger now". An audit of 0.17 found the question about the device on top of it.
+   On a phone the question sits above the bar that holds the button. On a wide screen it leaves the corner free, and the button is drawn over it. A dialog (z 80) still covers both. */
+.nowfab{z-index:75}
+@media screen and (max-width:760px){.devbar{bottom:calc(57px + env(safe-area-inset-bottom,0px))}body.hasdev{padding-bottom:196px}}
+@media screen and (min-width:761px){.devbar{padding-right:max(5vw,318px)}}
+/* the note of what is known so far, on Day 10 of the ten days */
+.brief19{margin:10px 0 4px}.brief19 p{margin:6px 0}
+/* The child's edit: what was said in this version is shown as what was said */
+.said19{font-weight:600}.then19{margin-top:10px}

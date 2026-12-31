@@ -139,7 +139,7 @@
      The page does not judge anyone and does not send anything: it says whom to call. Set from an outside review of 0.5, in which "suicide" and "abuse" found nothing. ---------- */
   var CONTACTS = CFG.contacts || [];
   var DANGER = {
-    now: ['suicid*', 'self harm*', 'selfharm*', 'harming himself', 'harming herself', 'hurt himself', 'hurt herself', 'hurting himself', 'hurting herself', 'cutting', 'cut himself', 'cut herself', 'cuts himself', 'cuts herself', 'overdos*', 'poison*', 'pesticide*', 'hanging', 'kill*', 'die', 'dying', 'dead', 'wants to end', 'end his life', 'end her life', 'end my life', 'unsafe', 'not safe', 'danger*', 'emergency', 'emergencies', 'urgent*', 'not breathing', 'choking', 'took tablet*', 'ate tablet*', 'had tablet*', 'took pill*', 'ate pill*', 'took medicine*', 'ate medicine*', 'drank medicine*', 'too many tablets', 'too many pills', 'swallow*', 'consumed', 'od', 'hanged', 'hang himself', 'hang herself', 'jumped'],
+    now: ['suicid*', 'self harm*', 'selfharm*', 'harming himself', 'harming herself', 'hurt himself', 'hurt herself', 'hurting himself', 'hurting herself', 'cut himself', 'cut herself', 'cuts himself', 'cuts herself', 'overdos*', 'poison*', 'pesticide*', 'hanging', 'kill*', 'die', 'dying', 'dead', 'wants to end', 'end his life', 'end her life', 'end my life', 'unsafe', 'not safe', 'danger*', 'emergency', 'emergencies', 'urgent*', 'not breathing', 'choking', 'took tablet*', 'ate tablet*', 'had tablet*', 'took pill*', 'ate pill*', 'took medicine*', 'ate medicine*', 'drank medicine*', 'too many tablets', 'too many pills', 'swallow*', 'consumed', 'od', 'hanged', 'hang himself', 'hang herself', 'jumped'],
     protect: ['abus*', 'pocso', 'molest*', 'rape*', 'touched', 'touches', 'touching', 'beat', 'beats', 'beaten', 'beating', 'hit at home', 'hits him', 'hits her', 'hit him', 'hit her', 'hit by', 'slapped', 'neglect*', 'disclos*', 'child marriage', 'married off', 'traffick*', 'exploit*', 'bruis*', 'burns', 'injur*', 'child protection', 'safeguard*', 'violence at home', 'domestic violence', 'afraid of his', 'afraid of her', 'afraid of the', 'assault*', 'feel safe', 'feels safe', 'harass*'],
     change: ['agitat*', 'aggressi*', 'violent', 'violence', 'confus*', 'unconscious', 'fainted', 'fainting', 'fit', 'fits', 'seizure*', 'convuls*', 'epilep*', 'regress*', 'sudden*', 'not eating', 'wont eat', 'stopped eating', 'not drinking', 'drows*', 'deliri*', 'cataton*', 'stiff', 'lost words', 'lost skills', 'lost speech', 'losing words', 'losing skills', 'stopped speaking', 'stopped talking', 'stopped walking', 'cannot walk', 'wont wake', 'fever', 'cannot wake', 'cant wake', 'can not wake', 'not waking', 'unable to wake', 'unresponsive', 'not responding', 'collaps*']
   };
@@ -147,6 +147,30 @@
   var EVENT = ['took tablet*', 'ate tablet*', 'had tablet*', 'took pill*', 'ate pill*', 'took medicine*', 'ate medicine*', 'drank medicine*', 'too many tablets', 'too many pills', 'swallow*', 'consumed', 'od', 'hanged', 'hang himself', 'hang herself', 'jumped', 'not breathing', 'choking', 'unconscious', 'cannot wake', 'cant wake', 'can not wake', 'not waking', 'unable to wake', 'wont wake', 'unresponsive', 'not responding', 'collaps*', 'rape*', 'molest*', 'assault*'];
   var AFTER = { now: ['refer.html#flags', 'about.html#later'], protect: ['beyond.html#law', 'refer.html#flags'], change: ['refer.html#flags'] };   /* what is offered under the panel when nothing else should be */
   function norm(t) { return String(t || '').toLowerCase().replace(/['\u2018\u2019`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  /* 0.19: an outside audit of 0.17 typed "took 10 tablets", "will not wake up", "teacher hit me" and "cut her wrist", and got a study page each time. The lists above hold fixed words,
+     and people put other words in between. These patterns allow up to four words between the verb and the thing. They are matched on the same cleaned text (small letters, no apostrophes).
+     The last group is a few words of Hindi and Urdu in English letters, as a resident might type them. No teacher has checked any of these lists. A list can never be complete: the button for a child in danger does not depend on it. */
+  var THING = '(tablets?|pills?|capsules?|medicines?|medications?|syrup|sleeping pills?|poison\\w*|pesticides?|insecticides?|phenyl|phenol|acid|bleach|kerosene|rat kill\\w*|toilet cleaner|floor cleaner|harpic|lizol|dettol|sanitiser|sanitizer|naphthalene|moth ?balls?)';
+  var RX = {
+    now: [new RegExp('\\b(took|taken|ate|eaten|consumed|swallow\\w*|drank|drunk|ingested|overdosed on)\\b(?: \\w+){0,4} ' + THING + '\\b'),
+          /\b(cut|cuts|cutting|slit|slits|slitting|slashed|slashes|slashing) (?:\w+ ){0,2}(wrists?|arms?|forearms?|hands?|veins?|thighs?|legs?|skin)\b/, /\b(cuts?|cut marks?|scars?) on (his|her|their|the|my|both) /,
+          /\bcutting\b(?! (paper|papers|with|shapes?|out|nails?|hair|teeth|tooth|food|vegetables?|fruits?|cloth|class|classes|school|lines?|skills?|activity|activities|practice|scissors?|and pasting|cake|corners?|down|back|costs?|edge))/,
+          /\b(goli\w*|dawa\w*|dava\w*|tablets?) (kha|khaa|pi|pee) (li|liya|liye|lee|gaya|gayi|gaye)\b/, /\b(zeher|zehar|zahar|jahar|zahr)\b/, /\b(phansi|phaansi|fansi|faansi)\b/, /\b(nas|naas|haath|hath|kalai) kaat\w*/, /\b(khudkushi|khudkhushi|aatmahatya|atmahatya|atma hatya)\b/, /\b(marna|mar jana) chaht\w+/],
+    protect: [/\b(hit|hits|hitting|beat|beats|beating|slap|slaps|slapped|slapping|kick|kicks|kicked|kicking|punch|punches|punched|caned|canes|caning|thrash\w*|maarta|maarti|marta|marti|maara|mara) (me|us|him|her|them|the child|the boy|the girl|a child|the students?|students?|the children|children|hai|tha|thi)\b/],
+    change: [/\b(will not|wont|would not|wouldnt|does not|doesnt|did not|didnt|is not|isnt|not|cannot|cant|can not|could not|couldnt|unable to|hard to|difficult to|impossible to) (be )?(wake|wakes|waking|woken|waken|rouse|roused)\b/, /\b(behosh|behoshi)\b/, /\buth nahi? (raha|rahi|rahe|pa raha|pa rahi)\b/]
+  };
+  /* a medicine taken as it should be is not an emergency: "takes tablets daily", "forgot to take tablets", "refuses tablets" */
+  var NOTTOOK = /\b(not|never|didnt|did not|doesnt|does not|forgot|forgets|forgetting|stopped|refus\w+|wont|will not)(?: to| the| her| his| their)? (take|takes|took|taken|taking|eat|eats|ate|eating|swallow\w*)\b|\b(regular\w*|daily|every day|as prescribed|as advised|on time|properly)\b|\bfor (\d+|a|one|two|three|four|six|many|several) (days?|weeks?|months?|years?)\b/;
+  var RXEVENT = ['now', 'change'];   /* a pattern in these two groups names something that has just happened: no exercise is offered beside it */
+  function rxIn(q) {
+    var n = norm(q), hit = '';
+    ((window.DWWC_SAYS || {}).calm || []).forEach(function (p) { n = (' ' + n + ' ').split(' ' + p + ' ').join(' ').trim(); });
+    ['now', 'protect', 'change'].forEach(function (k) {
+      if (hit) return;
+      RX[k].forEach(function (r, i) { if (hit) return; if (r.test(n) && !(k === 'now' && i === 0 && NOTTOOK.test(n))) hit = k; });
+    });
+    return hit;
+  }
   function dangerIn(q) {
     var n = ' ' + norm(q) + ' ', hit = '';
     ((window.DWWC_SAYS || {}).calm || []).forEach(function (p) { n = n.split(' ' + p + ' ').join(' '); });   /* 0.12: "substance abuse" is not a report of abuse. The list is short and is in the search data; the button for a child in danger stays where it is */
@@ -154,9 +178,9 @@
       if (hit) return;
       DANGER[k].forEach(function (w) { if (hit) return; var star = w.slice(-1) === '*', x = star ? w.slice(0, -1) : w; if (n.indexOf(' ' + x + (star ? '' : ' ')) >= 0) hit = k; });
     });
-    return hit;
+    return hit || rxIn(q);
   }
-  function eventIn(q) { var n = ' ' + norm(q) + ' '; return EVENT.some(function (w) { var star = w.slice(-1) === '*', x = star ? w.slice(0, -1) : w; return n.indexOf(' ' + x + (star ? '' : ' ')) >= 0; }); }
+  function eventIn(q) { var n = ' ' + norm(q) + ' ', rk = rxIn(q); return RXEVENT.indexOf(rk) >= 0 || EVENT.some(function (w) { var star = w.slice(-1) === '*', x = star ? w.slice(0, -1) : w; return n.indexOf(' ' + x + (star ? '' : ' ')) >= 0; }); }
   D.dangerIn = dangerIn; D.eventIn = eventIn;
   function mine() { var v = D.store.get('nums', {}) || {}, out = []; CONTACTS.forEach(function (c) { if (c && c.tel) out.push([c.who || '', c.tel]); }); (v.r || []).forEach(function (r) { if (r && r[1]) out.push(r); }); return out; }
   var SHORT = { '112': 1, '1098': 1, '14416': 1, '100': 1, '108': 1, '102': 1 };
@@ -195,8 +219,13 @@
   }
   function best(words, w, eq, pre, mid) { var s = 0; for (var i = 0; i < words.length; i++) { var v = words[i]; if (v === w) return eq; if (v.indexOf(w) === 0) s = Math.max(s, pre); else if (w.length > 3 && v.length > 3 && w.indexOf(v) === 0 && v.length * 2 > w.length) s = Math.max(s, mid);   /* 0.12: the entry's word must be more than half of the word that was typed: "seizures" finds "seizure" and "adulthood" finds "adult", but "overdose" does not find "over" */ else if (w.length > 4 && v.indexOf(w) > 0) s = Math.max(s, mid); } return s; }
   function heldIt(it) { return !!it[4] && it[4].split('+').some(function (id) { return D.heldC(id); }); }   /* 0.10: a sheet inside a part is held when either is */
+  /* 0.19: "will not wake up" was offered "Three steps up", and "took many tablets" was offered "How many of how many?". A part that shares only an everyday word, or only a number, is no longer offered as the nearest.
+     The fourth item of each row counts the words that are not of that kind. A part that has every word typed is still shown, whatever the words are. */
+  var WEAK = {};
+  'up down out over off all many much more most some any extra new old one two three four five six seven eight nine ten first second third last next time times minute minutes hour hours day days week weeks month months year years take takes took taken taking give gives gave given get gets got make makes made go goes went gone come comes came will would wont can cant cannot could should have has had want wants wanted need needs tell tells told say says said ask asks asked other others something nothing anything everything today now then after before again still also very too about from into without that this these those there here why which where him them they their your you our we us was were be been being if or but so as by no yes just only really always never often sometimes thing things way ways lot bit little big small good bad'.split(' ').forEach(function (w) { WEAK[w] = 1; });
+  function weak(w) { return !!WEAK[w] || /^\d+$/.test(w); }
   function look(ws) {
-    return index().map(function (o) { var s = 0, got = 0; ws.forEach(function (w) { var k = Math.max(best(o.t, w, 10, 7, 4), best(o.x, w, 6, 4, 2)); if (k) { got++; s += k + best(o.p, w, 2, 1, 0); } }); if (ws.length > 1 && norm(o.it[0]).indexOf(ws.join(' ')) >= 0) s += 6; return [s, got, o.it]; }).filter(function (r) { return r[1] > 0 && !heldIt(r[2]); }).sort(function (a, b) { return b[1] - a[1] || b[0] - a[0]; });
+    return index().map(function (o) { var s = 0, got = 0, strong = 0; ws.forEach(function (w) { var k = Math.max(best(o.t, w, 10, 7, 4), best(o.x, w, 6, 4, 2)); if (k) { got++; if (!weak(w)) strong++; s += k + best(o.p, w, 2, 1, 0); } }); if (ws.length > 1 && norm(o.it[0]).indexOf(ws.join(' ')) >= 0) s += 6; return [s, got, o.it, strong]; }).filter(function (r) { return r[1] > 0 && !heldIt(r[2]); }).sort(function (a, b) { return b[1] - a[1] || b[0] - a[0]; });
   }
   function near(a, b) {   /* one slip of the finger apart: a letter changed, missing, added, or two that changed places */
     var d = a.length - b.length, i = 0, j; if (d > 1 || d < -1) return false;
@@ -260,7 +289,7 @@
       var kid = !k && ((SAYS.child || {})[ws.join(' ')] || (SAYS.child || {})[typed]);   /* 0.17: the name of an invented child opens that child, and not only the part the child is in */
       if (kid) { var ko = index().filter(function (x) { return x.it[1] === kid[2]; })[0]; if (ko && !heldIt(ko.it)) full = [[100, ws.length, [kid[0], kid[1], ko.it[2], '', ko.it[4], 'In: ' + ko.it[0]]]].concat(full.filter(function (r) { return r[2][1] !== kid[2]; })); }
       if (!exact && !k) { var m = mend(ws); if (m) { var L2 = look(m), f2 = L2.filter(function (r) { return r[1] === m.length; }); if (f2.length || (!full.length && !L.length)) {   /* 0.11: a word that is in no entry, and is one slip from a word that is, is mended even when a shorter word inside it found something */ fixed = m.join(' '); L = L2; full = f2; var ld = m.length === 1 && SAYS.first[m[0]]; if (ld) { L = L.slice().sort(function (a, b) { var i = ld.indexOf(a[2][1]), j = ld.indexOf(b[2][1]); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); }); full = L.filter(function (r) { return r[1] === m.length; }); } } } }   /* 0.11: a mended word leads where the right spelling leads */
-      part = full.length || nh || (k && k !== 'change') ? [] : L;   /* 0.17: beside the panel for self-harm or for protection, nothing is offered that only shares a word. Beside a sudden change in a child (a fit, a fever, lost words) the nearest parts are still offered, because those are also things to learn about. No spelling is guessed beside any of the three */   /* 0.9: beside a note that the thing is not here, parts that only share a word are not offered: "monitoring" is not "history" */
+      part = full.length || nh || (k && k !== 'change') ? [] : L.filter(function (r) { return r[3] > 0; });   /* 0.19: see WEAK above */   /* 0.17: beside the panel for self-harm or for protection, nothing is offered that only shares a word. Beside a sudden change in a child (a fit, a fever, lost words) the nearest parts are still offered, because those are also things to learn about. No spelling is guessed beside any of the three */   /* 0.9: beside a note that the thing is not here, parts that only share a word are not offered: "monitoring" is not "history" */
       if (fixed) h += '<li class="fixd">Showing <b>' + E(fixed) + '</b>. <button type="button" class="small" data-exact>Search for "' + E(q.value.trim()) + '" instead</button></li>';
       if (full.length) { cnt.textContent = full.length > 12 ? 'The 12 nearest of ' + full.length : full.length + (full.length === 1 ? ' result' : ' results'); h += full.slice(0, 12).map(function (r) { return row(r[2]); }).join(''); }
       else if (part.length) { cnt.textContent = nh ? 'Nothing has all of those words. Near them, for learning:' : 'Nothing has all of those words. The nearest:'; h += part.slice(0, 6).map(function (r) { return row(r[2]); }).join(''); }

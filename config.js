@@ -1,7 +1,7 @@
 /* Department Without Walls: Child and Adolescent Psychiatry Edition. The one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.18',
+  version: '0.19',
   updated: '2026-12-31',
 
   /* The look the edition opens in: 'terra', 'navy', 'plum', or '' for the look of the PG and Faculty Editions. A reader's own choice, made on the About page, is kept on their device and wins. */
@@ -247,7 +247,7 @@ window.DWW_CONFIG = {
         "where": "The lost referral",
         "src": "Singh G, Manjunatha N, Rao S, Shashidhara HN, Moirangthem S, Madegowda RK, et al. Use of Mobile Phone Technology to Improve follow-up at a Community Mental Health Clinic: A Randomized Control Trial. Indian J Psychol Med. 2017;39(3):276-280. doi:10.4103/0253-7176.207325",
         "d": "27 December 2026",
-        "how": "Read in full as text, without its tables. Patients of all diagnoses, who could manage a message in English."
+        "how": "Read in full as text, without its tables and its flow diagram. Patients of all diagnoses, who could manage a message in English. The abstract gives 66 of 88. The text gives 99 who missed, 15 who could not be reached and 84 who were (34 and 50), so 84 is used here."
     },
     {
         "t": "What 73 mental health apps claimed: 64% that they work, one that cited a published paper",
@@ -271,11 +271,11 @@ window.DWW_CONFIG = {
         "how": "Only the abstract was read."
     },
     {
-        "t": "What a machine makes up and leaves out: 1.47% and 3.45% in 12,999 sentences",
+        "t": "What a machine makes up and leaves out: 191 of the 12,999 sentences in its notes (1.47%) said something the consultation did not, and 1,712 of the 49,590 sentences of the consultations (3.45%) were left out. The two percentages are of different things",
         "where": "What the machine left out",
         "src": "Asgari E, Monta\u00f1a-Brown N, Dubois M, Khalil S, Balloch J, Yeung JA, et al. A framework to assess clinical safety and hallucination rates of LLMs for medical text summarisation. NPJ Digit Med. 2025;8(1):274. doi:10.1038/s41746-025-01670-7",
         "d": "27 December 2026",
-        "how": "Only the abstract was read. It is by a company that makes such a tool, and is about notes of consultations, not formulations."
+        "how": "Read in full as text on 31 December 2026, without its figures. Until then only the abstract had been read, and this site gave both percentages as if they were of the same 12,999 sentences. It is by a company that makes such a tool, and is about notes of primary care consultations, not formulations."
     },
     {
         "t": "Children who look after an ill parent: they ask for information and support, and some speak of gains as well",
@@ -353,6 +353,13 @@ window.DWW_CONFIG = {
         "src": "Michelson D, Malik K, Parikh R, Weiss HA, Doyle AM, Bhat B, et al. Effectiveness of a brief lay counsellor-delivered, problem-solving intervention for adolescent mental health problems in urban, low-income schools in India: a randomised controlled trial. Lancet Child Adolesc Health. 2020;4(8):571-582. doi:10.1016/S2352-4642(20)30173-5",
         "d": "28 December 2026",
         "how": "The abstract was read in PubMed. The paper and its correction of September 2020 were not read. A correction to it has been published."
+    },
+    {
+        "t": "Twelve months after joining the Delhi school trial, 176 of the 250 adolescents were seen again. The problems they had named themselves were 0.75 points lower with the counsellor (95% confidence interval: 1.47 lower to 0.03 lower), and the questionnaire total 1.73 lower (3.47 lower to 0.02 higher). The follow-up was added after the trial had been planned",
+        "where": "Academic training: A study that changes the question",
+        "src": "Malik K, Michelson D, Doyle AM, Weiss HA, Greco G, Sahu R, et al. Effectiveness and costs associated with a lay counselor-delivered, brief problem-solving mental health intervention for adolescents in urban, low-income schools in India: 12-month outcomes of a randomized controlled trial. PLoS Med. 2021;18(9):e1003778. doi:10.1371/journal.pmed.1003778",
+        "d": "31 December 2026",
+        "how": "Read in full as text on 31 December 2026, without its tables and figures. Whether a later notice has been printed was not looked for."
     },
     {
         "t": "What the practical examination in MD Psychiatry contains: a long case, a neurology short case, a psychiatry short case and a viva",
