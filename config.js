@@ -1,8 +1,8 @@
 /* Department Without Walls: Child and Adolescent Psychiatry Edition. The one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.19',
-  updated: '2026-12-31',
+  version: '0.20',
+  updated: '2027-01-01',
 
   /* The look the edition opens in: 'terra', 'navy', 'plum', or '' for the look of the PG and Faculty Editions. A reader's own choice, made on the About page, is kept on their device and wins. */
   skin: 'terra',
@@ -100,7 +100,7 @@ window.DWW_CONFIG = {
         "where": "Reference: Twelve common presentations; Viva questions; Cases that branch: Tulsi",
         "src": "Agarwal V, Sitholey P, Srivastava C. Clinical Practice Guidelines for the management of Dissociative disorders in children and adolescents. Indian J Psychiatry. 2019;61(Suppl 2):247-253. doi:10.4103/psychiatry.IndianJPsychiatry_493_18",
         "d": "27 December 2026",
-        "how": "The sections on assessment and on explaining it to the family were read. The figures are ones the guideline quotes from earlier studies."
+        "how": "The sections on assessment and on explaining it to the family were read. The figures are ones the guideline quotes from earlier studies. An outside audit of 1 January 2027 says that the 4% comes from studies that were mostly of adults. Not checked here; the card now says so."
     },
     {
         "t": "Body symptoms: a positive reason, with the paediatrician kept involved",
@@ -173,11 +173,11 @@ window.DWW_CONFIG = {
         "how": "Only the abstract was read."
     },
     {
-        "t": "ISAA: 90 children, sensitivity 93.3% and specificity 97.4% at a score of 70",
+        "t": "ISAA: 90 children; the abstract gives sensitivity 93.3% and specificity 97.4% at a score of 70",
         "where": "Reference: A guide to tests",
         "src": "Mukherjee SB, Malhotra MK, Aneja S, Chakraborty S, Deshpande S. Diagnostic accuracy of Indian Scale for Assessment of Autism (ISAA) in chidren aged 2-9 years. Indian Pediatr. 2015;52(3):212-6. doi:10.1007/s13312-015-0608-z",
         "d": "27 December 2026",
-        "how": "Only the abstract was read."
+        "how": "Only the abstract was read. An outside audit of 1 January 2027 reports that the paper's table gives 92.3% and its text about 92% for sensitivity, and asks whether the two classes were the right way round. Not checked here; the page now says that neither figure is settled."
     },
     {
         "t": "INDT-ADHD: specificity 97.2% against children with no difficulty, 42.9% against children with another developmental difficulty",
@@ -411,11 +411,11 @@ window.DWW_CONFIG = {
         "how": "The headings, and sections 15 and 23, were read through a web tool. The first lines of section 87 were read in a web search. Not checked by a lawyer."
     },
     {
-        "t": "Disability certificates: which sections of the Act, and that the assessment guidelines were notified again on 14 March 2024",
+        "t": "Disability certificates: which sections of the Act, and that revised assessment guidelines were notified on 18 November 2026 (S.O. 6289(E)), in place of those of 14 March 2024",
         "where": "Law and safeguarding",
-        "src": "Rights of Persons with Disabilities Act, 2016, sections 56 to 59. India Code. The list of notifications of the Department of Empowerment of Persons with Disabilities.",
-        "d": "27 December 2026",
-        "how": "Only the headings and the list were read. Not checked by a lawyer."
+        "src": "Rights of Persons with Disabilities Act, 2016, sections 56 to 59. India Code. The list of documents of the Department of Empowerment of Persons with Disabilities, which names \"Revised Notified Guidelines dated 18th November 2026\".",
+        "d": "1 January 2027",
+        "how": "Only the headings of the Act and the Department's list were read. The 2026 notification was found through a web search, in that list and in news reports of 20 November 2026; it was not opened. Version 0.19 still gave the 2024 date: an outside audit pointed it out. Not checked by a lawyer."
     },
     {
         "t": "Physical punishment and mental harassment at school",

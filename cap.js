@@ -1054,6 +1054,14 @@
     function reset(c, sp) { S = { c: c, on: false, p: [], back: {}, w: false, tw: false, sp: sp || {} }; forget(id, c + '.'); }
     function order(n) { return n.ord && n.ord.length === n.opts.length ? n.ord : n.opts.map(function (x, j) { return j; }); }
     function g(o) { return '<span class="gr g-' + o.g + '">' + E(O.names[o.g]) + '</span>'; }
+    /* 0.20: the record at the end was written for the visit in which every strong choice was made, and was shown after every path. An outside audit ended Mehul's call
+       without sending anything and was shown a note saying that advice had been sent. The record now says which visit it belongs to, and after any other path it lists
+       what was not done on the path taken, so that nobody practises writing down something that did not happen. */
+    function note20(c) {
+      var miss = []; c.n.forEach(function (n, i) { var o = n.opts[S.p[i]]; if (o && o.g !== 's') n.opts.forEach(function (x) { if (x.g === 's') miss.push(x.t); }); });
+      if (!miss.length) return tag(O.note) + ul(c.note) + '<p class="small muted">These lines fit the path you took. In a real record, write only what was done and found, and the time of anything that was urgent.</p>';
+      return tag('A record of a different visit: the one in which every strong choice was made') + ul(c.note) + '<p data-notdone><b>Your visit was not that one.</b> On the path you took these were not done, so your own record cannot say them:</p>' + ul(miss) + '<p class="small muted">Write what you did, what you sent and to whom, and what you did not ask. "Not asked" is an honest entry. "Nil" for something that nobody asked is not.</p>';
+    }
     function draw(f) {
       var c = C[S.c], h = picker('Cases', C.map(function (x) { return x.t; }), S.c, 'pick', true), k = S.p.length, done = false;
       h += card(tag(c.tag) + '<h3 class="ct">' + E(c.t) + '</h3><p class="small muted">' + E(O.open) + '</p>' + c.open.map(function (r) { return '<p class="part36"><span>' + E(r[0]) + '</span>' + E(r[1]) + '</p>'; }).join('') + (S.on ? '' : '<div class="row">' + btn('Begin', 'on', null, 'primary small') + '</div>'), false, ' data-case');
@@ -1071,7 +1079,7 @@
       if (done) {
         h += card(tag('The path you took') + '<ol class="pth">' + c.n.map(function (n, i) { var o = n.opts[S.p[i]], b = Object.keys(S.back).filter(function (x) { return x.split(':')[0] === String(i); }).length; return '<li>' + g(o) + ' ' + E(o.t) + (b ? ' <span class="small muted">After taking back ' + (b === 1 ? 'one choice' : b + ' choices') + '.</span>' : '') + '</li>'; }).join('') + '</ol><p class="small muted">Go back and take another path. The weaker ones are worth seeing: most real mistakes look like them.</p><div class="row">' + btn('Take another path', 'again') + '</div>', false, ' data-end');
         h += card(tag(O.turned) + c.turned.map(function (r) { return '<p class="part36"><span>' + E(r[0]) + '</span>' + E(r[1]) + '</p>'; }).join(''), true);
-        h += '<p class="q36">Now write it up, in three lines.</p>' + (S.w ? card(yours(id, S.c + '.w') + tag(O.note) + ul(c.note), true, ' data-w') : gate(id, S.c + '.w', 'Compare', 'note', 'Your three lines, with no name'));
+        h += '<p class="q36">Now write it up, in three lines.</p>' + (S.w ? card(yours(id, S.c + '.w') + note20(c), true, ' data-w') : gate(id, S.c + '.w', 'Compare', 'note', 'Your three lines, with no name'));
         h += '<p class="q36">' + E(O.twist) + '. ' + E(c.twist[0]) + '</p>' + (S.tw ? card(yours(id, S.c + '.t') + '<p>' + E(c.twist[1]) + '</p>', true, ' data-tw') : gate(id, S.c + '.t', 'See one answer', 'tw').replace(/cm_/g, 'cmt_').replace(/cg_/g, 'cgt_'));
         h += '<div class="row">' + (S.c < C.length - 1 ? btn('Next case', 'pick', S.c + 1, 'primary small') : '') + '</div>' + tail(id, true);
       }
@@ -1107,18 +1115,26 @@
     var box = boxOf(id); if (!box || !T) return;
     var S = { c: 0, s: 0, a: [], two: [], shown: false, th: -1 };
     function reset(c) { S = { c: c, s: 0, a: [], two: [], shown: false, th: -1 }; }
+    function c2() { return T[S.c].two; }
     function slip(t) { return '<p class="given36"><b>' + E(O.slip) + ':</b> ' + E(t) + '</p>'; }
+    /* 0.20: the answers of each question stand in an order fixed for that question (the same on every visit), and no longer in the order they were written in:
+       an outside audit found the second answer right in 20 of the 24 short questions and the third preferred in all eight last steps. */
+    function rot(n, by) { var a = [], j; for (j = 0; j < n; j++) a.push((j + by) % n); return a; }
     function draw(f) {
       var c = T[S.c], h = picker('Topics', T.map(function (x) { return x.t; }), S.c, 'pick', false) + '<ol class="steps36" aria-label="Steps">' + O.names.map(function (n, i) { return '<li' + (i === S.s ? ' aria-current="step"' : '') + '>' + (i + 1) + '</li>'; }).join('') + '</ol><h3 class="ct" data-case>' + E(c.t) + '. ' + E(O.names[S.s]) + '</h3>';
       if (S.s === 0) {
-        c.one.forEach(function (q, i) { var p = S.a[i], ok = p === q.r; h += '<div class="card36' + (p != null ? ' b36' : '') + '" data-it="' + i + '"><p class="said plain">' + E(q.told) + '</p><div class="list37" role="group" aria-label="Which is it?">' + q.a.map(function (t, k) { return btn(t, 'one', i + ':' + k, 'small', p === k); }).join('') + '</div>' + (p != null ? '<p class="verdict" tabindex="-1"><b>' + (ok ? 'Yes. ' : 'Look again: ' + E(q.a[q.r].charAt(0).toLowerCase() + q.a[q.r].slice(1)) + '. ') + '</b>' + E(q.why) + '</p>' : '') + '</div>'; });
+        c.one.forEach(function (q, i) { var p = S.a[i], ok = p === q.r; h += '<div class="card36' + (p != null ? ' b36' : '') + '" data-it="' + i + '"><p class="said plain">' + E(q.told) + '</p><div class="list37" role="group" aria-label="Which is it?">' + rot(q.a.length, (S.c + i) % q.a.length).map(function (k) { return btn(q.a[k], 'one', i + ':' + k, 'small', p === k); }).join('') + '</div>' + (p != null ? '<p class="verdict" tabindex="-1"><b>' + (ok ? 'Yes. ' : 'Look again: ' + E(q.a[q.r].charAt(0).toLowerCase() + q.a[q.r].slice(1)) + '. ') + '</b>' + E(q.why) + '</p>' : '') + '</div>'; });
         if (S.a.filter(function (x) { return x != null; }).length === c.one.length) h += slip(c.slip1) + '<div class="row">' + btn('Step two', 'step', 1, 'primary small') + '</div>';
       } else if (S.s === 1) {
-        h += card(told(c.two.told), false) + '<p class="q36">' + E(O.two) + '</p><div class="list37 col37" role="group" aria-label="What could be done">' + c.two.o.map(function (t, i) { return btn(t, 'two', i, 'small', S.two.indexOf(i) >= 0); }).join('') + '</div>';
+        h += card(told(c.two.told), false) + '<p class="q36">' + E(O.two) + '</p><div class="list37 col37" role="group" aria-label="What could be done">' + rot(c.two.o.length, (S.c * 2 + 1) % c.two.o.length).map(function (i) { return btn(c.two.o[i], 'two', i, 'small', S.two.indexOf(i) >= 0); }).join('') + '</div>';
         if (!S.shown) h += '<div class="row"><button type="button" class="primary small" data-a="cmp"' + (S.two.length === 2 ? '' : ' disabled') + '>Compare</button></div><p class="small muted" id="stN" role="status">' + (S.two.length === 2 ? 'Two chosen.' : S.two.length ? 'One more.' : 'None chosen yet.') + '</p>';
-        else { var hit = S.two.filter(function (i) { return c.two.best.indexOf(i) >= 0; }).length; h += card('<p class="verdict" tabindex="-1"><b>' + (hit === 2 ? 'The same two that this answer puts first.' : hit === 1 ? 'One of your two is on this list.' : 'This answer begins somewhere else.') + '</b></p>' + ul(c.two.best.map(function (i) { return c.two.o[i]; })) + '<p>' + E(c.two.why) + '</p>', true, ' data-ans') + (hit < 2 ? '<p class="small muted">If you would still begin with yours, say why to a teacher. You may be right.</p>' : '') + slip(c.slip2) + '<div class="row">' + btn('Step three', 'step', 2, 'primary small') + '</div>'; }
+        else if ((c.two.must || []).some(function (i) { return S.two.indexOf(i) < 0; })) {
+          /* 0.20: an action that cannot wait was left out. The step does not go on, and nothing says "you may be right", until the learner has looked again. On the second miss the action is named. */
+          h += card('<p class="verdict" tabindex="-1"><b>Pause. Something in this case cannot wait, and it is not among your two.</b></p>' + ((S.m2 || 0) >= 2 ? '<p>It is this:</p>' + ul(c.two.must.filter(function (i) { return S.two.indexOf(i) < 0; }).map(function (i) { return c.two.o[i]; })) : '<p>Read the case again. Ask what could harm this child before anyone sees them next. Then choose again.</p>'), true, ' data-ans') + '<div class="row">' + btn('Choose again', 'again2', null, 'primary small') + '</div>';
+        }
+        else { var hit = S.two.filter(function (i) { return c.two.best.indexOf(i) >= 0; }).length; h += ((S.m2 || 0) > 0 ? '<p class="small muted">Chosen on a second look. Say to a teacher what you left out the first time, and why it could not wait.</p>' : '') + card('<p class="verdict" tabindex="-1"><b>' + (hit === 2 ? 'The same two that this answer puts first.' : hit === 1 ? 'One of your two is on this list.' : 'This answer begins somewhere else.') + '</b></p>' + ul(c.two.best.map(function (i) { return c.two.o[i]; })) + '<p>' + E(c.two.why) + '</p>', true, ' data-ans') + (hit < 2 ? '<p class="small muted">If you would still begin with yours, say why to a teacher. You may be right.</p>' : '') + slip(c.slip2) + '<div class="row">' + btn('Step three', 'step', 2, 'primary small') + '</div>'; }
       } else {
-        h += card(told(c.three.told), false) + '<p class="q36">' + E(O.three) + '</p>' + picker('What you could do', c.three.o.map(function (x) { return x[0]; }), S.th, 'th', true);
+        h += card(told(c.three.told), false) + '<p class="q36">' + E(O.three) + '</p><div class="list37 col37" role="group" aria-label="What you could do">' + rot(c.three.o.length, (S.c + 1) % c.three.o.length).map(function (i) { return btn(c.three.o[i][0], 'th', i, 'small', i === S.th); }).join('') + '</div>';
         if (S.th >= 0) h += card('<p class="who37">What follows</p>' + '<p class="said plain">' + E(c.three.o[S.th][1]) + '</p>' + (S.th === c.three.best ? '<p>' + E(c.three.why) + '</p>' : ''), true, ' data-ans') + (S.th === c.three.best ? slip(c.slip3) + '<div class="row">' + (S.c < T.length - 1 ? btn('Next topic', 'pick', S.c + 1, 'primary small') : '') + '</div>' + tail(id, true) : '<p class="small muted">Try the others too. One of them holds up better than the rest.</p>');
       }
       if (S.s > 0) h += '<div class="row">' + btn('Back to step ' + (S.s === 1 ? 'one' : 'two'), 'step', S.s - 1) + '</div>';
@@ -1129,7 +1145,8 @@
       else if (a === 'one') { var x = n.split(':'); S.a[+x[0]] = +x[1]; draw('[data-it="' + x[0] + '"] .verdict'); }
       else if (a === 'step') { S.s = +n; draw('[data-case]'); }
       else if (a === 'two') { if (S.shown) return; var i = +n, k = S.two.indexOf(i); if (k >= 0) S.two.splice(k, 1); else { if (S.two.length === 2) S.two.shift(); S.two.push(i); } draw(); var b = box.querySelector('[data-a=two][data-n="' + n + '"]'); if (b) b.focus(); }
-      else if (a === 'cmp') { S.shown = true; draw('.verdict'); }
+      else if (a === 'cmp') { S.shown = true; if ((c2().must || []).some(function (i) { return S.two.indexOf(i) < 0; })) S.m2 = (S.m2 || 0) + 1; draw('.verdict'); }
+      else if (a === 'again2') { S.shown = false; S.two = []; draw('[data-case]'); }
       else if (a === 'th') { S.th = +n; draw('[data-ans]'); }
     });
     if (!byAddress('steps', T.length, function (n) { reset(n); draw(); })) draw();
@@ -1218,13 +1235,19 @@
     box.innerHTML = '<p>' + E(C.note) + '</p><div class="f37 fam">' + C.f.map(function (f) { return '<div><label for="' + f[0] + '">' + E(f[1]) + '</label><input type="number" id="' + f[0] + '" min="0" step="1" value="' + f[2] + '"></div>'; }).join('') + '</div><div class="card36 b36" id="enOut" aria-live="polite"></div>';
     function calc() {
       function v(k) { var x = parseFloat($(k).value); return isFinite(x) && x > 0 ? x : 0; }
+      /* 0.20: a number that cannot be right is named, and no estimate is shown beside it */
+      function rawv(k) { var el = $(k), s = el ? String(el.value).trim() : ''; return s === '' ? null : parseFloat(s); }
+      var names = {}, probs = []; C.f.forEach(function (f) { names[f[0]] = f[1]; });
+      C.f.forEach(function (f) { var k = f[0], x = rawv(k); if (x === null) { if (k !== 'enN' && k !== 'enL') probs.push(names[k] + ': no number yet.'); } else if (!isFinite(x) || x < 0) probs.push(names[k] + ': a number of 0 or more.'); else if ((k === 'enG' || k === 'enF') && x > 10) probs.push(names[k] + ': this is a number out of ten, so 0 to 10. You typed ' + x + '.'); });
+      if (rawv('enL') !== null && rawv('enW') !== null && rawv('enL') > rawv('enW')) probs.push('More weeks are taken off than there are weeks.');
+      if (probs.length) { $('enOut').innerHTML = '<p data-check20><b>Check these before reading any estimate.</b></p>' + ul(probs); return; }
       var lo = Math.min(v('enA'), v('enB')), hi = Math.max(v('enA'), v('enB')), wk = Math.max(0, v('enW') - v('enL')), ag = Math.min(v('enG'), 10) / 10, fi = Math.min(v('enF'), 10) / 10, need = Math.round(v('enN')), a = Math.floor(lo * wk * ag * fi), b = Math.floor(hi * wk * ag * fi), h;
       if (!wk) h = '<p><b>No weeks are left</b> in which to take in children. Look at the dates before you look at anything else.</p>';
       else if (!hi) h = '<p><b>No children a week.</b> Count for two weeks in your clinic before you choose this question.</p>';
       else {
         h = '<p>In ' + wk + ' working weeks you might finish with <b>' + (a === b ? a : a + ' to ' + b) + ' children</b>.</p>';
         if (need) h += a >= need ? '<p>Even poor weeks would reach ' + need + '. Leave some room all the same.</p>' : b < need ? '<p><b>Even good weeks would not reach ' + need + '.</b> Ask a smaller question, add a second place, or change what you count. Do not add weeks that you do not have.</p>' : '<p><b>It depends on luck.</b> Good weeks reach ' + need + ' and poor weeks do not. Count for two weeks before you commit yourself.</p>';
-        h += '<p class="small muted">Take the lower number to your guide. Families who say no are not a failure of yours, and nobody should be pressed.</p>';
+        h += '<p class="small muted">Take the lower number to your guide. Families who say no are not a failure of yours, and nobody should be pressed.</p><p class="small muted">How it is worked out: children a week, times the weeks left, times the share who agree, times the share who finish, rounded down. It says whether the study can be done in the time you have. It is not a sample size: that is a question for a statistician.</p>';
       }
       $('enOut').innerHTML = h;
     }
