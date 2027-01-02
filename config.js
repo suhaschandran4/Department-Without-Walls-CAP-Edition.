@@ -1,8 +1,8 @@
 /* Department Without Walls: Child and Adolescent Psychiatry Edition. The one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.20',
-  updated: '2027-01-01',
+  version: '0.22',
+  updated: '2027-01-02',
 
   /* The look the edition opens in: 'terra', 'navy', 'plum', or '' for the look of the PG and Faculty Editions. A reader's own choice, made on the About page, is kept on their device and wins. */
   skin: 'terra',
@@ -33,7 +33,9 @@ window.DWW_CONFIG = {
   onlyFirst: false,
 
   /* Parts a teacher has checked. The key is the id of the part (see README for the list); by is the reviewer's name and post, on is the date.
-     Example:  growBox: { by: 'Dr A. Teacher, Professor of Psychiatry, X Medical College', on: '2 January 2027' }
+     Example:  growBox: { by: 'Dr A. Teacher, Professor of Psychiatry, X Medical College', on: '2 January 2027', h: '1a2b3c4d5e' }
+     h is the fingerprint of the words that were read: copy it from the review register. If the part is reworded afterwards, the check
+     comes off by itself, and the part says that an earlier wording was read, by whom and when. Without h the check stands whatever is changed later.
      Nothing is listed until a reviewer has said which parts they read. */
   reviewed: {},
 

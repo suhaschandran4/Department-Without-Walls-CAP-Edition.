@@ -19,7 +19,7 @@
   function keepText(long) {
     var m = D.device();
     if (m === 'own') return long ? 'What you enter in the planning tools is kept on this device, and nowhere else.' : 'What you enter is kept on this device.';
-    if (m === 'shared') return long ? 'This is a shared device, so nothing you enter is kept after you close this tab.' : 'On this shared device it lasts only until you close this tab.';
+    if (m === 'shared') return long ? 'This is a shared device, so what you enter is held in this tab only, and is not kept on the device.' : 'On this shared device it is held in this tab only.';
     return long ? 'Until you say this is your own device, nothing you enter is kept after you close this tab.' : 'Until you say this is your own device, it lasts only until you close this tab.';
   }
   function keepLines() {
@@ -70,7 +70,7 @@
   function footMode() {
     if (!footCol) return;
     var first = footCol.firstChild, m = D.device();
-    if (first && first.nodeType === 3) first.textContent = m === 'own' ? 'Everything you enter stays on this device.' : (m === 'shared' ? 'Shared device: nothing you enter is kept after you close this tab.' : 'Nothing you enter is kept until you say this is your own device.');
+    if (first && first.nodeType === 3) first.textContent = m === 'own' ? 'What you enter is kept in this browser. Anyone who can open this browser can read it.' : (m === 'shared' ? 'Shared device: what you enter is held in this tab only, not kept on the device.' : 'Nothing you enter is kept until you say this is your own device.');
   }
   var ENT = 'dwwc.entered';
   function entered() { try { return sessionStorage.getItem(ENT) === '1'; } catch (e) { return false; } }
@@ -100,7 +100,7 @@
     var v = b.getAttribute('data-dev');
     if (v === 'own' && !D.setDevice('own')) { D.toast('This browser will not keep data. Use the backup file instead.'); return; }
     if (v === 'shared') D.setDevice('shared');
-    D.toast(v === 'own' ? 'Your work will be kept on this device' : 'Nothing will be kept after you close this tab');
+    D.toast(v === 'own' ? 'Your work will be kept on this device' : 'What you type stays in this tab only. End session, at the foot of the page, removes it.');
     devAll();
   });
   window.addEventListener('pageshow', devAll);
@@ -194,7 +194,8 @@
     return out;
   }
   D.dangersIn = dangersIn;
-  function eventIn(q) { var n = ' ' + norm(q) + ' ', rk = rxIn(q); return RXEVENT.indexOf(rk) >= 0 || EVENT.some(function (w) { var star = w.slice(-1) === '*', x = star ? w.slice(0, -1) : w; return n.indexOf(' ' + x + (star ? '' : ' ')) >= 0; }); }
+  function eventIn(q) { var n = ' ' + norm(q) + ' ', rk = rxIn(q); ((window.DWWC_SAYS || {}).calm || []).forEach(function (p) { n = n.split(' ' + p + ' ').join(' '); });   /* 0.22: "the unconscious mind" and "unresponsive to treatment" are the words of a lecture */
+    return RXEVENT.indexOf(rk) >= 0 || EVENT.some(function (w) { var star = w.slice(-1) === '*', x = star ? w.slice(0, -1) : w; return n.indexOf(' ' + x + (star ? '' : ' ')) >= 0; }); }
   D.dangerIn = dangerIn; D.eventIn = eventIn;
   function mine() { var v = D.store.get('nums', {}) || {}, out = []; CONTACTS.forEach(function (c) { if (c && c.tel) out.push([c.who || '', c.tel]); }); (v.r || []).forEach(function (r) { if (r && r[1]) out.push(r); }); return out; }
   var SHORT = { '112': 1, '1098': 1, '14416': 1, '100': 1, '108': 1, '102': 1 };
@@ -204,6 +205,8 @@
     var raw20 = String(t), ext20 = /(^|[^a-z])(ext|extn|extension|x)\.?\s*\d+/i.test(raw20), d = raw20.replace(/[^\d+]/g, ''), g = d.replace(/^\+/, ''), plus = d.charAt(0) === '+';
     var n = ext20 ? '' : (g.length === 12 && g.indexOf('91') === 0) ? g.slice(2) : (!plus && g.length === 11 && g.charAt(0) === '0') ? g.slice(1) : (!plus && g.length === 10) ? g : (plus && g.indexOf('91') !== 0 && g.length >= 10) ? g : '';
     if (ext20) return '<li><span class="telb telx"><b>' + E(t) + '</b><span>' + E(who) + '. A number with an extension: dial the main number from a telephone and ask for the extension.</span></span></li>';
+    /* 0.21: "91234/56789" was joined into one ten-digit number. Where digits are parted by a stroke, a comma, a semicolon or "or", it may be two numbers: it is shown as written and never dialled from here */
+    if (/\d\s*[\/,;|]\s*\d/.test(raw20) || /\d\s+(or|and)\s+\d/i.test(raw20)) return '<li><span class="telb telx"><b>' + E(t) + '</b><span>' + E(who) + '. This may be more than one number, or a number written in parts: dial it yourself from a telephone.</span></span></li>';
     if (SHORT[d] || n.length >= 10) return '<li><a class="telb" href="tel:' + E(d) + '"><b>' + E(t) + '</b><span>' + E(who) + '</span></a></li>';
     return '<li><span class="telb telx"><b>' + E(t) + '</b><span>' + E(who) + '. An extension or a short number: dial it from a hospital telephone, or ask the switchboard.</span></span></li>';
   }
@@ -241,7 +244,7 @@
     return LIST;
   }
   function best(words, w, eq, pre, mid) { var s = 0; for (var i = 0; i < words.length; i++) { var v = words[i]; if (v === w) return eq; if (v.indexOf(w) === 0) s = Math.max(s, pre); else if (w.length > 3 && v.length > 3 && w.indexOf(v) === 0 && v.length * 2 > w.length) s = Math.max(s, mid);   /* 0.12: the entry's word must be more than half of the word that was typed: "seizures" finds "seizure" and "adulthood" finds "adult", but "overdose" does not find "over" */ else if (w.length > 4 && v.indexOf(w) > 0) s = Math.max(s, mid); } return s; }
-  function heldIt(it) { return !!it[4] && it[4].split('+').some(function (id) { return D.heldC(id); }); }   /* 0.10: a sheet inside a part is held when either is */
+  function heldIt(it) { return !!(D.heldName && D.heldName(it[1])) || !!it[4] && it[4].split('+').some(function (id) { return D.heldC(id); }); }   /* 0.10: a sheet inside a part is held when either is */
   /* 0.19: "will not wake up" was offered "Three steps up", and "took many tablets" was offered "How many of how many?". A part that shares only an everyday word, or only a number, is no longer offered as the nearest.
      The fourth item of each row counts the words that are not of that kind. A part that has every word typed is still shown, whatever the words are. */
   var WEAK = {};
@@ -318,13 +321,14 @@
       if (fixed) h += '<li class="fixd">Showing <b>' + E(fixed) + '</b>. <button type="button" class="small" data-exact>Search for "' + E(q.value.trim()) + '" instead</button></li>';
       if (full.length) { cnt.textContent = full.length > 12 ? 'The 12 nearest of ' + full.length : full.length + (full.length === 1 ? ' result' : ' results'); h += full.slice(0, 12).map(function (r) { return row(r[2]); }).join(''); }
       else if (part.length) { cnt.textContent = nh ? 'Nothing has all of those words. Near them, for learning:' : 'Nothing has all of those words. The nearest:'; h += part.slice(0, 6).map(function (r) { return row(r[2]); }).join(''); }
-      else { cnt.textContent = k ? 'There is no exercise on this here yet. What to do now is above.' : nh ? 'Nothing on this site matches those words.' : 'No exact match. Try a symptom, a task or an abbreviation.'; h += k ? after() : '<li><a href="index.html#all">See everything on one page</a></li><li><a href="about.html#later">What is not here yet</a></li><li class="small muted" data-nomatch20>Finding nothing here says nothing about a child. If a real child may be in danger, use the button at the top of this box: it does not depend on these words.</li>'; }
+      else { cnt.textContent = k ? 'There is no exercise on this here yet. What to do now is above.' : nh ? 'Nothing on this site matches those words.' : 'No exact match. Try a symptom, a task or an abbreviation.'; h += k ? after() : '<li><button type="button" class="small" data-clr52>Clear the search</button></li><li><a href="index.html#all">See everything on one page</a></li><li><a href="practice.html#before">Before the child comes in</a></li><li><a href="reason.html#sim">Cases that branch</a></li><li><a href="super.html#cardst">Teach in five minutes</a></li><li><a href="about.html#later">What is not here yet</a></li><li class="small muted" data-nomatch20>Finding nothing here says nothing about a child. If a real child may be in danger, use the button at the top of this box: it does not depend on these words.</li>'; }
       res.innerHTML = h;
     }
     q.addEventListener('input', function () { exact = false; show(); });
     noteEl.addEventListener('click', function (e) { if (!e.target.closest('[data-tostuck]')) return; var b = document.querySelector('section[id]:not([hidden]) [data-sk="more"]'); D.closeModal(); if (b) setTimeout(function () { try { b.scrollIntoView({ block: 'center' }); b.focus(); } catch (x) {} }, 60); });
     function links() { return [].slice.call(res.querySelectorAll('a')); }
-    q.addEventListener('keydown', function (e) { var a = links(); if (e.key === 'ArrowDown' && a[0]) { e.preventDefault(); a[0].focus(); } else if (e.key === 'Enter' && a[0] && norm(q.value) && !dangerIn(q.value)) { e.preventDefault(); a[0].click(); } });
+    res.addEventListener('click', function (e) { if (!e.target.closest('[data-clr52]')) return; q.value = ''; exact = false; show(); q.focus(); });
+    q.addEventListener('keydown', function (e) { var a = links(); if (e.key === 'ArrowDown' && a[0]) { e.preventDefault(); a[0].focus(); } else if (e.key === 'Enter' && a[0] && norm(q.value) && !dangerIn(q.value) && !res.querySelector('[data-nomatch20]')) { e.preventDefault(); a[0].click(); } });
     res.addEventListener('keydown', function (e) { if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; var a = links(), i = a.indexOf(document.activeElement); if (i < 0) return; e.preventDefault(); if (e.key === 'ArrowUp' && i === 0) q.focus(); else (a[i + (e.key === 'ArrowDown' ? 1 : -1)] || a[i]).focus(); });
     res.addEventListener('click', function (e) {
       if (e.target.closest('[data-exact]')) { exact = true; show(); q.focus(); return; }
@@ -463,7 +467,7 @@
     });
   });
   on('bkClear', function () {
-    D.confirmBox('Clear everything?', 'This removes everything this edition has kept on this device. It cannot be undone.', 'Clear it').then(function (y) {
+    D.confirmBox('Clear my training work?', 'This removes everything this edition has kept on this device, except My notebook, which is cleared from the notebook itself. It cannot be undone.', 'Clear it').then(function (y) {
       if (!y) return;
       try { [localStorage, sessionStorage].forEach(function (s) { var ks = [], i; for (i = 0; i < s.length; i++) if ((s.key(i) || '').indexOf('dwwc') === 0) ks.push(s.key(i)); ks.forEach(function (k) { s.removeItem(k); }); }); } catch (e) {}
       location.reload();
@@ -478,3 +482,4 @@
     if ('serviceWorker' in navigator && location.protocol === 'https:' && !D.inClaude && !/claude/i.test(location.hostname)) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
   } catch (e) {}
 })();
+window.DWW_UP = 1;   /* 0.21: the page says that its scripts arrived */

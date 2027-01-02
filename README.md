@@ -1,12 +1,12 @@
 # Department Without Walls: Child and Adolescent Psychiatry Edition
 
-Version 0.20. Nothing in it has been checked by a teacher yet.
+Version 0.22. Nothing in it has been checked by a teacher yet.
 
-A static website. It has no accounts and no database, nothing in it counts or follows readers, and nothing a reader types, ticks or searches for leaves their device. No AI runs inside it. The company that serves the pages keeps its own record of the internet addresses that ask for them, as every website host does.
+A static website. It has no accounts and no database, nothing in it counts or follows readers, and it sends nothing that a reader types, ticks or searches for anywhere. What is kept is kept in the reader's own browser, where whoever can open that browser can read it. No AI runs inside it. The company that serves the pages keeps its own record of the internet addresses that ask for them, as every website host does.
 
 ## Putting it online
 
-Upload every file and the `fonts` folder to the top level of a GitHub Pages repository, as with the other two editions. Nothing needs building on the server.
+Upload every file to the top level of a GitHub Pages repository (there is no folder: the typefaces are beside the pages), as with the other two editions. Nothing needs building on the server.
 
 Do not end the repository's name with a full stop. It becomes part of the address, and many mail and chat apps leave it out of a link.
 
@@ -22,18 +22,21 @@ Do not end the repository's name with a full stop. It becomes part of the addres
 | cap.js | Every exercise and planning tool |
 | cdata1.js to cdata19.js | The content of the exercises: one file used on every page, one for the home page, one or two for each space, and one for the map. Every person in them is invented |
 | cindex.js | The search list |
+| sheets.html | The teaching sheets: one page that holds them all, each at its own address. Made from build/src52/. Three sheets about a concern for a child's safety are not in it: a lawyer and a child protection team have to read them first |
+| notebook.js | My notebook, and a note on one part, one card or one passage. The same file in the three editions |
+| corrections.json | Asked for on every visit with a connection. `items`: a part that has been corrected since an older copy was made. `hold`: addresses to hold back at once in every copy, for example `beyond.html#school`. Both are empty |
 | sw.js, manifest.json, icon-192.png, icon-512.png | Offline use and the home-screen icon |
-| fonts/ | Fraunces and DM Sans for this edition's own looks; Inter, Barlow and Source Serif for the family look. Each has its licence beside it (SIL Open Font Licence 1.1) |
+| *.woff2, licence*.txt | Fraunces and DM Sans for this edition's own looks; Inter, Barlow and Source Serif for the family look. Each has its licence beside it (SIL Open Font Licence 1.1) |
 
 ## Recording a review
 
 Each exercise, tool and sheet has an id. When a teacher has checked one, add it under `reviewed` in config.js:
 
-    reviewed: { growBox: { by: 'Dr A. Teacher, Professor of Psychiatry, X Medical College', on: '2 January 2027' } },
+    reviewed: { growBox: { by: 'Dr A. Teacher, Professor of Psychiatry, X Medical College', on: '2 January 2027', h: '1a2b3c4d5e' } },
 
-The line under its heading then names the reviewer and the date. With `withhold: true`, only the parts listed there are shown.
+The line under its heading then names the reviewer and the date. `h` is the fingerprint of the words that were read: copy it from the review register. If the part is reworded afterwards, the check comes off by itself and the part says that an earlier wording was read. Without `h` the check stands whatever is changed later. With `withhold: true`, only the parts listed there are shown.
 
-The 164 ids: beforeBox, tokenSec, histSec, talkSec, tenminSec, askingSec, invisibleBox, wordsBox, handoverBox, secondBox, todayBox, langsSec, phrasesSec, debriefBox, repeatBox, roomwBox, observeBox, describeBox, clockBox, earlyBox, contextBox, agesBox, turningBox, growBox, seventeenBox, archiveBox, simBox, pairBox, readerSec, againBox, stepsBox, voicesBox, detectiveBox, quietBox, assumeBox, negativeBox, changeBox, lensesBox, twoBox, fourpsBox, calibBox, prevdxBox, needdxBox, questionBox, testdayBox, scoreBox, opinionBox, threeBox, wrongsBox, strengthsBox, agendaBox, burdenBox, weekBox, uncertainBox, understoodBox, disagreeBox, repairBox, meetingBox, carerBox, goalsBox, forwhomBox, abcBox, differenceBox, openingsBox, mdtBox, leaveSec, adultsBox, takeBox, heardBox, waitBox, lostBox, housesBox, graphBox, editBox, nochildBox, nowordsBox, flopBox, schoolBox, missingBox, futureBox, writingSec, referralBox, bedsideBox, wardBox, cnoteSec, kitSec, serviceSec, lawSec, pathsBox, leaveBox, tendaysBox, firstdaySec, planBox, postingBox, followSec, nounitBox, circleSec, elsewhereSec, alliedBox, visitsSec, distanceSec, ladderBox, hundredBox, casemixBox, presentBox, longcaseBox, papersBox, vivaBox, fiveBox, aloneBox, careerBox, journalBox, evidenceBox, howmanyBox, thesisSec, enoughBox, mindBox, hiddenBox, blindBox, thinkBox, becomingBox, boundsBox, feedbackBox, reviewBox, caseSec, designSec, roomBox, cardstBox, classesBox, sessionsBox, scenesBox, sevenSec, judgesBox, stationSec, toolsSec, teamSec, unitSec, walkSec, formatsSec, auditBox, adoptSec, watchBox, skillsBox, keepsBox, firstBox, failedBox, blameBox, medmapBox, digitalSec, appsBox, machineBox, phoneBox, reviewsSec, twelveBox, mapBox, commonBox, flagsSec, nightSec, examSec, mseSec, milesSec, testsSec, termsBox, diariesSec.
+The 198 ids: beforeBox, tokenSec, histSec, talkSec, tenminSec, askingSec, invisibleBox, wordsBox, handoverBox, secondBox, todayBox, langsSec, phrasesSec, debriefBox, repeatBox, roomwBox, observeBox, describeBox, clockBox, earlyBox, contextBox, agesBox, turningBox, growBox, seventeenBox, archiveBox, simBox, pairBox, readerSec, againBox, stepsBox, voicesBox, detectiveBox, quietBox, assumeBox, negativeBox, changeBox, lensesBox, twoBox, fourpsBox, calibBox, prevdxBox, needdxBox, questionBox, testdayBox, scoreBox, opinionBox, threeBox, wrongsBox, strengthsBox, agendaBox, burdenBox, weekBox, uncertainBox, understoodBox, disagreeBox, repairBox, meetingBox, carerBox, goalsBox, forwhomBox, abcBox, differenceBox, openingsBox, mdtBox, leaveSec, adultsBox, takeBox, heardBox, waitBox, lostBox, housesBox, graphBox, editBox, nochildBox, nowordsBox, flopBox, schoolBox, missingBox, futureBox, writingSec, referralBox, bedsideBox, wardBox, cnoteSec, kitSec, serviceSec, lawSec, pathsBox, leaveBox, tendaysBox, firstdaySec, planBox, postingBox, followSec, nounitBox, circleSec, elsewhereSec, alliedBox, visitsSec, distanceSec, ladderBox, hundredBox, casemixBox, presentBox, longcaseBox, papersBox, vivaBox, fiveBox, aloneBox, careerBox, journalBox, evidenceBox, howmanyBox, thesisSec, enoughBox, mindBox, hiddenBox, blindBox, thinkBox, becomingBox, boundsBox, feedbackBox, reviewBox, caseSec, designSec, roomBox, cardstBox, classesBox, sessionsBox, scenesBox, sevenSec, judgesBox, stationSec, toolsSec, teamSec, unitSec, walkSec, formatsSec, talksSec, auditBox, adoptSec, watchBox, skillsBox, keepsBox, firstBox, failedBox, blameBox, medmapBox, digitalSec, appsBox, machineBox, phoneBox, reviewsSec, twelveBox, mapBox, commonBox, flagsSec, nightSec, examSec, mseSec, milesSec, testsSec, termsBox, diariesSec, shAll, shT1, shT2, shT3, shT4, shT5, shF1, shF2, shF3, shD1, shD2, shR0, shR1A, shR1B, shR2A, shR2B, shR3A, shR3B, shC1A, shC1B, shC1C, shS0, shS1, shS2, shS3, shS4, shS5, shG1, shG2, shG3, shG4, shG5, shG6.
 
 Three of them, mindBox, hiddenBox and threeBox, hold reasoning drafted by the build. Their line says so until a reviewer is recorded.
 
